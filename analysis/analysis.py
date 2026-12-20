@@ -35,17 +35,31 @@ def settings():
         'Total only': make_pipeline(StandardScaler(), LogisticRegression()),
         'Logistic regression': make_pipeline(StandardScaler(), LogisticRegression()),
         'Nearest neighbors': make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=9)),
-        'Decision tree': DecisionTreeClassifier(max_depth=5, min_samples_leaf=5, random_state=42),
-        'Random forest': RandomForestClassifier(n_estimators=150, min_samples_leaf=2, random_state=42)
+        'Decision tree': DecisionTreeClassifier(random_state=42),
+        'Random forest': RandomForestClassifier(n_estimators=150, max_samples=.8, random_state=42)
     }
     grids = [
         {'logisticregression__C': [.1, 1, 10]},
         {'logisticregression__C': [.01, .1, 1, 10]},
         {'kneighborsclassifier__n_neighbors': [5, 11, 23, 41]},
-        {'max_depth': [2, 4, 6], 'min_samples_leaf': [5, 15]},
-        {'max_depth': [4, None], 'min_samples_leaf': [2, 6]}
+        {'max_depth': [4, 6], 'min_samples_leaf': [5, 15], 'ccp_alpha': [.001, .003, .006]},
+        {'max_depth': [3, 4], 'min_samples_leaf': [8, 14]}
     ]
     return models, grids
+
+
+def select_pruned_tree(results):
+    """Prefer more pruning within two AP points of the best inner score."""
+    scores = results['mean_test_score']
+    eligible = np.flatnonzero(scores >= scores.max() - .02)
+    def preference(i):
+        p = results['params'][i]
+        return p['ccp_alpha'], p['min_samples_leaf'], -p['max_depth']
+    return int(max(eligible, key=preference))
+
+
+def refit_rule(model):
+    return select_pruned_tree if isinstance(model, DecisionTreeClassifier) else True
 
 
 def build():
@@ -63,13 +77,13 @@ def build():
             inputs = x if j else x.sum(axis=1, keepdims=True)
             # Hyperparameters selected using only the five training generations.
             search = GridSearchCV(model, grids[j], scoring='average_precision',
-                                  cv=LeaveOneGroupOut(), error_score='raise')
+                                  cv=LeaveOneGroupOut(), refit=refit_rule(model), error_score='raise')
             search.fit(inputs[train], y[train], groups=groups[train])
             model = search.best_estimator_
             fit_score = model.predict_proba(inputs[train])[:, 1]
             audit.append(dict(gen=int(groups[test][0]), model=j, params=search.best_params_,
                               train=round(float(average_precision_score(y[train], fit_score)), 5),
-                              inner=round(float(search.best_score_), 5)))
+                              inner=round(float(search.cv_results_['mean_test_score'][search.best_index_]), 5)))
             out[test, j] = model.predict_proba(inputs[test])[:, 1]
     assert np.isfinite(out).all() and ((out >= 0) & (out <= 1)).all()
     scores = {}

@@ -264,3 +264,15 @@ $('intervals').innerHTML=EXTRA.differences.map(([est,lo,hi],i)=>
   '<div class="range"><div><strong>'+models[i+1]+'</strong><span>'+points(est)+' ('+points(lo)+' to '+points(hi)+')</span></div>'+
   '<i aria-hidden="true"><b style="left:'+position(lo)+'%;width:'+(position(hi)-position(lo))+'%"></b><u style="left:'+position(est)+'%"></u></i></div>').join('')+
   '<div class="axis"><span>−30</span><span>0</span><span>+30</span></div>';
+
+// Baseline means from the archived run at 99429be. See analysis/compare_trees.py.
+const previousTrees = [[.78275,.57790],[.91691,.74146]];
+$('pruning').innerHTML=table(['Model','Training AP','Test AP','Gap (points)'],
+  previousTrees.flatMap(([oldTrain,oldTest],i)=>{
+    const j=i+3;
+    const fits=audit.filter(a=>a.model===j);
+    const train=fits.reduce((sum,a)=>sum+a.train,0)/fits.length;
+    const row=(label,a,b)=>[label,pct(a),pct(b),((a-b)*100).toFixed(1)];
+    return [row(models[j]+' (before)',oldTrain,oldTest),
+      row(models[j]+' (now)',train,ROBUSTNESS[j].generation)];
+  }));

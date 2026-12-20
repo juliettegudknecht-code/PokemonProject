@@ -9,7 +9,7 @@
 <title>Predicting Legendary Pokémon with Machine Learning | Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=blush11">
-<script defer src="data/data.js?v=4cb0641"></script><script defer src="data/extra.js?v=field2"></script><script defer src="data/robustness.js?v=1"></script><script defer src="js/app.js?v=checks1"></script>
+<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=trees2"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music12"><script defer src="js/theme.js?v=music13"></script>
 <link rel="stylesheet" href="assets/charts.css?v=1">
 <script defer src="js/charts.js?v=1"></script>
@@ -52,7 +52,7 @@
 </section>
 <section id="results" hidden>
 <div class="chapter"><h2>Results by Generation</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
-<p>In Generations V and VI, the simplest model ranked Legendaries best. All it had to go on was the base stat total.</p>
+<p>The total alone ranked Legendaries best in Generation V. In VI, the random forest edged it out by less than a third of a percentage point.</p>
 <h3>Predicting the next generation</h3>
 <p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species. Some of those forms came out after the generation I’m testing. This comparison follows species generations rather than historical release dates.</p>
 <div class="trendPair"><div><div id="bygen" role="group" aria-label="Test generation"></div>
@@ -93,8 +93,13 @@
 </div>
 <div class="scroll" id="metrics"></div>
 <p class="note">Average precision (AP) measures how well a model ranks Legendaries. Precision tells you what fraction of its picks were Legendary. Recall tells you what fraction of all Legendaries it found. A dash means the model picked none.</p>
-<h3>Training and Test Scores</h3>
-<p>The decision tree averaged 78.3% AP on its training data and 57.8% on held-out generations. The random forest dropped from 91.7% to 74.1%. Both gaps suggest overfitting. Nearest neighbors was much steadier at 78.6% and 78.5%. These are averages across all six splits.</p>
+<h3>Pruning the trees</h3>
+<p>My first attempt at a smaller decision tree made the gap look better, but test AP dropped from 57.8% to 48.3%. I tried pruning weaker branches instead. For the forest, I limited the depth of each tree and required more observations per leaf.</p>
+<div class="scroll" id="pruning"></div>
+<p class="note">These are averages across six held-out generations. The gap is training AP minus test AP, in percentage points. The cutoff and generation filters above don’t change this comparison.</p>
+<p class="observation">Both gaps shrank mostly because training scores fell. The forest made four false alarms instead of ten at the 50% cutoff. It also found six fewer Legendaries. The pruned tree still found 41, with two fewer false alarms.</p>
+<p>I used the same generations to compare versions, so I’d want to check these changes on a new generation before calling them an improvement.</p>
+<h3>Scores by generation</h3>
 <label>Model<select id="diagnostic"></select></label>
 <div class="scroll" id="audit"></div>
 <p class="note">Training AP uses records the model already saw. Inner AP averages validation scores during tuning. Test AP uses a completely separate generation. Compare it with that generation’s Legendary share. A wide gap can reflect overfitting, differences between generations or a small test sample.</p>
@@ -120,6 +125,7 @@
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
 <h3>Training and Testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
 <p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/analysis.py">Python code</a> includes the full search grid.</p>
+<p>For the decision tree, I favored stronger pruning when the validation scores were within two AP points of the best. For the random forest, each of the 150 trees drew an 80% bootstrap sample. I tried depth limits of 3 and 4 and minimum leaf sizes of 8 and 14.</p>
 <h3>Additional Tests</h3><p>For the <a href="#results">forward test</a>, I tuned each model using only earlier generations. Each inner split trained on all generations before its validation generation. Generation III is the first possible outer test because tuning needs at least two earlier generations. The separate paired bootstrap uses the six held-out generations from the 2026 analysis. Both analyses are in <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/extensions.py">extensions.py</a>.</p>
 <h3>Limitations</h3><p>Each form counts once, so Pokémon with several forms have more weight. Scores can vary in scale across folds. If you change the cutoff here, you’re trying it on the same 800 entries. I’d need a new test set to see how well that cutoff holds up.</p>
 </section>

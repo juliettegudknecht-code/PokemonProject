@@ -92,9 +92,25 @@ class PredictionChecks(unittest.TestCase):
 
     def test_fit_summary(self):
         data = json.loads((ROOT/'docs/data/data.js').read_text().split('=', 1)[1].strip().rstrip(';'))
-        for j, train, test in [(2, .786, .785), (3, .783, .578), (4, .917, .741)]:
+        for j, train, test in [(2, .786, .785), (3, .754, .580), (4, .841, .741)]:
             folds = [a for a in data['audit'] if a['model'] == j]
             self.assertEqual(sorted(a['gen'] for a in folds), list(range(1, 7)))
             self.assertAlmostEqual(np.mean([a['train'] for a in folds]), train, places=3)
             held_out = [data['metrics'][str(a['gen'])][j]['ap'] for a in folds]
             self.assertAlmostEqual(np.mean(held_out), test, places=3)
+
+    def test_pruning_selection(self):
+        from analysis.analysis import select_pruned_tree, settings, refit_rule
+        models, grids = settings()
+        self.assertIs(refit_rule(models['Decision tree']), select_pruned_tree)
+        self.assertIs(refit_rule(models['Random forest']), True)
+        self.assertEqual(models['Random forest'].max_samples, .8)
+        self.assertEqual(max(grids[4]['max_depth']), 4)
+        self.assertEqual(min(grids[4]['min_samples_leaf']), 8)
+        # Strongest penalty is outside the tolerance. Among the eligible
+        # candidates, break ties by penalty, larger leaves, then lower depth.
+        results = dict(mean_test_score=np.array([.70, .69, .69, .69, .67]),
+                       params=[dict(ccp_alpha=a, min_samples_leaf=n, max_depth=d)
+                               for a, n, d in [(.001, 5, 4), (.003, 5, 4),
+                                               (.003, 15, 6), (.003, 15, 4), (.006, 15, 4)]])
+        self.assertEqual(select_pruned_tree(results), 3)

@@ -6,7 +6,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score as ap
 from sklearn.model_selection import GridSearchCV
 
-from analysis import ROOT, STATS, settings
+from analysis import ROOT, STATS, settings, refit_rule
 
 
 def forward(df):
@@ -26,7 +26,7 @@ def forward(df):
         for i, model in enumerate(models.values()):
             features = x if i else x.sum(axis=1, keepdims=True)
             search = GridSearchCV(model, grids[i], cv=folds,
-                                  scoring='average_precision', error_score='raise')
+                                  scoring='average_precision', refit=refit_rule(model), error_score='raise')
             search.fit(features[train], y[train])
             pred = search.predict_proba(features[test])[:, 1]
             scores.append(round(float(ap(y[test], pred)), 6))

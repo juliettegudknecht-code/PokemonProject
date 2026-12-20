@@ -24,10 +24,10 @@ Only 65 of the 800 entries are Legendary. Guessing “not Legendary” every tim
 | Logistic regression on total alone | 0.665 | 27 | 5 |
 | Logistic regression on six stats | 0.725 | 19 | 2 |
 | Nearest neighbors | 0.729 | 23 | 7 |
-| Decision tree | 0.542 | 41 | 28 |
-| Random forest | 0.693 | 26 | 10 |
+| Decision tree | 0.566 | 41 | 26 |
+| Random forest | 0.700 | 20 | 4 |
 
-At that cutoff, the decision tree found 18 more Legendaries than nearest neighbors, but it also made 21 more false positives.
+At that cutoff, the decision tree found 18 more Legendaries than nearest neighbors, but it also made 19 more false positives.
 
 ## Alternate forms and model rankings
 
@@ -38,15 +38,30 @@ The file has 65 Legendary entries but only 46 distinct Legendary Pokémon. I [re
 | Total only | .665 | .723 | .678 |
 | Logistic regression | .725 | .741 | .737 |
 | Nearest neighbors | .729 | .785 | .729 |
-| Decision tree | .542 | .578 | .522 |
-| Random forest | .693 | .741 | .680 |
+| Decision tree | .566 | .580 | .530 |
+| Random forest | .700 | .741 | .700 |
 | Raw stat total, no fitting | .690 | .723 | .707 |
 
 Nearest neighbors led on pooled AP by 0.36 percentage points. Giving each species equal weight put logistic regression ahead by 0.78 points. For comparisons across generations, I prefer the mean of the six APs because it avoids ranking scores from separate fits against one another. You can see the effect in the two total-based rankings. They agree within every generation but differ when pooled.
 
-## Training and test scores
+## Pruning the trees
 
-Averaging across the six splits, the decision tree fell from .783 AP in training to .578 on held-out generations. The random forest fell from .917 to .741. Those gaps suggest overfitting, although differences between generations also matter. Nearest neighbors averaged .786 in training and .785 in testing. Similar averages can hide individual weak spots, so I included [each split](https://juliettegudknecht-code.github.io/PokemonProject/#models).
+I went back to the two models with the biggest gaps between training and test scores. My first attempt capped the decision tree at seven leaves. The gap narrowed, but mean test AP fell from .578 to .483. That was too much of a tradeoff.
+
+For the final tree I used cost-complexity pruning. Within two percentage points of the best mean inner validation AP, I favored a higher pruning penalty, then larger leaves, then a shallower depth limit. Two points is a tuning choice. The forest still has 150 trees. Each draws 80% of the training set with replacement, grows at most three or four levels deep and needs at least 8 or 14 observations per leaf, depending on the inner validation scores.
+
+| Model | Mean training AP | Mean test AP | Gap in points | Mean forward AP |
+| --- | ---: | ---: | ---: | ---: |
+| Decision tree, original | .783 | .578 | 20.5 | .410 |
+| Decision tree, pruned | .754 | .580 | 17.4 | .452 |
+| Random forest, original | .917 | .741 | 17.5 | .765 |
+| Random forest, smaller trees | .841 | .741 | 9.9 | .792 |
+
+The gaps shrank mainly because training scores fell. Mean test AP barely changed across the six holdouts. The averages hide some big swings. The pruned tree gained 11.0 points on Generation III and lost 10.3 on V. The forward column averages the four later-generation tests below.
+
+At a 50% cutoff, the forest made six fewer false positive predictions (10 to 4) and missed six more Legendaries (26 found before, 20 now). The single tree still found 41 and reduced false positives from 28 to 26.
+
+I tried these changes after seeing the [previous results](https://github.com/juliettegudknecht-code/PokemonProject/tree/99429bee927d36cb04e7c80c707d41cbd032cef4). The inner folds select settings for each fit, but I reused the same six generations to compare approaches. I’d need fresh data to confirm an improvement.
 
 ## Predicting the next generation
 
@@ -56,10 +71,10 @@ For the first round, I trained on Generation I, chose settings using Generation 
 
 | Test generation | Legendary / total | Total only AP | Logistic AP | Neighbors AP | Tree AP | Forest AP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| III | 18 / 160 | .702 | .758 | .762 | .178 | .706 |
-| IV | 13 / 121 | .734 | .819 | .830 | .366 | .723 |
-| V | 15 / 165 | .800 | .771 | .715 | .416 | .707 |
-| VI | 8 / 82 | .944 | .932 | .895 | .682 | .924 |
+| III | 18 / 160 | .702 | .758 | .762 | .341 | .722 |
+| IV | 13 / 121 | .734 | .819 | .830 | .366 | .742 |
+| V | 15 / 165 | .800 | .771 | .715 | .414 | .755 |
+| VI | 8 / 82 | .944 | .932 | .895 | .688 | .947 |
 
 ## Bootstrap intervals
 
@@ -83,6 +98,8 @@ python analysis/robustness.py
 python -m unittest
 python -m http.server 8000 --directory docs
 ```
+
+For the [before and after comparison](analysis/compare_trees.py), run `python analysis/compare_trees.py` in a full Git clone. You can also pass a folder containing the earlier `data.js` and `extra.js` as the first argument.
 
 Open http://localhost:8000. The scripts read `Pokemon.csv` and rebuild the three files in [docs/data](docs/data). GitHub Pages serves [docs](docs) directly from `main`.
 

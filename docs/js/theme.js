@@ -4,17 +4,6 @@
   const button=get('trainerSound'), panel=get('themePlayer'), dock=get('audioDock');
   const hint=get('musicHint'), track='3mNH9BXFcNElEFbgKqmq1J';
   let player, ready=false, state='idle', pending=false, timer, generation=0;
-  // Ask once on a visible visit. Leave Play available until Spotify confirms.
-  let autoRequested=false;
-  function rememberPause(paused){
-    try{sessionStorage.setItem('pokemon-theme-paused',paused?'yes':'no')}catch{}
-  }
-  function autoplay(){
-    if(generation||window.self!==window.top||document.hidden)return;
-    try{if(sessionStorage.getItem('pokemon-theme-paused')==='yes')return}catch{}
-    autoRequested=true;
-    try{player.play()?.catch?.(()=>{autoRequested=false})}catch{autoRequested=false}
-  }
   const labels={idle:'♫ Play theme',loading:'Cancel loading',starting:'Cancel playback',
     playing:'Ⅱ Pause theme',paused:'▶ Resume theme',ended:'↻ Replay theme',manual:'Open Spotify ↗'};
   const messages={idle:'Tap play in Spotify below if the song doesn’t start.',
@@ -75,19 +64,12 @@
         ready=true;
         if(pending&&!panel.hidden)start();
         else if(!panel.hidden)show('idle');
-        else autoplay();
       });
       controller.addListener('playback_update',e=>{
         if(ticket!==generation)return;
         const d=e.data;
         if(typeof d.isPaused!=='boolean')return;
-        if(panel.hidden){
-          if(!autoRequested||d.isPaused||d.isBuffering)return;
-          autoRequested=false;
-          panel.hidden=false;
-        }
-        if(state==='playing'&&d.isPaused&&!d.isBuffering)rememberPause(true);
-        if(state!=='playing'&&!d.isPaused&&!d.isBuffering)rememberPause(false);
+        if(panel.hidden)return;
         if(pending&&d.isPaused)return;
         if(d.isBuffering&&pending)return;
         pending=false;clearTimeout(timer);
@@ -99,7 +81,6 @@
   }
   let apiRef, unavailable=false;
   function close(){
-    rememberPause(true);autoRequested=false;
     pending=false;clearTimeout(timer);
     const wasDocked=!dock.hidden;
     generation++;ready=false;
@@ -111,11 +92,9 @@
       const mount=document.createElement('div');
       mount.id='listen';hint.after(mount);
     }
-    if(apiRef)setup(apiRef);
     if(!wasDocked)button.focus({preventScroll:true});
   }
   function toggle(){
-    autoRequested=false;
     if(state==='manual'){panel.querySelector('a').click();return}
     if(pending){close();return}
     panel.hidden=false;
@@ -123,18 +102,28 @@
     if(!ready){
       pending=true;show('loading');
       timer=setTimeout(fallback,4500);
+      loadSpotify();
     }else if(state==='playing'){
-      rememberPause(true);player.pause();show('paused');
+      player.pause();show('paused');
     }else start();
   }
   button.onclick=get('dockToggle').onclick=toggle;
   get('closeMusic').onclick=get('dockClose').onclick=close;
   window.addEventListener('hashchange',place);
-  window.onSpotifyIframeApiReady=api=>{apiRef=api;setup(api)};
-  const script=document.createElement('script');
-  script.src='https://open.spotify.com/embed/iframe-api/v1';
-  script.async=true;
-  script.onerror=()=>{unavailable=true;fallback()};
-  document.head.append(script);
+  let requested=false;
+  function loadSpotify(){
+    if(apiRef){setup(apiRef);return}
+    if(requested)return;
+    requested=true;
+    window.onSpotifyIframeApiReady=api=>{
+      apiRef=api;
+      if(pending&&!panel.hidden)setup(api);
+    };
+    const script=document.createElement('script');
+    script.src='https://open.spotify.com/embed/iframe-api/v1';
+    script.async=true;
+    script.onerror=()=>{unavailable=true;fallback()};
+    document.head.append(script);
+  }
   show('idle');
 })();

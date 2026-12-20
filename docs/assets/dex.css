@@ -21,14 +21,6 @@ body:has(#introReel[open]){overflow:hidden}
 .reelTop{background:#ffc4d9;border-bottom:2px solid #41334e}
 .reelFoot{border-top:1px solid #cfc1ce}
 #introReel button{padding:8px 10px;font:700 14px Nunito,Arial;background:#fffdf7;border-color:#765875}
-.reelPage{background:repeating-linear-gradient(transparent 0 29px,#d5e2ee 29px 30px);padding:2% 4% 3%;text-align:center}
-.reelPage p{font:600 clamp(26px,5vw,48px)/1.1 Caveat,Itim,cursive;margin:0 0 3%}
-.duo:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr);gap:4%}
-.duo figure{margin:0;min-width:0}
-.duo .sprite{display:block;margin:0 auto;width:100%;height:min(33vw,34dvh,255px);object-fit:contain;background:radial-gradient(circle,var(--type-color) 0 45%,transparent 45.5%)}
-.duo .sprite[hidden]{visibility:hidden}
-.duo figcaption{font:700 clamp(17px,3.5vw,29px) Nunito,Arial}
-.duo small{display:block;font:700 14px Nunito,Arial;margin-top:6px}
 #reelSteps{display:flex;justify-content:center;gap:6px;margin-top:3%}
 #reelSteps i{width:10%;height:5px;border-radius:4px;background:#ded7e5}
 #reelSteps .seen{background:#b23267}
@@ -54,22 +46,28 @@ body:has(#introReel[open]){overflow:hidden}
  #introReel button{white-space:nowrap;padding:7px}
 }
 
-/* Taped snapshots in Juliette’s notebook */
-.reelTop{color:#713558}
-.reelPage p{color:#702e54;margin:0 0 4%}
-#photos{padding:4% 5% 2%;position:relative}
-#photos:after{content:"♡";position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-9deg);font:600 clamp(38px,7vw,72px)/1 Caveat,Itim,cursive;color:#bd3969;text-shadow:2px 2px #fff}
-.duo:not([hidden]){gap:8%}
-.duo figure{background:#fffefb;border:1px solid #bdacaf;padding:6% 6% 2%;position:relative;transform:rotate(-4deg);box-shadow:1px 2px #66423822}
-.duo figure+figure{transform:rotate(4deg)}
-.duo figure:before{content:"";position:absolute;left:28%;top:-5%;width:44%;height:10%;background:repeating-linear-gradient(45deg,#ffc4dcec 0 6px,#ffdaebd9 6px 12px);transform:rotate(3deg)}
-.duo figure+figure:before{background:repeating-linear-gradient(-45deg,#bce9dcde 0 6px,#d7f4ebdb 6px 12px);transform:rotate(-8deg)}
-.duo .sprite{background:var(--type-color);padding:5%;height:min(32vw,31dvh,230px)}
-.duo figcaption{font:600 clamp(20px,4vw,34px)/1.23 Caveat,Itim,cursive}
-.reelFoot span{color:#b83a69}
-#reelSteps{margin-top:5%}
-.reelPage p{font-size:clamp(24px,4.5vw,41px);text-wrap:balance}
 button.sticker,#introReel button[data-pika]{display:block;border:0;padding:0;background:none;line-height:0;cursor:pointer}
 #introReel button[data-pika]{width:100%}
 button[data-pika]:hover img{filter:drop-shadow(0 0 4px #ffa939)}
 button[data-pika]:active{transform:scale(.96)}
+#introReel{width:min(630px,95vw)}
+.reelPage{position:relative}
+.snapshot{text-align:center;padding:12px 0 40px;background:radial-gradient(#5836571a 1px,transparent 1.3px) 0 0/12px 12px,linear-gradient(#fffdf6,var(--paper))}
+.snapshot p{font:600 clamp(25px,5.7vw,37px)/1.04 Caveat,Itim,cursive;display:grid;place-items:center;text-wrap:balance;height:3.2em;margin:0 5%;color:#482039}
+.snapshot figure{position:relative;isolation:isolate;width:min(63vw,36dvh,300px);aspect-ratio:1;margin:14px auto 20px}
+.snapshot figure:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #543a54;border-radius:50%;background:radial-gradient(circle,#fffdf6 0 12%,#543a54 12.4% 15%,transparent 15.5%),linear-gradient(var(--sun) 47%,#543a54 47% 53%,#fffdf6 53%);transform:rotate(-14deg);box-shadow:0 0 0 6px white,0 0 0 8px #58365740}
+.snapshot figure:after{content:"✧";position:absolute;left:-19%;top:2%;font:600 clamp(36px,9vw,66px) Caveat,Itim,cursive;color:#a03062;transform:rotate(-12deg)}
+.snapshot .sprite{width:100%;height:100%;object-fit:contain;margin:0;filter:drop-shadow(2px 2px white) drop-shadow(-2px -2px white)}
+#introReel .snapshot [data-pika]{height:100%}
+.snapshot figcaption{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) rotate(-4deg);font:600 clamp(25px,6vw,34px)/1.1 Caveat,Itim,cursive;background:#fffdf4;border:2px solid #51344a;border-radius:7px;padding:2px 22px;color:#553046;pointer-events:none}
+.scribble{position:absolute;top:5%;right:-22%;transform:rotate(10deg);background:#fffafd;color:#983965;border:2px dashed currentColor;border-radius:50%;padding:9px;font:600 clamp(17px,4vw,25px)/1.15 Caveat,Itim,cursive;pointer-events:none}
+.snapshot:last-child .scribble{color:#774015;background:#ffe179;top:0;right:-18%;border-radius:5px}
+#reelSteps{position:absolute;bottom:16px;width:100%}
+.reelFoot span{color:#bd3969}
+@media(max-height:500px){
+ .snapshot p{height:auto;font-size:21px}
+ .snapshot figure{width:29dvh}
+ .snapshot figcaption{font-size:19px}
+ .scribble{font-size:16px;right:-58%}
+ .reelTop,.reelFoot{padding-block:3px}
+}

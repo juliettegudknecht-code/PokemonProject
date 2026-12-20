@@ -1,8 +1,8 @@
 # What makes a Pokémon Legendary?
 
-[Open the interactive analysis](https://juliettegudknecht-code.github.io/PokemonProject/) · [Original class notebook](JulietteGudknecht_final_project.ipynb) · [Original write-up](ORIGINAL.md)
+[Open the interactive analysis](https://juliettegudknecht-code.github.io/PokemonProject/) · [Original 2022 notebook](JulietteGudknecht_final_project.ipynb) · [Original write-up](ORIGINAL.md)
 
-I started this project in my Python for Data Science class. My original question was whether I could predict Legendary status from Pokémon stats. For this version I wanted to know how well those predictions hold up when the model has never seen an entire generation.
+I first analyzed Pokémon stats for my Python for Data Science class in 2022. In this 2026 update, I revisited the original question with a new test. Can a model recognize Legendary Pokémon from a generation it has never seen?
 
 Slaking and Kyogre each have 670 base stat points. Compare them on the site, adjust the cutoff, filter model errors and export the predictions. My party keeps six favorites in local browser storage. The analysis runs in Python and the website displays its saved results.
 

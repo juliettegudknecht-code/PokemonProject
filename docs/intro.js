@@ -5,42 +5,54 @@
   // Plot the actual held-out comparison, on a common scale.
   const picks=['Slaking','Kyogre'].map(name=>DATA.rows.find(r=>r[1]===name));
   const values=picks.map(r=>r.slice(6,12));
-  const sum=v=>v.reduce((a,b)=>a+b,0);
-  const xy=(i,v)=>{
-    const angle=i*Math.PI/3-Math.PI/2;
-    return [230+Math.cos(angle)*v*.66,183+Math.sin(angle)*v*.66].map(x=>+x.toFixed(2));
-  };
-  const path=v=>'M'+v.map((n,i)=>xy(i,n).join(' ')).join('L')+'Z';
-  const grid=[40,80,120,160].map(v=>'<path d="'+path(Array(6).fill(v))+'"/>').join('');
-  const axis=DATA.stats.map((label,i)=>{
-    const [x,y]=xy(i,160), [tx,ty]=xy(i,194);
-    return '<path d="M230 183L'+x+' '+y+'"/><text x="'+tx+'" y="'+(ty+5)+'" text-anchor="'+(i%3===0?'middle':i<3?'start':'end')+'">'+label+'</text>';
-  }).join('');
   const ink=['#b32f56','#295b9d'];
-  const lines=values.map((v,k)=>'<g fill="'+ink[k]+'"><path class="trace" pathLength="1" d="'+path(v)+'" stroke="'+ink[k]+'" stroke-width="3.4" stroke-linejoin="round" fill-opacity=".12"/>'+
-    v.map((n,i)=>'<circle class="point p'+k+'" cx="'+xy(i,n)[0]+'" cy="'+xy(i,n)[1]+'" r="4"/>').join('')+'</g>').join('');
-  const legend=picks.map((r,k)=>'<text x="'+(112+k*236)+'" y="29" fill="'+ink[k]+'" text-anchor="middle" class="key">'+r[1]+' · '+sum(values[k])+'</text>').join('');
-  function page(){
-    stage.innerHTML='<div class="sheet"><svg role="img" aria-label="Slaking and Kyogre each have 670 points. Their Special Defense stats are 65 and 140." viewBox="0 0 460 337">'+
-      '<g class="spokes" fill="none" stroke="#c8bdae" stroke-width="1.1">'+grid+axis+'</g>'+legend+lines+
-      '<g class="pencil" fill="none" stroke="#845129" stroke-width="2.3" stroke-linecap="round"><path pathLength="1" d="M127 256Q130 268 61 262Q39 257 57 246Q94 232 125 248 M97 270q20 21 43 9m-10-3 12 2-7 9"/></g></svg></div>'+
-      '<p id="caption"></p>';
-  }
-  const captions=['2022 · My original class project','Same total. Different strengths.',
-    'Special Defense · '+values[0][4]+' vs. '+values[1][4],
-    '2026 · Only two models got both right at 50%.'];
+  const sums=values.map(v=>v.reduce((a,n)=>[...a,a[a.length-1]+n],[0]));
+  const X=i=>43+63*i, Y=n=>275-n*.305;
+  const names=['Start','HP','Atk','Def','Sp. Atk','Sp. Def','Speed'];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let racers,caption;
+  function page(){
+    const grid=[0,200,400,600].map(n=>'<path d="M40 '+Y(n)+'H436" stroke="#cbc4bb" stroke-dasharray="4 4"/><text x="34" y="'+(Y(n)+5)+'" text-anchor="end">'+n+'</text>').join('');
+    const axis=names.map((name,i)=>'<text text-anchor="middle" x="'+X(i)+'" y="300">'+name+'</text>').join('');
+    const lanes=ink.map((color,k)=>'<g fill="'+color+'"><text class="key" text-anchor="middle" x="'+(115+k*228)+'" y="34">'+picks[k][1]+' <tspan id="score'+k+'">0</tspan></text>'+
+      '<path id="line'+k+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" '+(k?'stroke-dasharray="9 6"':'')+'/>'+
+      '<g id="dots'+k+'">'+sums[k].map((n,i)=>'<circle cx="'+X(i)+'" cy="'+Y(n)+'" r="4.8" stroke="#fffaf0" stroke-width="1.5"/>').join('')+'</g></g>').join('');
+    const pieces=ink.map((color,k)=>'<g id="piece'+k+'" stroke="#fffaf0" stroke-width="2.5" fill="'+color+'">'+(k?
+      '<path d="M0-15L15 0 0 15-15 0Z"/><path d="M-6 1q3-6 6-2t6-2" stroke-linecap="round" fill="none"/>':
+      '<circle r="13"/><path d="M2-8-5 1H0L-2 8 6-2H1Z" stroke="none" fill="white"/>')+'</g>').join('');
+    stage.innerHTML='<div class="sheet"><svg role="img" aria-label="Cumulative base stats. Slaking leads until Kyogre passes it at Special Defense. Both finish at 670." viewBox="0 0 460 338"><g class="axisInk">'+grid+axis+
+      '<text x="230" y="326" text-anchor="middle">Cumulative base stats</text></g>'+
+      '<path d="M46 48H185" stroke="'+ink[0]+'" stroke-width="3"/><path d="M275 48H411" stroke="'+ink[1]+'" stroke-width="3" stroke-dasharray="9 6"/>'+
+      lanes+pieces+'</svg></div><p id="caption"></p>';
+    racers=ink.map((_,k)=>({score:el('score'+k),line:el('line'+k),dots:Array.from(el('dots'+k).children),piece:el('piece'+k)}));
+    caption=el('caption');
+  }
   function draw(t){
-    const reveal=(start,duration)=>reduced.matches?1:Math.max(0,Math.min(1,(t-start)/duration));
-    stage.querySelectorAll('.trace').forEach((p,k)=>{
-      const progress=reveal(450+2850*k,2250);
-      p.style.strokeDashoffset=1-progress;
-      p.style.fillOpacity=progress*.13;
-      stage.querySelectorAll('.p'+k).forEach((dot,i)=>dot.style.opacity=progress>i/6?1:0);
+    const progress=reduced.matches?6:Math.min(6,Math.max(0,(t-550)/1580));
+    const step=Math.floor(progress);
+    const f=Math.min(1,(progress-step)*1.35);
+    const fraction=f*f*(3-2*f);
+    const completed=step+(f===1?1:0);
+    const x=X(step+fraction);
+    const current=sums.map(s=>s[step]+((s[step+1]??s[step])-s[step])*fraction);
+    const offset=Math.max(0,15-Math.abs(current[0]-current[1])*.12);
+    racers.forEach((r,k)=>{
+      const y=Y(current[k]);
+      r.score.textContent=Math.round(current[k]);
+      r.line.setAttribute('d','M'+sums[k].slice(0,step+1).map((v,i)=>X(i)+' '+Y(v)).join('L')+'L'+x+' '+y);
+      r.dots.forEach((dot,i)=>dot.style.visibility=i<=completed?'visible':'hidden');
+      r.piece.setAttribute('transform','translate('+(x+(k?offset:-offset))+' '+y+')');
     });
-    stage.querySelector('.pencil path').style.strokeDashoffset=1-reveal(6000,850);
-    const next=Math.floor(t/3000);
-    if(next!==scene){scene=next;el('caption').textContent=captions[next]}
+    if(f>0 && f<1){
+      const gap=Math.round(current[0])-Math.round(current[1]);
+      caption.textContent=['HP','Attack','Defense','Special Attack','Special Defense','Speed'][step]+' · '+(gap===0?'Even':(gap>0?'Slaking +':'Kyogre +')+Math.abs(gap));
+      scene=-1;
+    }else if(scene!==completed){
+      scene=completed;
+      const lead=sums[0][scene]-sums[1][scene];
+      caption.textContent=scene===0?'Slaking vs. Kyogre':scene===6?'Tied at 670. Only Kyogre is Legendary.':
+        ['','HP','Attack','Defense','Special Attack','Special Defense'][scene]+' · '+(lead>0?'Slaking leads by ':'Kyogre takes the lead by ')+Math.abs(lead)+'.';
+    }
   }
   let anim,paused=false,elapsed=0,previous=0,scene=-1;
   function stop(){

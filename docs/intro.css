@@ -34,3 +34,7 @@
 #themePlayer iframe{width:100%;height:152px;display:block;border:none;border-radius:12px}
 #themePlayer #musicHint{font-size:15px;margin:8px 0}
 @media(max-width:560px){.listening{row-gap:10px}.watch,#trainerSound{font-size:15px;padding:8px 10px}}
+.axisInk{font:700 15px Atkinson,Arial;fill:#41394e}
+.sheet .key{font-size:21px;font-variant-numeric:tabular-nums}
+#caption{font-variant-numeric:tabular-nums}
+@media(max-width:560px){#reel .frame{padding-inline:9px}.axisInk{font-size:16px}}

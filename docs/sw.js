@@ -12,8 +12,8 @@ const files=[
   "data/extra.js?v=trees2",
   "data/robustness.js?v=trees2",
   "js/app.js?v=models4",
-  "assets/theme.css?v=music12",
-  "js/theme.js?v=optin1",
+  "assets/theme.css?v=music13",
+  "js/theme.js?v=auto1",
   "assets/charts.css?v=matte1",
   "js/charts.js?v=compact3",
   "assets/policies.css?v=matte1",
@@ -30,7 +30,7 @@ const files=[
   "assets/icon-512.png"
 ];
 const prefix='pokemon-notebook-'+self.registration.scope;
-const version=prefix+'-3';
+const version=prefix+'-4';
 const urls=new Set(files.map(file=>new URL(file,self.registration.scope).pathname));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).then(cache=>cache.addAll(files)));

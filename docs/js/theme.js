@@ -15,14 +15,17 @@
   }
   function show(next){
     state=next;
+    if(next==='playing')automatic=false;
     button.textContent=get('dockToggle').textContent=labels[next];
     button.setAttribute('aria-pressed',String(next==='playing'));
     button.setAttribute('aria-expanded',String(!panel.hidden));
     hint.textContent=messages[next];
     place();
   }
+  let automatic=false;
   function fallback(){
     if(ready||panel.hidden)return;
+    if(automatic){close();return}
     pending=false;clearTimeout(timer);
     const mount=get('listen');
     if(mount&&!panel.querySelector('iframe')){
@@ -50,13 +53,13 @@
       else if(resume&&typeof player.resume==='function')player.resume();
       else player.play();
     }catch{
-      clearTimeout(timer);pending=false;show('manual');
+      clearTimeout(timer);pending=false;show(automatic?'idle':'manual');
     }
   }
   function setup(api){
     const mount=get('listen'), ticket=generation;
     if(!mount)return;
-    api.createController(mount,{uri:'spotify:track:'+track,width:'100%',height:152},controller=>{
+    api.createController(mount,{uri:'spotify:track:'+track,width:'100%',height:80},controller=>{
       if(ticket!==generation)return;
       player=controller;
       controller.addListener('ready',()=>{
@@ -92,7 +95,7 @@
       const mount=document.createElement('div');
       mount.id='listen';hint.after(mount);
     }
-    if(!wasDocked)button.focus({preventScroll:true});
+    if(!wasDocked&&!automatic)button.focus({preventScroll:true});
   }
   function toggle(){
     if(state==='manual'){panel.querySelector('a').click();return}
@@ -107,7 +110,7 @@
       player.pause();show('paused');
     }else start();
   }
-  button.onclick=get('dockToggle').onclick=toggle;
+  button.onclick=get('dockToggle').onclick=()=>{automatic=false;toggle()};
   get('closeMusic').onclick=get('dockClose').onclick=close;
   window.addEventListener('hashchange',place);
   let requested=false;
@@ -122,8 +125,12 @@
     const script=document.createElement('script');
     script.src='https://open.spotify.com/embed/iframe-api/v1';
     script.async=true;
-    script.onerror=()=>{unavailable=true;fallback()};
+    script.onerror=()=>{requested=false;unavailable=!automatic;fallback()};
     document.head.append(script);
   }
   show('idle');
+  if(navigator.onLine){
+    automatic=true;
+    toggle();
+  }
 })();

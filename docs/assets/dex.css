@@ -58,7 +58,7 @@ button[data-pika]:active{transform:scale(.96)}
 .snapshot figure:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #543a54;border-radius:50%;background:radial-gradient(circle,#fffdf6 0 12%,#543a54 12.4% 15%,transparent 15.5%),linear-gradient(var(--sun) 47%,#543a54 47% 53%,#fffdf6 53%);transform:rotate(-14deg);box-shadow:0 0 0 6px white,0 0 0 8px #58365740}
 .snapshot figure:after{content:"✧";position:absolute;left:-19%;top:2%;font:600 clamp(36px,9vw,66px) Caveat,Itim,cursive;color:#a03062;transform:rotate(-12deg)}
 .snapshot .sprite{width:100%;height:100%;object-fit:contain;margin:0;filter:drop-shadow(2px 2px white) drop-shadow(-2px -2px white)}
-#introReel .snapshot [data-pika]{height:100%}
+#introReel .snapshot button[data-pika]{height:100%}
 .snapshot figcaption{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) rotate(-4deg);font:600 clamp(25px,6vw,34px)/1.1 Caveat,Itim,cursive;background:#fffdf4;border:2px solid #51344a;border-radius:7px;padding:2px 22px;color:#553046;pointer-events:none}
 .scribble{position:absolute;top:5%;right:-22%;transform:rotate(10deg);background:#fffafd;color:#983965;border:2px dashed currentColor;border-radius:50%;padding:9px;font:600 clamp(17px,4vw,25px)/1.15 Caveat,Itim,cursive;pointer-events:none}
 .snapshot:last-child .scribble{color:#774015;background:#ffe179;top:0;right:-18%;border-radius:5px}
@@ -77,5 +77,5 @@ button[data-pika]:active{transform:scale(.96)}
  .sticker .pikaHint{top:100%;right:50%;transform:translateX(50%) rotate(-12deg);font-size:17px}
  main .opening h1{min-height:calc(min(19vw,78px) + 20px)}
 }
-.scribble[data-pika]{pointer-events:auto;cursor:pointer}
+.scribble[data-pika]{top:-3%;pointer-events:auto;cursor:pointer}
 main .opening button.sticker{overflow:visible;z-index:1}

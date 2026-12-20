@@ -9,12 +9,10 @@
 <title>Predicting Legendary Pokémon with Machine Learning | Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=blush11">
-<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=new1"></script>
+<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=trees2"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music12"><script defer src="js/theme.js?v=music13"></script>
 <link rel="stylesheet" href="assets/charts.css?v=1">
 <script defer src="js/charts.js?v=1"></script>
-<link rel="stylesheet" href="assets/new.css?v=1">
-<script defer src="data/external.js?v=1"></script><script defer src="js/new.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
@@ -24,12 +22,12 @@
 </header>
 <main id="main" class="wrap">
 <div class="tabs" aria-label="Project sections" role="navigation">
-<a href="#compare">Compare</a><a href="#results">Results</a><a href="#models">Models</a><a href="#explore">Pokédex</a><a href="#methods">Methods</a><a href="#new">Gen 7–9</a></div>
+<a href="#compare">Compare</a><a href="#results">Results</a><a href="#models">Models</a><a href="#explore">Pokédex</a><a href="#methods">Methods</a></div>
 <div id="audioDock" hidden><span>Pokémon Theme</span><button id="dockToggle">Pause</button><button id="dockClose" aria-label="Close player">×</button></div>
 <section id="compare">
 <div class="opening">
 <div><h1>Predicting <em>Legendary</em> Pokémon with Machine Learning</h1>
-<p>I first did this analysis for a <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python class in 2022</a>. Four years later, I still love stats and Pokémon :-)</p><p>So I pulled up my old notebook for fun and tested <strong>five machine learning models</strong> on 800 entries from Generations I–VI. I wanted to see how often they could pick out the Legendaries from base stats alone. <a href="#new">See how they did on 304 new Pokémon.</a></p><div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
+<p>I first did this analysis for a <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python class in 2022</a>. Four years later, I still love stats and Pokémon :-)</p><p>So I pulled up my old notebook for fun and tested <strong>five machine learning models</strong> on 800 entries from Generations I–VI. I wanted to see how often they could pick out the Legendaries from base stats alone.</p><div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
 <button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><div class="audioLinks"><button id="closeMusic">Close player</button><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></div>
 </div></div></div>
@@ -52,42 +50,12 @@
 <div class="scroll" id="predictions"></div>
 <p class="note">I didn’t calibrate these scores. An 80% score doesn’t necessarily mean an 80% chance of being Legendary. <a href="#models">Change the cutoff →</a> · <a href="#results">View results →</a></p>
 </section>
-<section id="new" hidden>
-<div class="chapter"><h2>Generations VII–IX</h2><img alt="Cosmog" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/789.png"></div>
-<p>I trained all five models on Generations I–VI and gave them 304 Pokémon they’d never seen. I kept the models fixed, even between generations. There were 33 Legendaries to find.</p>
-<p class="observation">The six-stat logistic model picked seven Pokémon. All seven were Legendary. Sounds great until you count the 26 it missed.</p>
-<figure class="sketch">
-<figcaption>Legendaries found</figcaption>
-<div class="choices">
-<label>Pokémon to test<select id="newGen"><option value="0">All 304 species</option><option value="7">VII · 88 species</option><option value="8">VIII · 96 species</option><option value="9">IX · 120 species</option></select></label>
-<label>Prediction cutoff<select id="newRule"><option value="fixed">Original 50%</option><option value="f1">Based on older scores</option></select></label>
-</div>
-<p><b>★ Found</b> &nbsp; ○ Missed &nbsp; · &nbsp; Each mark is one Legendary.</p>
-<div id="newStars"></div>
-<p id="newSummary" aria-live="polite"></p>
-</figure>
-<div class="scroll" id="newTable"></div>
-<p class="note">A false alarm is a Pokémon the model called Legendary by mistake. Average precision (AP) measures how well the model puts Legendaries near the top of its list. Moving the cutoff changes who gets picked, while the ranking stays the same.</p>
-<h3>Cosmog and Lunala</h3>
-<div class="moonPair">
-<figure><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/789.png"><figcaption>Cosmog · 200 points</figcaption></figure>
-<figure><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/792.png"><figcaption>Lunala · 680 points</figcaption></figure>
-</div>
-<p>They’re both Legendary. At 50%, every model picked Lunala and every one missed Cosmog. There’s only so much you can tell from six stats.</p>
-<h3>How well it carried over</h3>
-<p>Logistic regression ranked the new Pokémon best overall. Its AP fell from 72.5% in the earlier tests to 52.4% here. Generation VIII was its strongest at 76.4%. Generation IX was its weakest at 39.5%. Each generation has just 11 Legendaries, so a few misses can move those scores quite a bit.</p>
-<p>After seeing the misses, I tried another rule. I used the older predictions to choose a cutoff that balances finding Legendaries with keeping false alarms down. At 18%, logistic regression found 19 of 33 but made 27 false alarms. You can try both rules above.</p>
-<details><summary>Data and testing notes</summary>
-<p>I used one default form per new species from <a href="https://github.com/PokeAPI/pokeapi/tree/b5b860c21d16c158c53cf5a26bc576fac17ea1e9/data/v2/csv">PokéAPI</a>. Only the six base stats went into the full models. The benchmark used their sum. The older file includes alternate forms, so the two sets differ in more than generation.</p>
-<p>PokéAPI lists Mythical separately. Its Legendary flag differs from my class file for 10 older species. I kept the original labels for the main test. When I retrained with consistent labels, logistic regression still found seven with no false alarms. The tree changed more, from eight found and 18 false alarms to ten found and seven false alarms.</p>
-<p>The second cutoff uses the highest F1 score on the earlier held-out predictions, testing 1% through 99% and taking the lower cutoff on ties. It’s an exploratory comparison. These scores aren’t calibrated probabilities.</p>
-</details>
-<p><a href="data/predictions-vii-ix.csv" download>Download all 304 predictions (CSV)</a> · <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/external.py">Python code</a></p>
-</section>
 <section id="results" hidden>
-<div class="chapter"><h2>Generations I–VI</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
-<p>The total alone ranked Legendaries best in Generation V. In VI, the random forest edged it out by less than a third of a percentage point.</p>
+<div class="chapter"><h2>Results by Generation</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
+<p>At the 50% cutoff, the decision tree found 41 of the 65 Legendaries. It also picked 26 Pokémon that weren’t Legendary. Logistic regression with all six stats found only 19, but it made just two mistakes among its picks.</p>
+<p>So if I wanted a short list of likely Legendaries, I’d use logistic regression. If I wanted to find as many as possible and didn’t mind checking the list myself, I’d start with the tree.</p>
 <h3>Predicting the next generation</h3>
+<p>The total alone ranked Legendaries best in Generation V. In VI, the random forest edged it out by less than a third of a percentage point.</p>
 <p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species. Some of those forms came out after the generation I’m testing. This comparison follows species generations rather than historical release dates.</p>
 <div class="trendPair"><div><div id="bygen" role="group" aria-label="Test generation"></div>
 <div id="forecast" aria-live="polite"></div>
@@ -102,11 +70,11 @@
 <h3>Alternate forms and model rankings</h3>
 <p>There are 65 Legendary entries, but only 46 distinct Legendary Pokémon. I wanted to know whether counting every form separately changed which model came out ahead.</p>
 <div id="robustness" class="scroll"></div>
-<p class="note">All three columns show average precision for the six holdouts. I pooled all 800 scores, averaged the six generations’ APs, then reweighted the pooled scores so each Pokédex number counts once. A Pokémon with four forms gets a quarter of a vote per form. I kept the predictions fixed.</p>
+<p class="note">I scored the same predictions three ways. The first column counts each entry equally. The second gives each generation equal weight. The third gives each species one vote, so a Pokémon with four forms gets a quarter of a vote per form.</p>
 <p class="observation">Nearest neighbors ranked first by entry and by generation. Giving each species equal weight put logistic regression ahead by just 0.8 percentage points. That’s too close for me to pick a winner.</p>
 <details><summary>Why the two totals differ</summary><p>“Raw stat total” simply ranks Pokémon by total points. “Total only” uses logistic regression on that same number. They give the same ranking within each generation. Fitting a separate regression for each holdout changes how the scores line up when I pool them.</p></details>
 <h3>Six stats versus the total</h3>
-<p>Here I held out one generation at a time. Zero marks the average precision of the model that used the total alone. Each dot shows the difference in percentage points. The lines span the middle 95% of 2,000 paired bootstrap samples.</p>
+<p>Dots to the right of zero mean the model ranked Legendaries better than the total alone. Dots to the left mean it did worse. I drew 2,000 samples to see how much the results depended on which Pokémon were included. The lines show the middle 95% of those differences.</p>
 <div id="intervals"></div>
 <p>When I gave logistic regression all six stats separately, average precision went up 6.0 points. The interval runs from −1.6 to +14.1, so the data are also consistent with a small drop.</p>
 <details><summary>Bootstrap Method</summary><p>I resampled Pokédex numbers within each generation, keeping all forms together. Every model was evaluated on the same draw. I held the fitted predictions fixed, so these ranges describe sensitivity to the Pokémon in the sample. They do not include the uncertainty of retraining or predicting an entirely new generation.</p></details>
@@ -140,7 +108,7 @@
 <a href="#explore" id="mistakes">See the mistakes</a>
 </section>
 <section id="explore" hidden>
-<div class="chapter"><h2>Pokédex</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/133.svg"></div><p>Browse the original 800 entries, including alternate forms. Select a name to compare it with another Pokémon.</p>
+<div class="chapter"><h2>Pokédex</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/133.svg"></div><p>Browse all 800 entries, including alternate forms. Select a name to compare it with another Pokémon.</p>
 <div class="filters">
 <label>Search<input type="search" id="search" placeholder="Name or number"></label>
 <label>Generation<select id="gen"></select></label><label>Type<select id="type"></select></label>

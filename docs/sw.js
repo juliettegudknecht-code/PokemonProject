@@ -1,25 +1,35 @@
 const files=[
   "./",
+  "assets/featured/25.svg",
+  "assets/featured/143.svg",
+  "assets/featured/144.svg",
+  "assets/featured/149.svg",
+  "assets/featured/150.svg",
+  "assets/featured/151.svg",
+  "assets/featured/289.svg",
+  "assets/featured/382.svg",
+  "assets/dex.css",
+  "js/intro.js",
   "assets/reader.css",
-  "data/code.js",
+  "data/code.js?v=seven1",
   "js/reader.js",
   "privacy.html",
   "terms.html",
   "fonts/itim-400.woff2",
   "fonts/nunito-400.woff2",
   "assets/style.css?v=aligned1",
-  "data/data.js?v=trees2",
-  "data/extra.js?v=trees2",
-  "data/robustness.js?v=trees2",
-  "js/app.js?v=models4",
+  "data/data.js?v=seven1",
+  "data/extra.js?v=seven1",
+  "data/robustness.js?v=seven1",
+  "js/app.js?v=dex1",
   "assets/theme.css?v=music13",
   "js/theme.js?v=auto1",
   "assets/charts.css?v=matte1",
-  "js/charts.js?v=compact3",
+  "js/charts.js?v=seven1",
   "assets/policies.css?v=matte1",
   "assets/notes.css?v=outline1",
-  "data/diagnostics.js?v=1",
-  "js/notes.js?v=1",
+  "data/diagnostics.js?v=seven1",
+  "js/notes.js?v=seven1",
   "assets/notebook.css?v=models4",
   "manifest.webmanifest",
   "assets/icon-180.png",
@@ -30,7 +40,7 @@ const files=[
   "assets/icon-512.png"
 ];
 const prefix='pokemon-notebook-'+self.registration.scope;
-const version=prefix+'-4';
+const version=prefix+'-5';
 const urls=new Set(files.map(file=>new URL(file,self.registration.scope).pathname));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).then(cache=>cache.addAll(files)));

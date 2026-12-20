@@ -48,7 +48,7 @@
       }
       alt.push(name+' found '+hits+' of '+known.length+' with '+fp+' false positives');
     });
-    $('foundPlot').innerHTML=svg(230,plot,alt.join('. '));
+    $('foundPlot').innerHTML=svg(46*models.length,plot,alt.join('. '));
   }
   function gaps(){
     const x=v=>6+328*v;
@@ -63,7 +63,7 @@
         dot(x(train),y+15)+star(x(test),y+15);
       alt.push(name+' training '+pct(train)+', test '+pct(test));
     });
-    $('gapPlot').innerHTML=svg(248,plot+text(6,245,'0%','start')+text(170,245,'50%')+text(334,245,'100%','end'),alt.join('. '));
+    $('gapPlot').innerHTML=svg(46*models.length+18,plot+text(6,46*models.length+15,'0%','start')+text(170,46*models.length+15,'50%')+text(334,46*models.length+15,'100%','end'),alt.join('. '));
   }
   $('fold').addEventListener('change',found);
   $('threshold').addEventListener('input',found);

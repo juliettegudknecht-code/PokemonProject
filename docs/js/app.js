@@ -5,10 +5,12 @@ const gens = ['All generations','I','II','III','IV','V','VI'];
 const pct = n => Number.isFinite(n) ? (100*n).toFixed(1)+'%' : '—';
 const total = r => r.slice(6,12).reduce((a,b)=>a+b);
 const truth = r => r[5] ? 'Legendary' : 'Not Legendary';
-const number = r => '#'+String(r[0]).padStart(3,'0');
+const number = r => '#'+String(r[0]).padStart(4,'0');
 const base = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
 const missing = new Set([660,676,678,681,682,683,685,687,688,694,695,703,709,720,721]);
+const featuredArt=new Set([25,143,144,149,150,151,289,382]);
 function art(id) {
+  if(featuredArt.has(id))return '<img class="sprite" alt="" src="assets/featured/'+id+'.svg">';
   return '<img class="sprite" alt="" src="'+base+(missing.has(id)?id+'.png':'other/dream-world/'+id+'.svg')+'">';
 }
 document.addEventListener('error', e=>{
@@ -64,7 +66,7 @@ $('pickStatus').onclick=e=>{
 };
 function renderOptions(){
   const q=$('query').value.trim().toLowerCase();
-  const options=rows.map((r,i)=>[r,i]).filter(([r])=>r[1].toLowerCase().includes(q)||number(r).includes(q));
+  const options=rows.map((r,i)=>[r,i]).filter(([r])=>r[1].toLowerCase().includes(q)||(number(r).includes(q)||('#'+String(r[0]).padStart(3,'0')).includes(q)));
   $('pickStatus').querySelectorAll('button').forEach(btn=>
     btn.setAttribute('aria-pressed',btn.dataset.status===pickStatus));
   $('options').innerHTML=[1,0].map(status=>{
@@ -134,10 +136,10 @@ function compare(){
     const correct=models.filter((_,j)=>Number(a[12+j]>=cutoff())===a[5]).length;
     const lead=high.length===6?'All six stats are '+best:high.length===1?
       'Its highest stat is '+high[0]+' ('+best+')':high.join(' / ')+' tie at '+best;
-    $('prompt').textContent='You caught '+a[1]+'! '+lead+'. '+correct+' of 5 models got its Legendary status right at the '+pct(cutoff())+' cutoff.';
+    $('prompt').textContent='You caught '+a[1]+'! '+lead+'. '+correct+' of '+models.length+' models got its Legendary status right at the '+pct(cutoff())+' cutoff.';
   }
   const bar=v=>'<i><b style="width:'+v/255*100+'%"></b></i>';
-  const portrait=(r,side)=>'<button class="portrait '+side+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong>'+tags(r)+'<small>'+(r[5]?'✦ ':'')+truth(r)+'</small><span class="change">Change</span></button>';
+  const portrait=(r,side)=>'<button class="portrait '+side+'" style="--type-color:'+typeInk[r[2]]+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong>'+tags(r)+'<small>'+(r[5]?'✦ ':'')+truth(r)+'</small><span class="change">Change</span></button>';
   $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Total<b>'+total(b)+'</b></div>'+
     stats.map((s,i)=>'<button class="bar" data-stat="'+i+'" aria-pressed="false">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</button>').join('')+
     '</div>'+portrait(b,'right');
@@ -146,7 +148,7 @@ function compare(){
   const diff=Math.max(...gap.map(Math.abs)),k=gap.findIndex(v=>Math.abs(v)===diff);
   const hits=models.filter((_,i)=>pair.every(r=>Number(r[i+12]>=cutoff())===r[5]));
   $('observation').textContent=(diff?(gap[k]>0?a[1]:b[1])+' has '+diff+' more points in '+stats[k]+' than '+(gap[k]>0?b[1]:a[1])+'. ':'The six stats are identical. ')+
-    hits.length+' out of 5 models got both guesses right.';
+    hits.length+' out of '+models.length+' models got both guesses right.';
   $('predictions').innerHTML=table(['Model',a[1],b[1]],models.map((m,i)=>[m,...pair.map(r=>
     pct(r[12+i])+' · '+call(r[12+i]))]));
   $('current').textContent=pct(cutoff());
@@ -167,7 +169,7 @@ function scoreExamples(){
       cell.setAttribute('aria-label',r[1]+', '+pct(score)+', '+call(score));
     });
   });
-  $('pairOutcome').textContent=correct+' of 5 models got both right at '+$('threshold').value+'%.';
+  $('pairOutcome').textContent=correct+' of '+models.length+' models got both right at '+$('threshold').value+'%.';
 }
 function results(){
   scoreExamples();
@@ -198,7 +200,7 @@ function browse(){
   const q=$('search').value.toLowerCase().trim(),g=+$('gen').value,t=types[$('type').value],j=12+Number($('classifier').value);
   filtered=rows.filter(r=>{
     const y=!!r[5],p=r[j]>=cutoff();
-    return (!q||r[1].toLowerCase().includes(q)||number(r).includes(q))&&(!g||r[4]===g)&&
+    return (!q||r[1].toLowerCase().includes(q)||(number(r).includes(q)||('#'+String(r[0]).padStart(3,'0')).includes(q)))&&(!g||r[4]===g)&&
       (t===types[0]||r.slice(2,4).includes(t))&&[true,y,!y,p!==y,p&&!y,!p&&y][$('status').selectedIndex];
   });
   const cmp=[null,(a,b)=>b[j]-a[j],(a,b)=>a[j]-b[j],(a,b)=>total(b)-total(a)][$('sort').selectedIndex];

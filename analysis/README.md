@@ -4,11 +4,11 @@
 
 ## 2022 vs. 2026
 
-My original notebook randomly set aside 25% of the rows. This time I tested whole generations, keeping alternate forms together. The two designs answer different questions, so I wouldn’t compare their accuracy directly. In a separate exploratory check on newer generations, all five models had lower average precision. The interactive analysis here covers Generations I–VI.
+My original notebook randomly set aside 25% of the rows. This time I tested whole generations, keeping alternate forms together. The two designs answer different questions, so I wouldn’t compare their accuracy directly. In a separate exploratory check on newer generations, the five models in the earlier comparison had lower average precision. The interactive analysis here covers Generations I–VI.
 
 ## Validation
 
-Each outer fold tests one generation. Five inner folds select settings by mean AP using only the other generations. All forms with the same Pokédex number stay together. Scaling is fit inside the training pipeline. The six features are HP, Attack, Defense, Special Attack, Special Defense and Speed. The total appears only in the benchmark. The updated model set replaces XGBoost with a random forest.
+Each outer fold tests one generation. Five inner folds select settings by mean AP using only the other generations. All forms with the same Pokédex number stay together. Scaling is fit inside the training pipeline. The six features are HP, Attack, Defense, Special Attack, Special Defense and Speed. The total appears only in the benchmark. The expanded comparison includes random forest, XGBoost and Gaussian Naive Bayes.
 
 Scores are uncalibrated and pooled across different fits. In the main pooled analysis each row receives equal weight, so species with more forms contribute more. Related species can still cross generations. With only six generations, the results describe this file and are not a forecast of future releases. Choosing a cutoff after viewing these results is exploratory. Original notebook results use a different evaluation design.
 
@@ -23,6 +23,8 @@ The file has 65 Legendary entries but only 46 distinct Legendary Pokémon. I [re
 | Nearest neighbors | .729 | .785 | .729 |
 | Decision tree | .566 | .580 | .530 |
 | Random forest | .700 | .741 | .700 |
+| XGBoost | .683 | .752 | .676 |
+| Gaussian NB | .681 | .726 | .689 |
 | Raw stat total, no fitting | .690 | .723 | .707 |
 
 Nearest neighbors led on pooled AP by 0.36 percentage points. Giving each species equal weight put logistic regression ahead by 0.78 points. For comparisons across generations, I prefer the mean of the six APs because it avoids ranking scores from separate fits against one another. You can see the effect in the two total-based rankings. They agree within every generation but differ when pooled.
@@ -33,12 +35,12 @@ Nearest neighbors led on pooled AP by 0.36 percentage points. Giving each specie
 
 For the first round, I trained on Generation I, chose settings using Generation II, then refit on both to predict Generation III. I repeated that process through Generation VI, always tuning on earlier generations. I used the file’s species generations, which may predate the release of alternate forms. Later forms can therefore appear in earlier training groups. This is a species-generation test, not a reconstruction of the data available at each release.
 
-| Test generation | Legendary / total | Total only AP | Logistic AP | Neighbors AP | Tree AP | Forest AP |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| III | 18 / 160 | .702 | .758 | .762 | .341 | .722 |
-| IV | 13 / 121 | .734 | .819 | .830 | .366 | .742 |
-| V | 15 / 165 | .800 | .771 | .715 | .414 | .755 |
-| VI | 8 / 82 | .944 | .932 | .895 | .688 | .947 |
+| Test generation | Legendary / total | Total only AP | Logistic AP | Neighbors AP | Tree AP | Forest AP | XGBoost AP | Gaussian NB AP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| III | 18 / 160 | .702 | .758 | .762 | .341 | .722 | .669 | .656 |
+| IV | 13 / 121 | .734 | .819 | .830 | .366 | .742 | .708 | .752 |
+| V | 15 / 165 | .800 | .771 | .715 | .414 | .755 | .746 | .793 |
+| VI | 8 / 82 | .944 | .932 | .895 | .688 | .947 | .904 | .942 |
 
 ## Bootstrap intervals
 
@@ -67,8 +69,8 @@ I tried these changes after seeing the [previous results](https://github.com/jul
 
 [See the votes and explore the mistakes](https://juliettegudknecht-code.github.io/PokemonProject/#fooled)
 
-At the 50% cutoff, all five models missed Articuno and all five picked Mega Garchomp. Nearest neighbors had the highest average precision by a small margin. The decision tree found the most Legendaries, but it also made the most false alarms.
+At the 50% cutoff, five models missed Articuno and all seven picked Mega Garchomp. Nearest neighbors had the highest average precision by a small margin. Gaussian NB found the most Legendaries, but it also made the most false alarms.
 
-I wanted to know which stats the models leaned on. I [shuffled one stat at a time](diagnostics.py) inside each test generation, repeated that 20 times and averaged the drop in average precision. Special Attack had the biggest average effect for four models. The forest relied most on Speed. Shuffling changes which stats go together, so this measures model behavior and can create unusual combinations.
+I wanted to know which stats the models leaned on. I [shuffled one stat at a time](diagnostics.py) inside each test generation, repeated that 20 times and averaged the drop in average precision. Special Attack had the biggest average effect for five models. The forest and XGBoost relied most on Speed. Shuffling changes which stats go together, so this measures model behavior and can create unusual combinations.
 
 The score explanation for an individual Pokémon uses the largest absolute contribution to the logistic model’s log odds relative to its training averages. The precision-recall curve keeps tied scores together. The calibration plot groups predictions into five score ranges and compares average scores with the share actually labeled Legendary. Its Brier score is the average squared difference between score and label.

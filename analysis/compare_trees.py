@@ -34,7 +34,7 @@ def summarize(data, extra, j):
 if __name__ == '__main__':
     old, new = load('data.js', True), load('data.js')
     before, after = load('extra.js', True), load('extra.js')
-    assert old['models'] == new['models']
+    assert old['models'] == new['models'][:len(old['models'])]
     # Includes IDs, generations, labels, stats and the three unchanged models.
     assert [r[:15] for r in old['rows']] == [r[:15] for r in new['rows']]
     for j in [3, 4]:

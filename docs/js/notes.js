@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
   const picks = [
-    ['Articuno','Dragonite','Dragonite has 20 more base stat points, but Articuno is the Legendary. At 50%, all five models passed over both.'],
+    ['Articuno','Dragonite','Dragonite has 20 more base stat points, but Articuno is the Legendary. At 50%, only XGBoost got both right.'],
     ['Mega Garchomp','Mewtwo','With 170 Attack and 700 points overall, Mega Garchomp even outscored Mewtwo on the total. The picture shows regular Garchomp.'],
     ['Slaking','Kyogre','Slaking and Kyogre each have 670 points. A model that only sees the total has to give them the same score in this test.'],
     ['Kyogre','Slaking','Kyogre has 75 more Special Defense points than Slaking. At 50%, nearest neighbors picked Kyogre and passed over Slaking.'],
@@ -24,7 +24,7 @@
       caught=-1;$('left').value=current;$('right').value=byName(ref);compare();
     };
     const wrong=models.filter((_,j)=>Number(r[12+j]>=cutoff())!==r[5]).length;
-    $('voteTitle').textContent=wrong+' of 5 wrong at '+Math.round(cutoff()*100)+'%';
+    $('voteTitle').textContent=wrong+' of '+models.length+' wrong at '+Math.round(cutoff()*100)+'%';
     $('votes').innerHTML=models.map((name,j)=>{
       const score=r[12+j], miss=Number(score>=cutoff())!==r[5];
       return '<div class="'+(miss?'oops':'')+'"><span>'+name+'</span><b>'+pct(score)+'</b><span>'+(miss?'✗ ':'✓ ')+call(score)+'</span></div>';

@@ -16,8 +16,8 @@ for(const file of ['data/data','data/extra','data/robustness','data/diagnostics'
   vm.runInContext(fs.readFileSync('docs/'+file+'.js','utf8'),context);
 }
 vm.runInContext(`
-assert.match($('voteTitle').textContent,/5 of 5 wrong/);
-for(let g=0;g<=6;g++)for(let j=0;j<5;j++){
+assert.match($('voteTitle').textContent,/5 of 7 wrong/);
+for(let g=0;g<=6;g++)for(let j=0;j<models.length;j++){
   $('who').value=j;$('who').change();
   $('when').value=g;$('when').change();
   for(let k=0;k<4;k++){
@@ -35,4 +35,4 @@ $('picks').onclick({target:{closest:()=>({dataset:{row:rows.findIndex(r=>r[1]===
 $('pairLink').onclick();
 assert.match($('caseTitle').textContent,/Slaking and Kyogre/);
 `,context);
-console.log('All 140 matrix counts, plots and comparison link passed.');
+console.log('All 196 matrix counts, plots and comparison link passed.');

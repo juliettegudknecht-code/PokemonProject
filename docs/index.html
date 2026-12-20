@@ -7,16 +7,16 @@
 <link rel="preload" href="fonts/itim-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
 <title>Pokemon ML Legendary Analysis, by Juliette Gudknecht</title>
-<meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
+<meta name="description" content="Predicting Legendary status from Pokémon base stats with seven machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=aligned1">
-<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=models4"></script>
+<script defer src="data/data.js?v=seven1"></script><script defer src="data/extra.js?v=seven1"></script><script defer src="data/robustness.js?v=seven1"></script><script defer src="js/app.js?v=dex1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music13"><script defer src="js/theme.js?v=auto1"></script>
 <link rel="stylesheet" href="assets/charts.css?v=matte1">
-<script defer src="js/charts.js?v=compact3"></script>
+<script defer src="js/charts.js?v=seven1"></script>
 <link rel="stylesheet" href="assets/policies.css?v=matte1">
 <link rel="stylesheet" href="assets/notes.css?v=outline1">
-<script defer src="data/diagnostics.js?v=1"></script>
-<script defer src="js/notes.js?v=1"></script>
+<script defer src="data/diagnostics.js?v=seven1"></script>
+<script defer src="js/notes.js?v=seven1"></script>
 <link rel="stylesheet" href="assets/notebook.css?v=models4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -25,8 +25,10 @@
 <meta name="apple-mobile-web-app-title" content="Poké Notes">
 <script defer src="js/install.js"></script>
 <link rel="stylesheet" href="assets/reader.css">
-<script defer src="data/code.js"></script>
+<script defer src="data/code.js?v=seven1"></script>
 <script defer src="js/reader.js"></script>
+<link rel="stylesheet" href="assets/dex.css">
+<script defer src="js/intro.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
@@ -34,7 +36,7 @@
 <nav><a class="signature" href="https://juliettegudknecht-code.github.io/portfolio/"><i aria-hidden="true"></i> <span>Pokemon ML Legendary Analysis, <small>by Juliette Gudknecht</small></span></a>
 <button id="viewCode" aria-haspopup="dialog">View code</button></nav>
 </header>
-<div id="offline" hidden role="status">Offline · Artwork and music need a connection.</div>
+<div id="offline" hidden role="status">Offline · Music and some artwork need a connection.</div>
 <main id="main" class="wrap">
 <div class="tabs" aria-label="Project sections" role="navigation">
 <a href="#compare">Overview</a><a href="#results">Results</a><a href="#models">Models</a><a href="#fooled">Model mistakes</a><a href="#explore">Data</a><a href="#methods">Methods</a></div>
@@ -53,13 +55,14 @@
 </svg></div>
 <div class="opening">
 <div><h1>Can you spot a <em>Legendary</em> Pokémon by its stats?</h1>
-<p>I tried five machine learning models on 800 Pokémon entries. Slaking and Kyogre both have 670 points, but only Kyogre is Legendary!</p>
+<p>Slaking and Kyogre both have 670 points. Only Kyogre is Legendary! I tested seven models on 800 Pokédex entries to see if they could tell the difference.</p>
 
 <div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
+<button id="playIntro">▷ Replay intro</button>
 <button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><div class="audioLinks"><button id="closeMusic">Close player</button><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></div>
 </div></div></div>
-<div class="sticker" aria-hidden="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/25.svg"><svg viewBox="0 0 200 160" fill="none" stroke="#593953" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42q7 1 11-16 0 15 9 16-11 4-11 13-2-10-9-13Z" fill="#ffce57"/><path d="M49 29 43 12m14 15 4-11M39 38l-10-7M162 104l17-6m-14 14 21 4m-24 4 9 9"/><path d="M12 127q19 16 35 11m-9-8 11 8-12 7" stroke="#aa3655"/></svg></div>
+<div class="sticker" aria-hidden="true"><img alt="" src="assets/featured/25.svg"><svg viewBox="0 0 200 160" fill="none" stroke="#593953" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42q7 1 11-16 0 15 9 16-11 4-11 13-2-10-9-13Z" fill="#ffce57"/><path d="M49 29 43 12m14 15 4-11M39 38l-10-7M162 104l17-6m-14 14 21 4m-24 4 9 9"/><path d="M12 127q19 16 35 11m-9-8 11 8-12 7" stroke="#aa3655"/></svg></div>
 </div>
 
 <div class="casebar"><h2 id="caseTitle">Slaking and Kyogre</h2>
@@ -106,7 +109,7 @@
 <path d="M18 8L19.6 11.5L23.5 12L20.6 14.5L21.3 18L18 16.3L14.7 18L15.4 14.5L12.5 12L16.4 11.5Z" fill="#fffbe6" stroke-width=".8"/>
 </g></symbol></svg>
 <div class="takeaways">
-<p><b><svg aria-hidden="true"><use href="#cup"/></svg>Decision tree</b><strong>Most Legendaries found</strong>My tree found 41 of the 65 Legendaries! It also picked 26 Pokémon by mistake.</p>
+<p><b><svg aria-hidden="true"><use href="#cup"/></svg>Gaussian NB</b><strong>Most Legendaries found</strong>It found 49 of the 65 Legendaries! It also picked 39 Pokémon by mistake.</p>
 <p><b><svg aria-hidden="true"><use href="#cup"/></svg>Logistic regression</b><strong>Fewest false alarms</strong>Only 2 of its 21 picks were wrong! It missed 46 Legendaries, including Mewtwo.</p>
 <p><b><svg aria-hidden="true"><use href="#cup"/></svg>Nearest neighbors</b><strong>Best overall ranking</strong>It put more Legendaries near the top of the list, just edging out logistic regression.</p>
 </div>
@@ -157,7 +160,7 @@
 <path d="M43 10v26" stroke-dasharray="2 2"/>
 <text x="51" y="29" fill="currentColor" stroke="none" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="1">PAGE 03</text>
 </svg></div>
-<div class="chapter"><h2>Five ML models</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
+<div class="chapter"><h2>Seven ML models</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
 <p>Only Kyogre is Legendary! A model picks a Pokémon if its score meets the cutoff. Tap a model to see how it works.</p>
 <div class="cutLine">
 <label for="threshold">Cutoff <output id="pct" for="threshold"></output></label>
@@ -175,7 +178,12 @@
 <details><summary><span class="modelName"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8v7H6v8m10-8h10v8"/><circle cx="16" cy="6" r="4"/><circle cx="6" cy="26" r="4"/><circle cx="26" cy="26" r="4"/></svg><span>Decision tree<small>Asks yes-or-no questions</small></span></span><span class="guess"></span><span class="guess"></span></summary>
 <p>One question might be “Is Attack above 100?” Slaking has 160 and Kyogre has exactly 100, so they’d follow different branches.</p></details>
 <details><summary><span class="modelName"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 9L1 23h14zM8 23v5M24 8l7 15H17zM24 23v5"/><path d="M16 2L6 21h20zM16 21v8"/></svg><span>Random forest<small>Averages many decision trees</small></span></span><span class="guess"></span><span class="guess"></span></summary>
-<p>I trained 150 trees on slightly different samples of Pokémon. Their average score puts Kyogre ahead of Slaking.</p></details></div>
+<p>I trained 150 trees on slightly different samples of Pokémon. Their average score puts Kyogre ahead of Slaking.</p></details>
+<details><summary><span class="modelName"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 2L5 18h10l-2 12 14-17H17Z"/></svg><span>XGBoost<small>Builds trees that correct earlier mistakes</small></span></span><span class="guess"></span><span class="guess"></span></summary>
+<p>Each new tree focuses on what the earlier trees got wrong. XGBoost gave Kyogre 84.8% and Slaking 36%. It got both right at 50%!</p></details>
+<details><summary><span class="modelName"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26C11 26 10 5 16 5S21 26 30 26ZM16 5v21"/></svg><span>Gaussian NB<small>Checks how typical each stat is</small></span></span><span class="guess"></span><span class="guess"></span></summary>
+<p>Gaussian Naive Bayes compares each stat with the usual range for each group. It treats the stats as independent clues. Slaking fooled this one with a score of 96%!</p></details>
+</div>
 <p id="pairOutcome" aria-live="polite"></p>
 <h3>Legendaries found</h3>
 <div class="cohort"><label>Test generation <select id="fold"></select></label>
@@ -223,7 +231,7 @@
 <text x="51" y="29" fill="currentColor" stroke="none" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="1">PAGE 04</text>
 </svg></div>
 <h2>Model mistakes</h2>
-<p>I had to double-check Articuno. At the usual 50% cutoff, all five models missed it! And every single one picked Mega Garchomp, who isn’t Legendary.</p>
+<p>Only XGBoost and Gaussian NB spotted Articuno at 50%! All seven models picked Mega Garchomp, who isn’t Legendary.</p>
 <div id="picks" role="group" aria-label="Featured Pokémon"></div>
 <div class="postcard">
 <div id="story" aria-live="polite"></div>
@@ -300,10 +308,10 @@
 <details><summary>2022 dataset</summary><p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my original notebook. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels throughout. The models predict those labels, which can differ from current classifications.</p></details>
 <details><summary>Inputs</summary><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p></details>
 <details><summary>Training and testing</summary><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
-<p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/analysis.py">Python code</a> includes the full search grid.</p>
+<p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. I brought XGBoost back from my 2022 project! I used 80 trees and tested depths of 2 and 3. For Gaussian Naive Bayes, I tried three levels of variance smoothing. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/analysis.py">Python code</a> includes the full search grid.</p>
 <p>For the decision tree, I favored stronger pruning when the validation scores were within two AP points of the best. For the random forest, each of the 150 trees drew an 80% bootstrap sample. I tried depth limits of 3 and 4 and minimum leaf sizes of 8 and 14.</p></details>
 <details><summary>Additional tests</summary><p>To predict a later generation, I used only earlier generations to choose the settings and train each model. I needed at least two generations to choose settings, so Generation III was the first I could test. For the paired bootstrap, I used all six generations from the 2026 analysis. Both tests are in extensions.py.</p></details>
-<h3>Limitations</h3><p>In a separate check on newer generations, all five models had lower average precision. I’d be cautious about using these rankings beyond Generations I–VI. Each form counts once in the main analysis, so Pokémon with several forms have more weight. Scores can vary in scale across folds. If you change the cutoff here, you’re trying it on the same 800 entries. I’d need a new test set to see how well that cutoff holds up.</p><p><a href="https://github.com/juliettegudknecht-code/PokemonProject#run-the-analysis">Reproduce the results</a></p>
+<h3>Limitations</h3><p>In a separate check on newer generations, the original five models in this comparison had lower average precision. I’d be cautious about using these rankings beyond Generations I–VI. Each form counts once in the main analysis, so Pokémon with several forms have more weight. Scores can vary in scale across folds. If you change the cutoff here, you’re trying it on the same 800 entries. I’d need a new test set to see how well that cutoff holds up.</p><p><a href="https://github.com/juliettegudknecht-code/PokemonProject#run-the-analysis">Reproduce the results</a></p>
 </section>
 </main>
 <footer class="wrap"><div class="policy-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>Artwork via <a href="https://github.com/PokeAPI/sprites">PokéAPI</a>. Alternate forms share an illustration. Pokémon and its artwork belong to their respective owners.</footer>
@@ -317,5 +325,14 @@
 </div></div>
 <div id="pages" tabindex="0"></div>
 <div class="readerFoot"><small>Python · Read only</small><a id="sourceFile" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+</dialog>
+<dialog id="introReel" aria-label="Pokémon photo intro">
+<div class="reelTop"><span>Pokémon · Gen I–VI</span><button id="skipIntro" autofocus>Skip intro ›</button></div>
+<div class="reelPage">
+<p>Can you spot a Legendary?</p>
+<div id="photos"></div>
+<div id="reelSteps" aria-hidden="true"></div>
+</div>
+<div class="reelFoot"><span>by Juliette Gudknecht</span><button id="introMusic">Music</button></div>
 </dialog>
 </body></html>

@@ -18,7 +18,7 @@ def explain(data):
     g = np.array([r[4] for r in rows])
     models, _ = settings()
     assert list(models) == data['models'] and STATS == data['stats']
-    importance = np.zeros((5, 6, 6))
+    importance = np.zeros((len(models), 6, 6))
     weights = []
     for gen in range(1, 7):
         test = g == gen

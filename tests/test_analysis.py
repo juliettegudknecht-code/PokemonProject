@@ -16,7 +16,7 @@ class PredictionChecks(unittest.TestCase):
         data = json.loads((ROOT / 'docs/data/data.js').read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))
         rows = data['rows']
         self.assertEqual(len(rows), 800)
-        self.assertEqual(len(data['audit']), 30)
+        self.assertEqual(len(data['audit']), 6 * len(data['models']))
         self.assertEqual(raw.groupby('#').Generation.nunique().max(), 1)
         self.assertEqual(len(set(r[1] for r in rows)), 800)
         np.testing.assert_array_equal([r[6:12] for r in rows], raw[data['stats']])
@@ -48,7 +48,7 @@ class PredictionChecks(unittest.TestCase):
         for d in extra['forward']:
             labels = raw.loc[raw.Generation == d['gen'], 'Legendary']
             self.assertEqual((d['n'], d['positives']), (len(labels), labels.sum()))
-            self.assertEqual(len(d['scores']), 5)
+            self.assertEqual(len(d['scores']), len(base['models']))
             self.assertTrue(all(0 <= v <= 1 for v in d['scores']))
         metrics = base['metrics']['0']
         for j, (point, low, high) in enumerate(extra['differences'], 1):
@@ -71,12 +71,12 @@ class PredictionChecks(unittest.TestCase):
         self.assertAlmostEqual(weights[labels].sum(), 46)
         self.assertEqual([c['model'] for c in checks], data['models'] + ['Raw stat total'])
         for j, check in enumerate(checks):
-            scores = raw.Total if j == 5 else pd.Series([r[12+j] for r in data['rows']])
+            scores = raw.Total if j == len(data['models']) else pd.Series([r[12+j] for r in data['rows']])
             by_gen = []
             for gen, group in raw.groupby('Generation'):
                 idx = group.index
                 by_gen.append(average_precision_score(labels[idx], scores[idx]))
-                if j < 5:
+                if j < len(data['models']):
                     expected = data['metrics'][str(gen)][j]['auc']
                     self.assertEqual(round(float(roc_auc_score(labels[idx], scores[idx])), 5), expected)
                 if j == 0:

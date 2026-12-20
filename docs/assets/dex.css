@@ -1,0 +1,41 @@
+/* Pokédex entries */
+#pair .portrait{background-color:#fffdf7;border:1px solid #806d83;transform:none;border-radius:14px;padding-top:10px;box-shadow:none}
+#pair .portrait:before{display:none}
+#pair .portrait:hover{border-color:#a42d65;outline:2px solid #b7387526}
+#pair .serial{font:700 13px Nunito,Arial;color:#534c63;letter-spacing:1px}
+#pair .portrait img{height:clamp(124px,12vw,154px);width:100%;background:radial-gradient(circle,var(--type-color) 0 42%,transparent 43% 45%,var(--type-color) 46% 47%,transparent 48%);filter:none}
+#pair .portrait strong{font:700 25px/1.1 Nunito,Arial;color:#342c45}
+#pair .types span{border:0;border-radius:5px;padding:2px 14px}
+#pair .change{margin-top:4px}
+#pair .bar i{border-radius:2px;background:#e7e4eb;position:relative}
+#pair .bar i:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(10% - 2px),#fffdf6 calc(10% - 2px) 10%)}
+#pair .bar i b{border:0;border-radius:0;background:#dc5584}
+#pair .bar i:last-child b{background:#7063bf}
+#pair .bar i b:after{display:none}
+#playIntro{font:700 14px Nunito,Arial;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:8px 5px;order:1}
+#themePlayer{order:2}
+body:has(#introReel[open]){overflow:hidden}
+#introReel{width:min(820px,95vw);max-width:96vw;max-height:92dvh;padding:0;border:2px solid #41334e;border-radius:20px;background:#fffdf6;overflow:auto}
+#introReel::backdrop{background:#24192fee}
+.reelTop,.reelFoot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 4%;font:600 clamp(18px,3vw,26px) Caveat,Itim,cursive}
+.reelTop{background:#ffc4d9;border-bottom:2px solid #41334e}
+.reelFoot{border-top:1px solid #cfc1ce}
+#introReel button{padding:8px 10px;font:700 14px Nunito,Arial;background:#fffdf7;border-color:#765875}
+.reelPage{background:repeating-linear-gradient(transparent 0 29px,#d5e2ee 29px 30px);padding:2% 4% 3%;text-align:center}
+.reelPage p{font:600 clamp(26px,5vw,48px)/1.1 Caveat,Itim,cursive;margin:0 0 3%}
+.duo:not([hidden]){display:grid;grid-template-columns:repeat(2,1fr);gap:4%}
+.duo figure{margin:0;min-width:0}
+.duo .sprite{display:block;margin:0 auto;width:100%;height:min(33vw,34dvh,255px);object-fit:contain;background:radial-gradient(circle,var(--type-color) 0 45%,transparent 45.5%)}
+.duo .sprite[hidden]{visibility:hidden}
+.duo figcaption{font:700 clamp(17px,3.5vw,29px) Nunito,Arial}
+.duo small{display:block;font:700 14px Nunito,Arial;margin-top:6px}
+#reelSteps{display:flex;justify-content:center;gap:6px;margin-top:3%}
+#reelSteps i{width:10%;height:5px;border-radius:4px;background:#ded7e5}
+#reelSteps .seen{background:#b23267}
+@media(max-width:740px){
+ #pair .portrait img{height:clamp(72px,22vw,98px)}
+ #pair .portrait strong{font-size:19px}
+ #pair .types span{padding:2px 6px}
+ #pair .serial{font-size:11px}
+ #playIntro{font-size:13px}
+}

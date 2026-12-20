@@ -13,6 +13,8 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.naive_bayes import GaussianNB
+from xgboost import XGBClassifier
 
 ROOT = Path(__file__).resolve().parents[1]
 STATS = ['HP', 'Attack', 'Defense', 'Sp. Atk', 'Sp. Def', 'Speed']
@@ -36,14 +38,18 @@ def settings():
         'Logistic regression': make_pipeline(StandardScaler(), LogisticRegression()),
         'Nearest neighbors': make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=9)),
         'Decision tree': DecisionTreeClassifier(random_state=42),
-        'Random forest': RandomForestClassifier(n_estimators=150, max_samples=.8, random_state=42)
+        'Random forest': RandomForestClassifier(n_estimators=150, max_samples=.8, random_state=42),
+        'XGBoost': XGBClassifier(n_estimators=80, learning_rate=.08, n_jobs=1, random_state=42),
+        'Gaussian NB': GaussianNB()
     }
     grids = [
         {'logisticregression__C': [.1, 1, 10]},
         {'logisticregression__C': [.01, .1, 1, 10]},
         {'kneighborsclassifier__n_neighbors': [5, 11, 23, 41]},
         {'max_depth': [4, 6], 'min_samples_leaf': [5, 15], 'ccp_alpha': [.001, .003, .006]},
-        {'max_depth': [3, 4], 'min_samples_leaf': [8, 14]}
+        {'max_depth': [3, 4], 'min_samples_leaf': [8, 14]},
+        {'max_depth': [2, 3], 'min_child_weight': [1, 5]},
+        {'var_smoothing': [1e-9, .01, .1]}
     ]
     return models, grids
 

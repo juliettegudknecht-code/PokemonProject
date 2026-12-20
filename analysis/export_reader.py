@@ -7,7 +7,7 @@ source = (root / 'analysis/analysis.py').read_text()
 sections = [
     ('Imports and stats', 'I used the six base stats for each Pokémon.', '"""Rebuild'),
     ('Names and scoring', 'I cleaned up the names and counted the hits, misses and false alarms.', 'def display('),
-    ('Five models', 'These are the models and settings I tried.', 'def settings('),
+    ('Seven models', 'These are the models and settings I tried.', 'def settings('),
     ('Tree selection', 'When two trees scored about the same, I picked the simpler one.', 'def select_pruned_tree('),
     ('Training and testing', 'I left one generation out at a time. Its Pokémon only came in for the final test.', 'def build('),
     ('Saved results', 'This is where I saved the predictions for the site.', "if __name__ =="),

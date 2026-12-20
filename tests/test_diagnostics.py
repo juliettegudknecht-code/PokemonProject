@@ -23,7 +23,7 @@ class Diagnostics(unittest.TestCase):
     def test_importance(self):
         data = read('diagnostics.js')
         drops = np.array(data['importance'])
-        self.assertEqual(drops.shape, (5, 6, 6))
+        self.assertEqual(drops.shape, (7, 6, 6))
         self.assertTrue((np.abs(drops) <= 1).all())
         self.assertEqual(data['repeats'], 20)
-        self.assertEqual(drops.mean(axis=1).argmax(axis=1).tolist(), [3, 3, 3, 3, 5])
+        self.assertEqual(drops.mean(axis=1).argmax(axis=1).tolist(), [3, 3, 3, 3, 5, 5, 3])

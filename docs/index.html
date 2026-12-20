@@ -9,12 +9,12 @@
 <title>Predicting Legendary Pokémon with Machine Learning | Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=matte1">
-<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=notes1"></script>
+<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=outline1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music12"><script defer src="js/theme.js?v=optin1"></script>
 <link rel="stylesheet" href="assets/charts.css?v=matte1">
 <script defer src="js/charts.js?v=1"></script>
 <link rel="stylesheet" href="assets/policies.css?v=matte1">
-<link rel="stylesheet" href="assets/notes.css?v=paper2">
+<link rel="stylesheet" href="assets/notes.css?v=outline1">
 <script defer src="data/diagnostics.js?v=1"></script>
 <script defer src="js/notes.js?v=1"></script>
 </head>
@@ -26,18 +26,18 @@
 </header>
 <main id="main" class="wrap">
 <div class="tabs" aria-label="Project sections" role="navigation">
-<a href="#compare">Compare</a><a href="#fooled">Mistakes</a><a href="#results">Results</a><a href="#models">Models</a><a href="#explore">Pokédex</a><a href="#methods">Methods</a></div>
+<a href="#compare">Overview</a><a href="#results">Results</a><a href="#models">Models</a><a href="#fooled">Mistakes</a><a href="#explore">Data</a><a href="#methods">Methods</a></div>
 <div id="audioDock" hidden><span>Pokémon Theme</span><button id="dockToggle">Pause</button><button id="dockClose" aria-label="Close player">×</button></div>
 <section id="compare">
 <div class="opening">
 <div><h1>Predicting <em>Legendary</em> Pokémon with Machine Learning</h1>
-<p>I first did this analysis for a <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python class in 2022</a>. Four years later, I still love stats and Pokémon :-)</p><p>So I pulled up my old notebook for fun and tested <strong>five machine learning models</strong> on 800 entries from Generations I–VI. I wanted to see how often they could pick out the Legendaries from base stats alone.</p><div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
+<p>I first did this analysis for a <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python class in 2022</a>. Four years later, I still love stats and Pokémon :-)</p><p>I tested <strong>five models</strong> on 800 entries from Generations I–VI. I gave them only base stats and left out a whole generation each time. Nearest neighbors ranked Legendaries best by a small margin. <a href="#results">See the results</a></p><div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
 <button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><div class="audioLinks"><button id="closeMusic">Close player</button><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></div>
 </div></div></div>
 <div class="sticker" aria-hidden="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/25.svg"><svg viewBox="0 0 200 160" fill="none" stroke="#593953" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42q7 1 11-16 0 15 9 16-11 4-11 13-2-10-9-13Z" fill="#ffce57"/><path d="M49 29 43 12m14 15 4-11M39 38l-10-7M162 104l17-6m-14 14 21 4m-24 4 9 9"/><path d="M12 127q19 16 35 11m-9-8 11 8-12 7" stroke="#aa3655"/></svg></div>
 </div>
-<p>All five models missed Articuno at the 50% cutoff. <a href="#fooled">See which other Pokémon fooled them.</a></p>
+
 <div class="casebar"><h2 id="caseTitle">Slaking and Kyogre</h2>
 <div><button id="previousPair" aria-label="Previous featured pair">←</button><span id="step"></span><button id="nextPair" aria-label="Next featured pair">→</button></div></div>
 <p id="prompt" role="status">Slaking and Kyogre each have 670 points. Only one is Legendary.</p>
@@ -50,10 +50,78 @@
 <div id="options"></div></dialog>
 <p id="observation"></p>
 <details id="collection"><summary id="savedTitle"><span id="partyCount">My party</span><span id="slots" aria-hidden="true"></span></summary><p>Save up to six favorites in this browser. Choose a card to compare it with the second Pokémon.</p><div id="cards"></div></details>
-<h3>Model Predictions</h3>
+<h3>Model predictions</h3>
 <p>Each score comes from a model trained without that Pokémon’s generation. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
 <div class="scroll" id="predictions"></div>
 <p class="note">I didn’t calibrate these scores. An 80% score doesn’t necessarily mean an 80% chance of being Legendary. <a href="#models">Change the cutoff →</a> · <a href="#results">View results →</a></p>
+</section>
+<section id="results" hidden>
+<div class="chapter"><h2>Results</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
+<p>Only 65 of the 800 entries are Legendary. I checked how well each model ranked those 65 and how many it picked at a 50% cutoff.</p>
+<div id="mainResults" class="scroll"></div>
+<p class="note">Average precision (AP) is higher when more Legendaries appear near the top of the list. A false alarm is a Pokémon the model incorrectly called Legendary.</p>
+<p>For a short list, I’d use six-stat logistic regression. It got 19 of its 21 picks right. The decision tree found more than twice as many Legendaries, but I’d have to sort through 26 false alarms.</p>
+<p><a href="#models">Try a different cutoff</a> · <a href="#fooled">See which Pokémon fooled my models</a></p>
+<h3>Predicting the next generation</h3>
+<p>The total alone ranked Legendaries best in Generation V. In VI, the random forest edged it out by less than a third of a percentage point.</p>
+<p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species. Some of those forms came out after the generation I’m testing. This comparison follows species generations rather than historical release dates.</p>
+<div class="trendPair"><div><div id="bygen" role="group" aria-label="Test generation"></div>
+<div id="forecast" aria-live="polite"></div>
+<p class="note">Average precision (AP) rewards a model for putting Legendaries near the top of its list. Higher is better. The share of Legendary entries varies by generation, so compare models within each test.</p>
+<p>Nearest neighbors did best in Generations III and IV. Generation VI had just eight Legendaries, so moving even one down the list can make a big difference.</p>
+</div>
+<figure class="sketch"><figcaption>Average precision by generation</figcaption>
+<label>Compare with the total<select id="trendModel"></select></label>
+<p><b>✦ Selected model</b> &nbsp; <strong>○ Total only</strong></p>
+<div id="trend" aria-live="polite"></div>
+<p>Each point is a separate test using only earlier generations for training.</p></figure></div>
+<h3>How reliable are the rankings?</h3>
+<details><summary>Counting alternate forms</summary>
+<p>There are 65 Legendary entries, but only 46 distinct Legendary Pokémon. I wanted to know whether counting every form separately changed which model came out ahead.</p>
+<div id="robustness" class="scroll"></div>
+<p class="note">I scored the same predictions three ways. The first column counts each entry equally. The second gives each generation equal weight. The third gives each species one vote, so a Pokémon with four forms gets a quarter of a vote per form.</p>
+<p>Nearest neighbors ranked first by entry and by generation. Giving each species equal weight put logistic regression ahead by just 0.8 percentage points. That’s too close for me to pick a winner.</p>
+<details><summary>Why the two totals differ</summary><p>“Raw stat total” simply ranks Pokémon by total points. “Total only” uses logistic regression on that same number. They give the same ranking within each generation. Fitting a separate regression for each holdout changes how the scores line up when I pool them.</p></details>
+</details>
+<details><summary>Six stats versus the total</summary>
+<p>Dots to the right of zero mean the model ranked Legendaries better than the total alone. Dots to the left mean it did worse. I drew 2,000 samples to see how much the results depended on which Pokémon were included. The lines show the middle 95% of those differences.</p>
+<div id="intervals"></div>
+<p>When I gave logistic regression all six stats separately, average precision went up 6.0 points. The interval runs from −1.6 to +14.1, so the data are also consistent with a small drop.</p>
+<details><summary>How I calculated the intervals</summary><p>I resampled Pokédex numbers within each generation, keeping all forms together. Every model was evaluated on the same draw. I held the fitted predictions fixed, so these ranges describe sensitivity to the Pokémon in the sample. They do not include the uncertainty of retraining or predicting an entirely new generation.</p></details>
+</details>
+</section>
+<section id="models" hidden>
+<div class="chapter"><h2>Model performance</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
+<p>If I guessed “not Legendary” every time, I’d get 735 out of 800 right. That’s 91.9% accuracy for a model that misses every Legendary.</p>
+<h3>Changing the cutoff</h3>
+<p>Lower the cutoff to see which models find more Legendaries and how many extra false alarms come with them.</p>
+<div class="choices"><label>Test generation<select id="fold"></select></label><label>Prediction cutoff <output id="pct" for="threshold"></output><input type="range" min="1" max="99" value="50" id="threshold"></label></div>
+<div id="summary" aria-live="polite"></div>
+<div class="scroll" id="metrics"></div>
+<p class="note">Average precision (AP) measures how well a model ranks Legendaries. Precision tells you what fraction of its picks were Legendary. Recall tells you what fraction of all Legendaries it found. A dash means the model picked none.</p>
+
+<figure class="sketch singlePlot"><figcaption>Legendaries found</figcaption>
+<p>Each pink tick is a correct pick. Each dot is a missed Legendary. False positives are listed separately.</p>
+<div id="foundPlot"></div></figure>
+<p><a href="#fooled">Explore mistakes, stat importance and score calibration</a></p>
+<h3>Training and testing</h3>
+<div class="trendPair"><div><p>I compared scores on the Pokémon each model learned from with scores on the generation I left out. A big drop can mean the model learned patterns that don’t carry over.</p>
+<p>The forest averaged 84.1% AP in training and 74.1% on new generations. Nearest neighbors stayed close to 78.5% on both.</p><p class="note">This chart always shows all six generations. The controls above only change the prediction counts and metrics for the selected sample.</p></div><figure class="sketch"><figcaption>Training vs. test</figcaption>
+<p><strong>○ Training AP</strong> &nbsp; <b>✦ Test AP</b><br>Average precision across six tests.</p>
+<div id="gapPlot"></div></figure></div>
+<details><summary>Scores and settings by generation</summary>
+<label>Model<select id="diagnostic"></select></label>
+<div class="scroll" id="audit"></div>
+<p class="note">Training AP uses records the model already saw. Inner AP averages validation scores during tuning. Test AP uses a completely separate generation. Compare it with that generation’s Legendary share. A wide gap can reflect overfitting, differences between generations or a small test sample.</p>
+<a href="#explore" id="mistakes">Open this model’s errors in the data table</a>
+</details>
+<details><summary>Pruning the trees</summary>
+<p>My first attempt at a smaller decision tree made the gap look better, but test AP dropped from 57.8% to 48.3%. I tried pruning weaker branches instead. For the forest, I limited the depth of each tree and required more observations per leaf.</p>
+<div class="scroll" id="pruning"></div>
+<p class="note">These are averages across six held-out generations. The gap is training AP minus test AP, in percentage points. The cutoff and generation filters above don’t change this comparison.</p>
+<p>The smaller trees scored lower on the Pokémon they trained on and about the same on the ones I held back. The forest made four false alarms instead of ten at the 50% cutoff. It also found six fewer Legendaries. The pruned tree still found 41, with two fewer false alarms.</p>
+<p>I used the same generations to compare versions, so I’d want to check these changes on a new generation before calling them an improvement.</p>
+</details>
 </section>
 <section id="fooled" hidden>
 <h2>Pokémon that fooled my models</h2>
@@ -88,66 +156,9 @@
 <div class="scroll" id="calTable"></div>
 </details>
 </section>
-<section id="results" hidden>
-<div class="chapter"><h2>Results by Generation</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
-<p>At the 50% cutoff, the decision tree found 41 of the 65 Legendaries. It also picked 26 Pokémon that weren’t Legendary. Logistic regression with all six stats found only 19, but it made just two mistakes among its picks.</p>
-<p>So if I wanted a short list of likely Legendaries, I’d use logistic regression. If I wanted to find as many as possible and didn’t mind checking the list myself, I’d start with the tree.</p>
-<h3>Predicting the next generation</h3>
-<p>The total alone ranked Legendaries best in Generation V. In VI, the random forest edged it out by less than a third of a percentage point.</p>
-<p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species. Some of those forms came out after the generation I’m testing. This comparison follows species generations rather than historical release dates.</p>
-<div class="trendPair"><div><div id="bygen" role="group" aria-label="Test generation"></div>
-<div id="forecast" aria-live="polite"></div>
-<p class="note">Average precision (AP) rewards a model for putting Legendaries near the top of its list. Higher is better. The share of Legendary entries varies by generation, so compare models within each test.</p>
-<p>Nearest neighbors did best in Generations III and IV. Generation VI had just eight Legendaries, so moving even one down the list can make a big difference.</p>
-</div>
-<figure class="sketch"><figcaption>Average precision by generation</figcaption>
-<label>Compare with the total<select id="trendModel"></select></label>
-<p><b>✦ Selected model</b> &nbsp; <strong>○ Total only</strong></p>
-<div id="trend" aria-live="polite"></div>
-<p>Each point is a separate test using only earlier generations for training.</p></figure></div>
-<h3>Alternate forms and model rankings</h3>
-<p>There are 65 Legendary entries, but only 46 distinct Legendary Pokémon. I wanted to know whether counting every form separately changed which model came out ahead.</p>
-<div id="robustness" class="scroll"></div>
-<p class="note">I scored the same predictions three ways. The first column counts each entry equally. The second gives each generation equal weight. The third gives each species one vote, so a Pokémon with four forms gets a quarter of a vote per form.</p>
-<p>Nearest neighbors ranked first by entry and by generation. Giving each species equal weight put logistic regression ahead by just 0.8 percentage points. That’s too close for me to pick a winner.</p>
-<details><summary>Why the two totals differ</summary><p>“Raw stat total” simply ranks Pokémon by total points. “Total only” uses logistic regression on that same number. They give the same ranking within each generation. Fitting a separate regression for each holdout changes how the scores line up when I pool them.</p></details>
-<h3>Six stats versus the total</h3>
-<p>Dots to the right of zero mean the model ranked Legendaries better than the total alone. Dots to the left mean it did worse. I drew 2,000 samples to see how much the results depended on which Pokémon were included. The lines show the middle 95% of those differences.</p>
-<div id="intervals"></div>
-<p>When I gave logistic regression all six stats separately, average precision went up 6.0 points. The interval runs from −1.6 to +14.1, so the data are also consistent with a small drop.</p>
-<details><summary>Bootstrap Method</summary><p>I resampled Pokédex numbers within each generation, keeping all forms together. Every model was evaluated on the same draw. I held the fitted predictions fixed, so these ranges describe sensitivity to the Pokémon in the sample. They do not include the uncertainty of retraining or predicting an entirely new generation.</p></details>
-<a href="#models">Compare all five models</a>
-</section>
-<section id="models" hidden>
-<div class="chapter"><h2>Model Performance</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
-<p>If I guessed “not Legendary” every time, I’d get 735 out of 800 right. That’s 91.9% accuracy for a model that misses every Legendary.</p>
-<div class="choices"><label>Test generation<select id="fold"></select></label><label>Prediction cutoff <output id="pct" for="threshold"></output><input type="range" min="1" max="99" value="50" id="threshold"></label></div>
-<div id="summary" aria-live="polite"></div>
-<div class="plotPair">
-<figure class="sketch"><figcaption>Legendaries found</figcaption>
-<p>Each pink tick is a correct pick. Each dot is a missed Legendary. False positives are listed separately.</p>
-<div id="foundPlot"></div></figure>
-<figure class="sketch"><figcaption>Training vs. test</figcaption>
-<p><strong>○ Training AP</strong> &nbsp; <b>✦ Test AP</b><br>Six-generation averages, independent of the cutoff and filter.</p>
-<div id="gapPlot"></div></figure>
-</div>
-<p><a href="#fooled">See individual mistakes, stat importance and precision-recall curves →</a></p>
-<div class="scroll" id="metrics"></div>
-<p class="note">Average precision (AP) measures how well a model ranks Legendaries. Precision tells you what fraction of its picks were Legendary. Recall tells you what fraction of all Legendaries it found. A dash means the model picked none.</p>
-<h3>Pruning the trees</h3>
-<p>My first attempt at a smaller decision tree made the gap look better, but test AP dropped from 57.8% to 48.3%. I tried pruning weaker branches instead. For the forest, I limited the depth of each tree and required more observations per leaf.</p>
-<div class="scroll" id="pruning"></div>
-<p class="note">These are averages across six held-out generations. The gap is training AP minus test AP, in percentage points. The cutoff and generation filters above don’t change this comparison.</p>
-<p>The smaller trees scored lower on the Pokémon they trained on and about the same on the ones I held back. The forest made four false alarms instead of ten at the 50% cutoff. It also found six fewer Legendaries. The pruned tree still found 41, with two fewer false alarms.</p>
-<p>I used the same generations to compare versions, so I’d want to check these changes on a new generation before calling them an improvement.</p>
-<h3>Scores by generation</h3>
-<label>Model<select id="diagnostic"></select></label>
-<div class="scroll" id="audit"></div>
-<p class="note">Training AP uses records the model already saw. Inner AP averages validation scores during tuning. Test AP uses a completely separate generation. Compare it with that generation’s Legendary share. A wide gap can reflect overfitting, differences between generations or a small test sample.</p>
-<a href="#explore" id="mistakes">See the mistakes</a>
-</section>
 <section id="explore" hidden>
-<div class="chapter"><h2>Pokédex</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/133.svg"></div><p>Browse all 800 entries, including alternate forms. Select a name to compare it with another Pokémon.</p>
+<div class="chapter"><h2>Pokédex data</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/133.svg"></div><p>The dataset has 721 species and 800 entries, including alternate forms. Select a name to compare two Pokémon, or download the filtered predictions below.</p>
+<p><a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/Pokemon.csv">Original CSV</a> · <a href="#methods">How I prepared the data</a></p>
 <div class="filters">
 <label>Search<input type="search" id="search" placeholder="Name or number"></label>
 <label>Generation<select id="gen"></select></label><label>Type<select id="type"></select></label>
@@ -161,16 +172,17 @@
 </section>
 <section id="methods" hidden>
 <div class="chapter"><h2>Methods</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/201.svg"></div>
+<p><a href="https://github.com/juliettegudknecht-code/PokemonProject/tree/main/analysis">Python analysis</a> · <a href="https://github.com/juliettegudknecht-code/PokemonProject#run-the-analysis">Reproduce the results</a></p>
 <h3>2022 vs. 2026</h3>
 <p>In <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">my 2022 notebook</a> I randomly set aside 25% of the rows for testing. Different forms of the same Pokémon could land on opposite sides of that split.</p>
 <p>This time I left out a whole generation, trained on the other five and repeated that for each generation. That keeps all forms of a species together. Since the tests changed, comparing the two years’ scores directly would be misleading.</p>
 <h3>The 2022 dataset</h3>
 <p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels throughout. The models predict those labels, which can differ from current classifications.</p>
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
-<h3>Training and Testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
+<h3>Training and testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
 <p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/analysis.py">Python code</a> includes the full search grid.</p>
 <p>For the decision tree, I favored stronger pruning when the validation scores were within two AP points of the best. For the random forest, each of the 150 trees drew an 80% bootstrap sample. I tried depth limits of 3 and 4 and minimum leaf sizes of 8 and 14.</p>
-<h3>Additional Tests</h3><p>For the <a href="#results">forward test</a>, I tuned each model using only earlier generations. Each inner split trained on all generations before its validation generation. Generation III is the first possible outer test because tuning needs at least two earlier generations. The separate paired bootstrap uses the six held-out generations from the 2026 analysis. Both analyses are in <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/extensions.py">extensions.py</a>.</p>
+<h3>Additional tests</h3><p>For the <a href="#results">forward test</a>, I tuned each model using only earlier generations. Each inner split trained on all generations before its validation generation. Generation III is the first possible outer test because tuning needs at least two earlier generations. The separate paired bootstrap uses the six held-out generations from the 2026 analysis. Both analyses are in <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/extensions.py">extensions.py</a>.</p>
 <h3>Limitations</h3><p>In a separate check on newer generations, all five models had lower average precision. I’d be cautious about using these rankings beyond Generations I–VI. Each form counts once in the main analysis, so Pokémon with several forms have more weight. Scores can vary in scale across folds. If you change the cutoff here, you’re trying it on the same 800 entries. I’d need a new test set to see how well that cutoff holds up.</p>
 </section>
 </main>

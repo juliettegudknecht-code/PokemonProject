@@ -42,3 +42,11 @@
  #fooled details{padding:10px 1px}
  #importance>div{grid-template-columns:80px 1fr 68px;gap:5px;font-size:14px}
 }
+#models details,#results>details{margin:8px 0;border-top:1px dashed #c895af}
+#models summary,#results>details>summary{font:23px Itim,Arial;color:#80234a;padding:13px 0}
+#models .singlePlot{max-width:570px}
+#models .singlePlot svg{margin-left:0}
+#models .trendPair{margin-top:16px}
+#models .trendPair p:first-child{margin-top:0}
+#models .choices{align-items:end}
+#mainResults table{font-variant-numeric:tabular-nums}

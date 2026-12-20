@@ -276,3 +276,10 @@ $('pruning').innerHTML=table(['Model','Training AP','Test AP','Gap (points)'],
     return [row(models[j]+' (before)',oldTrain,oldTest),
       row(models[j]+' (now)',train,ROBUSTNESS[j].generation)];
   }));
+
+// The overview of results always uses all entries at the original 50% cutoff.
+$('mainResults').innerHTML=table(['Model','Average precision','Found out of 65','False alarms'],
+  models.map((label,j)=>{
+    const m=metrics[0][j];
+    return [label,pct(m.ap),m.counts[3],m.counts[1]];
+  }));

@@ -35,11 +35,11 @@ for(const id of ['left','right']){
 const cutoff=()=>Number($('threshold').value)/100;
 const call=s=>s>=cutoff()?'Legendary':'Not Legendary';
 const cases = [
-  ['Slaking','Kyogre','A tie at 670','Slaking and Kyogre each have 670 points. Only one is Legendary. Look at where those points went.'],
+  ['Slaking','Kyogre','Slaking and Kyogre','I picked these two because they both have 670 points. Only Kyogre is Legendary. Take a look at Special Defense.'],
   ['Dragonite','Articuno','Does the higher total win?', 'Dragonite has 20 more points than Articuno. The dataset labels Articuno as Legendary.'],
   ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has exactly 100 points in every stat. Mewtwo puts 154 into Special Attack alone.'],
-  ['Salamence','Latias','Another tie, another test', 'Both have 600 points. This time, compare their defenses.'],
-  ['Pikachu','Snorlax','Speed or staying power?', 'Pikachu is three times as fast by base Speed. Snorlax has more than four times the HP.']
+  ['Salamence','Latias','Salamence and Latias', 'Both have 600 points. This time, compare their defenses.'],
+  ['Pikachu','Snorlax','Pikachu and Snorlax', 'Pikachu is three times as fast by base Speed. Snorlax has more than four times the HP.']
 ];
 let active=0, picking='left';
 function feature(delta){
@@ -58,6 +58,8 @@ function renderOptions(){
 $('query').oninput=renderOptions;
 $('close').onclick=()=>$('chooser').close();
 $('pair').onclick=e=>{
+  const stat=e.target.closest('[data-stat]');
+  if(stat){annotate(+stat.dataset.stat);return}
   const btn=e.target.closest('[data-side]');
   if(!btn)return;
   picking=btn.dataset.side;
@@ -76,6 +78,13 @@ $('options').onclick=e=>{
   compare();
   document.querySelector('[data-side="'+picking+'"]').focus({preventScroll:true});
 };
+function annotate(k){
+  const labels=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
+  const a=rows[$('left').value], b=rows[$('right').value];
+  const share=r=>rows.filter(other=>other[k+6]<r[k+6]).length;
+  document.querySelectorAll('[data-stat]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.stat===k));
+  $('statNote').innerHTML='<strong>'+labels[k]+'</strong> · '+a[1]+' outranks '+share(a)+' of 800 entries. '+b[1]+' outranks '+share(b)+'. <small>Ties don’t count.</small>';
+}
 function compare(){
   drawParty();
   const pair=[$('left'),$('right')].map(el=>rows[el.value]);
@@ -88,8 +97,9 @@ function compare(){
   const bar=v=>'<i><b style="width:'+v/255*100+'%"></b></i>';
   const portrait=(r,side)=>'<button class="portrait '+side+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong><span>'+[r[2],r[3]].filter(Boolean).join(' / ')+'</span><small>'+truth(r)+'</small><span class="change">Change ↗</span></button>';
   $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Base total<b>'+total(b)+'</b></div>'+
-    stats.map((s,i)=>'<div class="bar">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</div>').join('')+
+    stats.map((s,i)=>'<button class="bar" data-stat="'+i+'" aria-pressed="false">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</button>').join('')+
     '</div>'+portrait(b,'right');
+  $('statNote').textContent='Select a stat to see how both Pokémon compare with all 800 entries.';
   const gap=stats.map((_,i)=>a[6+i]-b[6+i]);
   const diff=Math.max(...gap.map(Math.abs)),k=gap.findIndex(v=>Math.abs(v)===diff);
   const hits=models.filter((_,i)=>pair.every(r=>Number(r[i+12]>=cutoff())===r[5]));

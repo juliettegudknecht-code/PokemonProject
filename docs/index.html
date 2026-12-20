@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/notes.css?v=outline1">
 <script defer src="data/diagnostics.js?v=1"></script>
 <script defer src="js/notes.js?v=1"></script>
+<link rel="stylesheet" href="assets/notebook.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
@@ -29,10 +30,17 @@
 <a href="#compare">Overview</a><a href="#results">Results</a><a href="#models">Models</a><a href="#fooled">Mistakes</a><a href="#explore">Data</a><a href="#methods">Methods</a></div>
 <div id="audioDock" hidden><span>Pokémon Theme</span><button id="dockToggle">Pause</button><button id="dockClose" aria-label="Close player">×</button></div>
 <section id="compare">
+<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
+<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
+<circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
+<path d="M43 10v26" stroke-dasharray="2 2"/>
+<text x="51" y="29" fill="currentColor" stroke="none" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="1">PAGE 01</text>
+</svg></div>
 <div class="opening">
 <div><h1>Can you spot a <em>Legendary</em> Pokémon by its stats?</h1>
-<p>I originally did this project for my Python for Data Science class in 2022. I love Pokémon and thought it would be interesting to see if I could predict whether a Pokémon was Legendary just by looking at its stats. Four years later and I still love Pokémon and stats! :-)</p>
-<p>I tried five machine learning models on 800 Pokémon entries. Take Slaking and Kyogre for example. Both have 670 points, but only Kyogre is Legendary!</p>
+<p>I tried five machine learning models on 800 Pokémon entries. Slaking and Kyogre both have 670 points, but only Kyogre is Legendary!</p>
+
 <div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
 <button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><div class="audioLinks"><button id="closeMusic">Close player</button><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></div>
@@ -63,10 +71,17 @@
 <p class="note">Think of the scores as a ranking. An 80% score doesn’t mean an 80% chance of being Legendary.</p>
 </section>
 <section id="results" hidden>
+<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
+<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
+<circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
+<path d="M43 10v26" stroke-dasharray="2 2"/>
+<text x="51" y="29" fill="currentColor" stroke="none" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="1">PAGE 02</text>
+</svg></div>
 <div class="chapter"><h2>Results</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
-<h3>Decision tree vs. logistic regression</h3>
-<p>My decision tree found 41 of the 65 Legendaries, the most of any model! It also picked 26 Pokémon that weren’t Legendary, including Mega Garchomp.</p>
-<p>If I only wanted a few guesses, I’d go with logistic regression. It got 19 of its 21 picks right! The downside is that it missed 46 Legendaries. One of them was Mewtwo.</p>
+<div class="takeaways">
+<p><b>Decision tree</b>My decision tree found 41 of the 65 Legendaries, the most of any model! It also picked 26 Pokémon that weren’t Legendary.</p>
+<p><b>Logistic regression</b>It got 19 of its 21 picks right! The downside is that it missed 46 Legendaries, including Mewtwo.</p></div>
 
 <h3>Results at 50%</h3>
 <p>I counted scores of 50% or higher as Legendary. A false alarm is a Pokémon the model picked by mistake.</p>
@@ -104,23 +119,30 @@
 </details>
 </section>
 <section id="models" hidden>
+<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
+<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
+<circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
+<path d="M43 10v26" stroke-dasharray="2 2"/>
+<text x="51" y="29" fill="currentColor" stroke="none" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="1">PAGE 03</text>
+</svg></div>
 <div class="chapter"><h2>Five ML models</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
-<p>I’ll use Slaking and Kyogre again since they’re both from Generation III. I had each model learn from the other five generations first. Then I gave it their stats. Here’s where the guesses started to differ!</p>
-<p><strong>Total only</strong> gave Slaking and Kyogre the exact same score, 51.8%. All I gave this model was their total, so as far as it knew they were identical!</p>
-<p><strong>Logistic regression</strong> learns how much weight to give each stat. It scored Kyogre a little higher than Slaking, but both fell below 50%.</p>
-<p><strong>Nearest neighbors</strong> looks for Pokémon with similar stats and checks how many are Legendary. This one got both right, barely! Kyogre scored 52.2% and Slaking scored 47.8%.</p>
-<p>A <strong>decision tree</strong> narrows down its guess with yes-or-no questions about the stats. For example, it might ask whether Attack is above 100. Slaking’s is 160 and Kyogre’s is exactly 100, so they’d go down different branches.</p>
-<p>A <strong>random forest</strong> averages the scores from many decision trees. Each tree learns from a slightly different sample of Pokémon.</p>
+<p>I gave each model the same two Pokémon, Slaking and Kyogre. Pick a model to see what it did with their stats!</p>
+<details><summary>Total only<span class="modelBrief">Adds up all six stats</span></summary><p><strong>Total only</strong> gave Slaking and Kyogre the exact same score, 51.8%. All I gave this model was their total, so as far as it knew they were identical!</p></details>
+<details><summary>Logistic regression<span class="modelBrief">Gives each stat its own weight</span></summary><p><strong>Logistic regression</strong> learns how much weight to give each stat. It scored Kyogre a little higher than Slaking, but both fell below 50%.</p></details>
+<details><summary>Nearest neighbors<span class="modelBrief">Checks Pokémon with similar stats</span></summary><p><strong>Nearest neighbors</strong> looks for Pokémon with similar stats and checks how many are Legendary. This one got both right, barely! Kyogre scored 52.2% and Slaking scored 47.8%.</p></details>
+<details><summary>Decision tree<span class="modelBrief">Asks a series of yes-or-no questions</span></summary><p>A <strong>decision tree</strong> narrows down its guess with yes-or-no questions about the stats. For example, it might ask whether Attack is above 100. Slaking’s is 160 and Kyogre’s is exactly 100, so they’d go down different branches.</p></details>
+<details><summary>Random forest<span class="modelBrief">Averages many decision trees</span></summary><p>A <strong>random forest</strong> averages the scores from many decision trees. Each tree learns from a slightly different sample of Pokémon.</p></details>
 <h3>Prediction cutoff</h3>
 <p>Remember how logistic regression missed Mewtwo? It gave Mewtwo a score of 42.2%. With all generations selected, move the cutoff from 50% to 40% and Mewtwo makes the list! Check what happens to the number of false alarms too.</p>
 <div class="choices"><label>Test generation<select id="fold"></select></label><label>Prediction cutoff <output id="pct" for="threshold"></output><input type="range" min="1" max="99" value="50" id="threshold"></label></div>
 <div id="summary" aria-live="polite"></div>
 
+<div class="scroll" id="counts"></div>
+<p>False alarms are the Pokémon a model picked by mistake.</p>
 <figure class="sketch singlePlot"><figcaption>Legendaries found</figcaption>
 <p>Each pink tick is a Legendary the model found. Each dot is one it missed.</p>
 <div id="foundPlot"></div></figure>
-<div class="scroll" id="counts"></div>
-<p>False alarms are the Pokémon a model picked by mistake.</p>
 <details><summary>Performance metrics</summary>
 <p>Precision tells you how many picks were right. Recall tells you what share of all Legendaries the model found. Accuracy counts all correct guesses, including Pokémon correctly ruled out.</p>
 <p>Average precision (AP) rewards putting Legendaries near the top of the list. ROC AUC measures how often a Legendary scores above a randomly chosen non-Legendary, with half credit for ties. These two scores stay the same when you move the cutoff.</p>
@@ -146,6 +168,13 @@
 </details></details>
 </section>
 <section id="fooled" hidden>
+<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
+<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
+<circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
+<path d="M43 10v26" stroke-dasharray="2 2"/>
+<text x="51" y="29" fill="currentColor" stroke="none" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="1">PAGE 04</text>
+</svg></div>
 <h2>Prediction mistakes</h2>
 <p>I had to double-check Articuno. At the usual 50% cutoff, all five models missed it! And every single one picked Mega Garchomp, who isn’t Legendary.</p>
 <div id="picks" role="group" aria-label="Featured Pokémon"></div>
@@ -164,7 +193,7 @@
 <div><div id="matrix" role="group" aria-label="Confusion matrix"></div><p class="note">The top row shows the model’s Legendary picks. The bottom row shows who it passed over. Correct calls are on the diagonal.</p></div>
 <div><p role="status" id="tally"></p><div id="matches"></div></div>
 </div>
-<details open><summary>Stat importance</summary>
+<details><summary>Stat importance</summary>
 <p>I shuffled one stat at a time among Pokémon in the test generation. A bigger drop in average precision means the model relied more on that stat to put Legendaries near the top of its list.</p>
 <div id="importance"></div>
 <p class="note">I repeated each shuffle 20 times. “All generations” gives each generation equal weight. For the total-only model I added up the stats again after each shuffle. A negative drop means the ranking improved. Stats can overlap, so the bars don’t add up to 100%.</p>
@@ -179,6 +208,13 @@
 </details>
 </section>
 <section id="explore" hidden>
+<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
+<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
+<circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
+<path d="M43 10v26" stroke-dasharray="2 2"/>
+<text x="51" y="29" fill="currentColor" stroke="none" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="1">PAGE 05</text>
+</svg></div>
 <div class="chapter"><h2>Pokédex data</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/133.svg"></div><p>Search for your favorite Pokémon and see how my models did! I included alternate forms, which is how I ended up with 800 entries for 721 species. Tap a name to compare Pokémon or download your filtered results below.</p>
 <p><a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/Pokemon.csv">Original CSV</a></p>
 <div class="filters">
@@ -193,19 +229,26 @@
 <button id="download">Download filtered CSV ↓</button>
 </section>
 <section id="methods" hidden>
+<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
+<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
+<circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
+<path d="M43 10v26" stroke-dasharray="2 2"/>
+<text x="51" y="29" fill="currentColor" stroke="none" font-family="monospace" font-size="17" font-weight="bold" letter-spacing="1">PAGE 06</text>
+</svg></div>
 <div class="chapter"><h2>Methods</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/201.svg"></div>
-<p><a href="https://github.com/juliettegudknecht-code/PokemonProject#run-the-analysis">Reproduce the results</a></p>
-<h3>2022 vs. 2026</h3>
+
+<h3>2022 vs. 2026</h3><p>I originally did this project for my Python for Data Science class in 2022. Four years later and I still love Pokémon and stats! :-)</p>
 <p>In <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">my 2022 notebook</a> I randomly set aside 25% of the rows for testing. Different forms of the same Pokémon could land on opposite sides of that split.</p>
 <p>This time I left out an entire generation! I trained the models on the other five, tested them on the one I left out and did that for all six generations. That way, all the forms of a Pokémon stayed together. Since I changed the test, I can’t compare my scores directly with the ones I got in 2022.</p>
-<h3>2022 dataset</h3>
-<p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my original notebook. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels throughout. The models predict those labels, which can differ from current classifications.</p>
-<h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
-<h3>Training and testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
+
+<details><summary>2022 dataset</summary><p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my original notebook. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels throughout. The models predict those labels, which can differ from current classifications.</p></details>
+<details><summary>Inputs</summary><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p></details>
+<details><summary>Training and testing</summary><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
 <p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/analysis.py">Python code</a> includes the full search grid.</p>
-<p>For the decision tree, I favored stronger pruning when the validation scores were within two AP points of the best. For the random forest, each of the 150 trees drew an 80% bootstrap sample. I tried depth limits of 3 and 4 and minimum leaf sizes of 8 and 14.</p>
-<h3>Additional tests</h3><p>To predict a later generation, I used only earlier generations to choose the settings and train each model. I needed at least two generations to choose settings, so Generation III was the first I could test. For the paired bootstrap, I used all six generations from the 2026 analysis. Both tests are in extensions.py.</p>
-<h3>Limitations</h3><p>In a separate check on newer generations, all five models had lower average precision. I’d be cautious about using these rankings beyond Generations I–VI. Each form counts once in the main analysis, so Pokémon with several forms have more weight. Scores can vary in scale across folds. If you change the cutoff here, you’re trying it on the same 800 entries. I’d need a new test set to see how well that cutoff holds up.</p>
+<p>For the decision tree, I favored stronger pruning when the validation scores were within two AP points of the best. For the random forest, each of the 150 trees drew an 80% bootstrap sample. I tried depth limits of 3 and 4 and minimum leaf sizes of 8 and 14.</p></details>
+<details><summary>Additional tests</summary><p>To predict a later generation, I used only earlier generations to choose the settings and train each model. I needed at least two generations to choose settings, so Generation III was the first I could test. For the paired bootstrap, I used all six generations from the 2026 analysis. Both tests are in extensions.py.</p></details>
+<h3>Limitations</h3><p>In a separate check on newer generations, all five models had lower average precision. I’d be cautious about using these rankings beyond Generations I–VI. Each form counts once in the main analysis, so Pokémon with several forms have more weight. Scores can vary in scale across folds. If you change the cutoff here, you’re trying it on the same 800 entries. I’d need a new test set to see how well that cutoff holds up.</p><p><a href="https://github.com/juliettegudknecht-code/PokemonProject#run-the-analysis">Reproduce the results</a></p>
 </section>
 </main>
 <footer class="wrap"><div class="policy-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>Artwork via <a href="https://github.com/PokeAPI/sprites">PokéAPI</a>. Alternate forms share an illustration. Pokémon and its artwork belong to their respective owners.</footer>

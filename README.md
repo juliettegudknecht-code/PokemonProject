@@ -4,7 +4,7 @@
 
 I started this project in my Python for Data Science class. My original question was whether I could predict Legendary status from Pokémon stats. For this version I wanted to know how well those predictions hold up when the model has never seen an entire generation.
 
-Slaking and Mewtwo each have 680 base stat points. Compare them on the site, adjust the cutoff, filter model errors and export the predictions. My party keeps six favorites in local browser storage. The analysis runs in Python and the website displays its saved results.
+Slaking and Kyogre each have 670 base stat points. Compare them on the site, adjust the cutoff, filter model errors and export the predictions. My party keeps six favorites in local browser storage. The analysis runs in Python and the website displays its saved results.
 
 ## Results
 

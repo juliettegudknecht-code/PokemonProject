@@ -30,7 +30,7 @@ for(const id of ['gen','fold'])fill(id,gens);
 for(const id of ['classifier','diagnostic']){fill(id,models);$(id).value=2}
 for(const id of ['left','right']){
   fill(id,rows.map(r=>number(r)+' '+r[1]));
-  $(id).value=rows.findIndex(r=>r[1]===(id==='left'?'Slaking':'Mewtwo'));
+  $(id).value=rows.findIndex(r=>r[1]===(id==='left'?'Slaking':'Kyogre'));
 }
 const cutoff=()=>Number($('threshold').value)/100;
 const call=s=>s>=cutoff()?'Legendary':'Not Legendary';

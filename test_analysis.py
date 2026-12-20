@@ -30,3 +30,11 @@ class PredictionChecks(unittest.TestCase):
                 self.assertTrue(((p >= 0) & (p <= 1)).all())
                 self.assertEqual(confusion_matrix(y, p >= .5).ravel().tolist(), result['counts'])
                 self.assertAlmostEqual(average_precision_score(y, p), result['ap'], places=4)
+
+    def test_opening_comparison(self):
+        raw = pd.read_csv(ROOT / 'Pokemon.csv').set_index('Name')
+        pair = raw.loc[['Slaking', 'Kyogre']]
+        self.assertEqual(pair.Total.tolist(), [670, 670])
+        self.assertEqual(pair.Generation.tolist(), [3, 3])
+        self.assertEqual(pair.Legendary.tolist(), [False, True])
+        self.assertIn('Slaking and Kyogre', (ROOT / 'docs/index.html').read_text(encoding='utf8'))

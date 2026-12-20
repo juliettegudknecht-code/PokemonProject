@@ -1,0 +1,33 @@
+#viewCode{font:700 15px Nunito,Arial;padding:5px 0;background:none;border:0;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+body:has(#reader[open]){overflow:hidden}
+#reader{width:min(920px,96vw);height:min(90dvh,920px);max-height:calc(100dvh - 32px);padding:0;border:1px solid #765169;border-radius:14px;background:#fffdf6;color:#302541;font:16px/1.4 Nunito,Arial}
+#reader[open]{display:flex;flex-direction:column}
+.readerHead{background:#fce4ee;border-bottom:1px solid #ddbdcb;padding:10px 20px 12px}
+.readerTop,.readerTools,.readerFoot,.cellTools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#readerTitle,#reader h3{font:600 30px/1.12 Caveat,Itim,cursive;margin:0}
+#exitCode{font-size:26px;line-height:1;width:36px;height:36px;padding:0;border-radius:50%;background:#fffaf4}
+.readerTools select{height:36px;font-size:15px;min-width:0;padding:0 6px}
+#edition{max-width:220px}
+#pages{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;padding:0 22px 20px}
+#reader p{margin:5px 0 10px}
+#reader .intro{margin:14px 0 0;color:#644158}
+.readerCell{padding-top:16px;margin-bottom:5px}
+#reader h3{font-size:26px;color:#683b61}
+.cellTools{padding:4px 9px;background:#e6f4ed;border-radius:6px 6px 0 0;color:#245446;font:700 13px monospace}
+.cellTools button{padding:4px 10px;font:700 14px Nunito,Arial;border-color:#97b5a8}
+#reader pre{margin:0 0 10px;padding:12px;background:#fffeff;border:1px solid #ded5e0;border-left:3px solid #84bea9;overflow:auto;font:14px/1.6 ui-monospace,monospace;tab-size:4}
+#reader .keyword{color:#853b96;font-weight:bold}
+#reader .string{color:#a33658}
+#reader .comment{color:#2a705c;font-style:italic}
+.readerFoot{padding:10px 20px;border-top:1px solid #e2cec9;font-size:15px}
+@media(max-width:600px){
+ #viewCode{font-size:13px}
+ #reader{max-width:97vw;height:94dvh}
+ #pages{padding:0 10px 14px}
+ .readerHead,.readerFoot{padding:8px 10px}
+ .readerTools select{font-size:16px}
+ .readerTools{gap:5px}
+ #reader pre{font-size:13px;padding:8px}
+ .readerFoot,.readerFoot small{font-size:13px}
+}
+@media(max-width:600px){#reader pre{white-space:pre-wrap;overflow-wrap:anywhere}}

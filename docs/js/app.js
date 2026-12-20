@@ -151,7 +151,26 @@ function compare(){
     pct(r[12+i])+' · '+call(r[12+i]))]));
   $('current').textContent=pct(cutoff());
 }
+const examples=['Slaking','Kyogre'].map(name=>rows.find(row=>row[1]===name));
+$('resetCut').onclick=()=>{
+  $('threshold').value=50;
+  $('threshold').dispatchEvent(new Event('input'));
+};
+function scoreExamples(){
+  let correct=0;
+  $('modelGuide').querySelectorAll('summary').forEach((line,i)=>{
+    if(examples.every(r=>Number(r[12+i]>=cutoff())===r[5]))correct++;
+    line.querySelectorAll('.guess').forEach((cell,j)=>{
+      const r=examples[j],score=r[12+i],picked=score>=cutoff();
+      cell.classList.toggle('picked',picked);
+      cell.textContent=pct(score);
+      cell.setAttribute('aria-label',r[1]+', '+pct(score)+', '+call(score));
+    });
+  });
+  $('pairOutcome').textContent=correct+' of 5 models got both right at '+$('threshold').value+'%.';
+}
 function results(){
+  scoreExamples();
   const g=+$('fold').value, sample=rows.filter(r=>!g||r[4]===g);
   const n=sample.reduce((s,r)=>s+r[5],0);
   $('pct').textContent=pct(cutoff());

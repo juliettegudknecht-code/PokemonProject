@@ -152,3 +152,70 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
  .tabs a:active,button:active{filter:brightness(.93)}
  .tabs{box-shadow:0 -60px #f5e8ee}
 }
+
+/* Compare the same two examples at any cutoff. */
+.cutLine,.cohort,.cohort label{display:flex;align-items:center;gap:16px}
+.cutLine{margin:6px 0}
+.cutLine label,.cohort label{white-space:nowrap}
+.cutLine output{display:inline-block;min-width:60px;font:600 24px Caveat,Itim,cursive}
+.cutLine input{margin:0;padding:0;height:38px;min-width:0;accent-color:#23785f}
+#resetCut{white-space:nowrap;font-size:15px;padding:7px 11px;background:#fffdf6;border-color:#658976}
+#modelGuide{--scores:minmax(0,1fr) 16% 16%}
+#models #modelGuide details{margin:0;border:0;border-bottom:1px dashed #b4b3b8}
+#modelGuide .scoreHead,#models #modelGuide summary{display:grid;grid-template-columns:var(--scores);align-items:center;list-style:none;text-align:center}
+#modelGuide summary::-webkit-details-marker{display:none}
+#modelGuide .scoreHead{font:600 24px/1.3 Caveat,Itim,cursive;color:#493958;border-bottom:1px solid #8d8191}
+.scoreHead span:first-child{text-align:left;font:700 15px Nunito,Arial}
+.scoreHead b,.guess.picked:before{color:#a34265}
+#models #modelGuide summary{font:700 16px Nunito,Arial;color:#322644;padding:6px 0}
+#modelGuide summary:hover{color:#893159}
+.modelName{display:flex;align-items:center;gap:12px;text-align:left}
+.modelName svg{flex:none;width:32px;fill:#ffdbec;stroke:#903a60;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-6deg)}
+#modelGuide details:nth-of-type(2) svg{fill:none;stroke:#43619c}
+#modelGuide details:nth-of-type(3) svg{fill:#e7dafa;stroke:#654b93}
+#modelGuide details:nth-of-type(4) svg{fill:#ffde8d;stroke:#8a4e29}
+#modelGuide details:nth-of-type(5) svg{fill:#b4e1ca;stroke:#236952}
+.modelName small{display:block;font:400 15px Nunito,Arial}
+.modelName:after{content:'+';margin-left:auto;font:600 23px Caveat,Itim,cursive;color:#227056}
+details[open] .modelName:after{content:'−'}
+#modelGuide details p{margin:0 0 10px 44px;font-size:16px}
+.guess{font-variant-numeric:tabular-nums}
+.guess.picked:before{content:'★';margin-right:3px}
+#models #pairOutcome{font:600 24px Caveat,Itim,cursive;color:#226248;margin:8px 0 0}
+.cohort{font-size:16px;flex-wrap:wrap;gap:6px 18px}
+.cohort select{width:auto;height:38px;margin:0}
+@media(max-width:740px){
+ .tabs{align-items:stretch}
+ .tabs a,.tabs a:first-child,.tabs a:last-child{display:flex;align-items:center;justify-content:center;font-size:clamp(14px,4.35vw,21px);padding:3px 0 6px;line-height:1;flex:1 1 auto}
+ .tabs a[href="#fooled"]{max-width:19%}
+ .tabs a[aria-current]:after{bottom:0;height:6px}
+ #modelGuide{--scores:minmax(0,1fr) 20% 20%}
+ #modelGuide .scoreHead{font-size:19px}
+ .scoreHead span:first-child{font-size:12px}
+ #models #modelGuide summary{font-size:14px;min-height:50px}
+ .modelName{gap:4px;padding-right:4px}
+ .modelName svg{width:22px}
+ .modelName small{font-size:12px;line-height:1.2}
+ #modelGuide details p{margin-left:4px}
+ .cutLine,.cohort label{gap:5px}
+ #resetCut{font-size:12px;padding:8px 4px}
+ .cutLine label,.cohort label{font-size:14px}
+ .cutLine output{font-size:20px;min-width:44px}
+ .guess.picked:before{margin-right:1px;font-size:11px}
+ .cohort select{font-size:16px;min-width:0}
+ .cohort label{max-width:100%}
+}
+@media(max-width:365px){
+ #models #modelGuide .guess{font-size:12px}
+ .modelName svg{display:none}
+ #modelGuide .scoreHead{font-size:17px}
+}
+.cutLine label,.cutLine button{flex:none}
+.cutLine input{flex:1;width:0}
+#models #pairOutcome{font-size:clamp(20px,5.5vw,24px)}
+.takeaways b{display:flex;align-items:center;gap:7px;font-size:26px}
+.takeaways b svg{width:31px;height:31px;flex:none;transform:rotate(-8deg)}
+.takeaways strong{display:block;font-size:15px;color:#624433;margin:3px 0}
+main .takeaways p{font-size:16px}
+@media(min-width:960px){main .takeaways{grid-template-columns:repeat(3,1fr);gap:22px}}
+@media(min-width:741px) and (max-width:959px){.takeaways p:last-child{grid-column:1/-1}}

@@ -31,8 +31,8 @@
 <section id="compare">
 <div class="opening">
 <div><h1>Can you spot a <em>Legendary</em> Pokémon by its stats?</h1>
-<p>Legendary Pokémon are a rare group in the games. They’re often powerful, but a high score alone can fool you. Slaking and Kyogre both have 670 points across six stats, yet only Kyogre is Legendary.</p>
-<p>I tested five machine learning AI statistical models on 800 Pokémon entries. Could they pick out the 65 Legendaries using just numbers like speed and attack? <a href="#results">See how they did</a></p>
+<p>Slaking and Kyogre each have 670 points across six stats. Only Kyogre is Legendary. The biggest difference between them is Special Defense, where Kyogre beats Slaking by 75 points.</p>
+<p>I started this project in a Python class in 2022. I wanted to see how many of the 65 Legendary entries five machine learning models could find using stats alone. I tested them on 800 entries.</p>
 <div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
 <button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><div class="audioLinks"><button id="closeMusic">Close player</button><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></div>
@@ -53,28 +53,24 @@
 <p id="observation"></p>
 
 <h3>What did the models guess?</h3>
-<p>Each row shows one model’s guesses. The model learned from Pokémon in other generations. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
+<p>Each model learned from other generations. A score of <strong id="current">50%</strong> or higher means it picked that Pokémon as Legendary.</p>
 <div class="scroll" id="predictions"></div>
-<p class="note">Higher scores mean the model leans more toward Legendary. A score of 80% doesn’t mean an 80% chance of being Legendary. <a href="#models">Change the cutoff →</a> · <a href="#results">View results →</a></p>
+<p class="note">Think of the scores as a ranking. An 80% score doesn’t mean an 80% chance of being Legendary.</p>
 </section>
 <section id="results" hidden>
 <div class="chapter"><h2>Results</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
-<h3>Can stats tell us which Pokémon are Legendary?</h3>
-<p><strong>Stats help, but every model missed some Legendaries.</strong> Of the 800 entries, 65 were Legendary. Here’s how two very different approaches did.</p>
-<ul>
-<li><strong>Found the most.</strong> The decision tree spotted 41 of the 65 Legendaries. It also called 26 other Pokémon Legendary by mistake.</li>
-<li><strong>Fewest false alarms.</strong> Logistic regression picked 21 Pokémon and got 19 right. That left 46 Legendaries off its list.</li>
-</ul>
-<h3>How did all five compare?</h3>
-<p>Each model called a Pokémon Legendary if it scored 50% or higher. A false alarm means the model picked a Pokémon that wasn’t Legendary.</p>
-<div id="mainResults" class="scroll"></div>
-<p class="note">These results always use 50%. You can change that rule on the Models page.</p>
+<h3>The decision tree found 41 of the 65 Legendaries</h3>
+<p>That was the most any model found. The catch was the 26 false alarms, including Mega Garchomp.</p>
+<p>For a short list, I’d go with logistic regression. Of the 21 Pokémon it picked, 19 were Legendary. It missed 46 others, including Mewtwo.</p>
 
-<p><a href="#models">How the five models work</a> · <a href="#fooled">See which Pokémon fooled them</a></p>
-<h3>What if we just want a list to search?</h3>
-<p>Nearest neighbors came first by a small margin when I ranked all 800 entries by score. It tended to put Legendaries near the top. That’s useful if you want to check the first few names yourself.</p>
+<h3>All five models at the 50% cutoff</h3>
+<p>I counted scores of 50% or higher as Legendary. A false alarm is a Pokémon the model picked by mistake.</p>
+<div id="mainResults" class="scroll"></div>
+
+<h3>Ranking all 800 Pokémon entries</h3>
+<p>When I sorted each model’s scores from highest to lowest, nearest neighbors did slightly better at putting Legendaries near the top. Its average precision was 72.9%, just ahead of logistic regression at 72.5%.</p>
 <details><summary>How well did the models predict later generations?</summary>
-<p>The winner changed from one generation to the next. Even adding up the stats was enough to win once.</p>
+
 <p>The total alone ranked Legendaries best in Generation V. In VI, the random forest edged it out by less than a third of a percentage point.</p>
 <p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species. Some of those forms came out after the generation I’m testing. This comparison follows species generations rather than historical release dates.</p>
 <div class="trendPair"><div><div id="bygen" role="group" aria-label="Test generation"></div>
@@ -104,24 +100,22 @@
 </section>
 <section id="models" hidden>
 <div class="chapter"><h2>How the five models work</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
-<p>Each model learned from Pokémon whose Legendary status was already known. Then I gave it the stats of Pokémon from a generation it hadn’t seen and asked it to guess.</p>
-<p><strong>Total only</strong> adds up the six stats. Slaking and Kyogre both score 670, so this model gives them the same guess.</p>
-<p><strong>Logistic regression</strong> gives each stat its own weight. A point in Speed might matter more than a point in Defense, so two Pokémon with the same total can get different scores.</p>
-<p><strong>Nearest neighbors</strong> looks for Pokémon with similar stats. If most of those lookalikes are Legendary, it leans toward Legendary too.</p>
-<p><strong>Decision tree</strong> asks a series of yes-or-no questions, like “Is Attack above 100?” Each answer leads to another question or a guess.</p>
-<p><strong>Random forest</strong> combines many decision trees. Each tree learns from a slightly different sample of Pokémon, and the model averages their scores.</p>
-<h3>How picky should the models be?</h3>
-<p>The cutoff is the score a Pokémon needs for a model to call it Legendary. At 50%, a score of 45% falls short. Drag the slider down to 40% and that same Pokémon makes the list. Watch how many more Legendaries you find and how many wrong picks come with them.</p>
+<p>To test a model on Generation III, I let it learn from the other five generations first. Then I gave it the stats for Pokémon like Slaking and Kyogre. Here’s how each model used those numbers.</p>
+<p><strong>Total only</strong> sees 670 points for both Pokémon. It gave them identical scores of 51.8% and picked both as Legendary.</p>
+<p><strong>Logistic regression</strong> learns how much weight to give each stat. It scored Kyogre a little higher than Slaking, but both fell below 50%.</p>
+<p><strong>Nearest neighbors</strong> looks up Pokémon with similar stats and checks how many are Legendary. Kyogre just made the cut at 52.2%. Slaking came close at 47.8%.</p>
+<p>A <strong>decision tree</strong> narrows down its guess with yes-or-no questions about the stats. For example, it might ask whether Attack is above 100. Slaking’s is 160 and Kyogre’s is exactly 100, so they’d go down different branches.</p>
+<p>A <strong>random forest</strong> averages the scores from many decision trees. Each tree learns from a slightly different sample of Pokémon.</p>
+<h3>Try a different cutoff</h3>
+<p>Logistic regression gave Mewtwo 42.2%. At the usual 50% cutoff, that’s a miss. Move the slider to 40% to include Mewtwo and see how many false alarms come with it.</p>
 <div class="choices"><label>Test generation<select id="fold"></select></label><label>Prediction cutoff <output id="pct" for="threshold"></output><input type="range" min="1" max="99" value="50" id="threshold"></label></div>
 <div id="summary" aria-live="polite"></div>
-
-
 
 <figure class="sketch singlePlot"><figcaption>Legendaries found</figcaption>
 <p>Each pink tick is a Legendary the model found. Each dot is one it missed.</p>
 <div id="foundPlot"></div></figure>
 <div class="scroll" id="counts"></div>
-<p>A false alarm is a Pokémon the model incorrectly picked as Legendary. <a href="#fooled">See examples of mistakes</a></p>
+<p>False alarms are the Pokémon a model picked by mistake.</p>
 <details><summary>More ways to measure performance</summary>
 <p>Precision tells you how many picks were right. Recall tells you what share of all Legendaries the model found. Accuracy counts all correct guesses, including Pokémon correctly ruled out.</p>
 <p>Average precision (AP) rewards putting Legendaries near the top of the list. ROC AUC measures how often a Legendary scores above a randomly chosen non-Legendary, with half credit for ties. These two scores stay the same when you move the cutoff.</p>
@@ -148,7 +142,7 @@
 </section>
 <section id="fooled" hidden>
 <h2>Pokémon that fooled my models</h2>
-<p>I had to double-check Articuno. At the usual 50% cutoff, all five models missed it. And all five picked Mega Garchomp.</p>
+<p>At the 50% cutoff, all five models missed Articuno. All five also picked Mega Garchomp, which isn’t Legendary.</p>
 <div id="picks" role="group" aria-label="Featured Pokémon"></div>
 <div class="postcard">
 <div id="story" aria-live="polite"></div>
@@ -181,7 +175,7 @@
 </section>
 <section id="explore" hidden>
 <div class="chapter"><h2>Pokédex data</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/133.svg"></div><p>The dataset has 721 species and 800 entries, including alternate forms. Select a name to compare two Pokémon, or download the filtered predictions below.</p>
-<p><a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/Pokemon.csv">Original CSV</a> · <a href="#methods">How I prepared the data</a></p>
+<p><a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/Pokemon.csv">Original CSV</a></p>
 <div class="filters">
 <label>Search<input type="search" id="search" placeholder="Name or number"></label>
 <label>Generation<select id="gen"></select></label><label>Type<select id="type"></select></label>
@@ -195,19 +189,19 @@
 </section>
 <section id="methods" hidden>
 <div class="chapter"><h2>Methods</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/201.svg"></div>
-<p><a href="https://github.com/juliettegudknecht-code/PokemonProject/tree/main/analysis">Python analysis</a> · <a href="https://github.com/juliettegudknecht-code/PokemonProject#run-the-analysis">Reproduce the results</a></p>
+<p><a href="https://github.com/juliettegudknecht-code/PokemonProject#run-the-analysis">Reproduce the results</a></p>
 <h3>2022 vs. 2026</h3>
 <p>In <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">my 2022 notebook</a> I randomly set aside 25% of the rows for testing. Different forms of the same Pokémon could land on opposite sides of that split.</p>
 <p>This time I left out a whole generation, trained on the other five and repeated that for each generation. That keeps all forms of a species together. Since the tests changed, comparing the two years’ scores directly would be misleading.</p>
 <h3>The 2022 dataset</h3>
-<p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels throughout. The models predict those labels, which can differ from current classifications.</p>
+<p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my original notebook. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels throughout. The models predict those labels, which can differ from current classifications.</p>
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
 <h3>Training and testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
 <p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/analysis.py">Python code</a> includes the full search grid.</p>
 <p>For the decision tree, I favored stronger pruning when the validation scores were within two AP points of the best. For the random forest, each of the 150 trees drew an 80% bootstrap sample. I tried depth limits of 3 and 4 and minimum leaf sizes of 8 and 14.</p>
-<h3>Additional tests</h3><p>For the <a href="#results">forward test</a>, I tuned each model using only earlier generations. Each inner split trained on all generations before its validation generation. Generation III is the first possible outer test because tuning needs at least two earlier generations. The separate paired bootstrap uses the six held-out generations from the 2026 analysis. Both analyses are in <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/extensions.py">extensions.py</a>.</p>
+<h3>Additional tests</h3><p>To predict a later generation, I used only earlier generations to choose the settings and train each model. I needed at least two generations to choose settings, so Generation III was the first I could test. For the paired bootstrap, I used all six generations from the 2026 analysis. Both tests are in extensions.py.</p>
 <h3>Limitations</h3><p>In a separate check on newer generations, all five models had lower average precision. I’d be cautious about using these rankings beyond Generations I–VI. Each form counts once in the main analysis, so Pokémon with several forms have more weight. Scores can vary in scale across folds. If you change the cutoff here, you’re trying it on the same 800 entries. I’d need a new test set to see how well that cutoff holds up.</p>
 </section>
 </main>
-<footer class="wrap"><div class="policy-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><a href="https://juliettegudknecht-code.github.io/portfolio/">Juliette Gudknecht</a> · Artwork via <a href="https://github.com/PokeAPI/sprites">PokéAPI</a>. Alternate forms share an illustration. Pokémon and its artwork belong to their respective owners.</footer>
+<footer class="wrap"><div class="policy-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>Artwork via <a href="https://github.com/PokeAPI/sprites">PokéAPI</a>. Alternate forms share an illustration. Pokémon and its artwork belong to their respective owners.</footer>
 </body></html>

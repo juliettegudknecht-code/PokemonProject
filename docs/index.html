@@ -9,11 +9,14 @@
 <title>Predicting Legendary Pokémon with Machine Learning | Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=blush11">
-<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=trees2"></script>
+<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=notes1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music12"><script defer src="js/theme.js?v=optin1"></script>
 <link rel="stylesheet" href="assets/charts.css?v=1">
 <script defer src="js/charts.js?v=1"></script>
 <link rel="stylesheet" href="assets/policies.css">
+<link rel="stylesheet" href="assets/notes.css?v=1">
+<script defer src="data/diagnostics.js?v=1"></script>
+<script defer src="js/notes.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
@@ -23,7 +26,7 @@
 </header>
 <main id="main" class="wrap">
 <div class="tabs" aria-label="Project sections" role="navigation">
-<a href="#compare">Compare</a><a href="#results">Results</a><a href="#models">Models</a><a href="#explore">Pokédex</a><a href="#methods">Methods</a></div>
+<a href="#compare">Compare</a><a href="#fooled">Mistakes</a><a href="#results">Results</a><a href="#models">Models</a><a href="#explore">Pokédex</a><a href="#methods">Methods</a></div>
 <div id="audioDock" hidden><span>Pokémon Theme</span><button id="dockToggle">Pause</button><button id="dockClose" aria-label="Close player">×</button></div>
 <section id="compare">
 <div class="opening">
@@ -34,6 +37,7 @@
 </div></div></div>
 <div class="sticker" aria-hidden="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/25.svg"><svg viewBox="0 0 200 160" fill="none" stroke="#593953" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42q7 1 11-16 0 15 9 16-11 4-11 13-2-10-9-13Z" fill="#ffce57"/><path d="M49 29 43 12m14 15 4-11M39 38l-10-7M162 104l17-6m-14 14 21 4m-24 4 9 9"/><path d="M12 127q19 16 35 11m-9-8 11 8-12 7" stroke="#aa3655"/></svg></div>
 </div>
+<aside class="shortStory"><strong>My takeaway</strong> Nearest neighbors ranked Legendaries best overall, by a hair. At 50%, the decision tree found the most (41 of 65), but it also picked 26 Pokémon that weren’t Legendary. <a href="#fooled">Pokémon that fooled my models →</a></aside>
 <div class="casebar"><h2 id="caseTitle">Slaking and Kyogre</h2>
 <div><button id="previousPair" aria-label="Previous featured pair">←</button><span id="step"></span><button id="nextPair" aria-label="Next featured pair">→</button></div></div>
 <p id="prompt" role="status">Slaking and Kyogre each have 670 points. Only one is Legendary.</p>
@@ -50,6 +54,39 @@
 <p>Each score comes from a model trained without that Pokémon’s generation. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
 <div class="scroll" id="predictions"></div>
 <p class="note">I didn’t calibrate these scores. An 80% score doesn’t necessarily mean an 80% chance of being Legendary. <a href="#models">Change the cutoff →</a> · <a href="#results">View results →</a></p>
+</section>
+<section id="fooled" hidden>
+<h2>Pokémon that fooled my models</h2>
+<p>I had to double-check Articuno. At the usual 50% cutoff, all five models missed it. And all five picked Mega Garchomp.</p>
+<div id="picks" role="group" aria-label="Featured Pokémon"></div>
+<div class="postcard">
+<div id="story" aria-live="polite"></div>
+<div><h3 id="voteTitle">The votes</h3><div id="votes"></div><p class="note" id="why"></p></div>
+</div>
+<h3>Find the mistakes</h3>
+<p>Pick a model and a generation. Tap any count to see the Pokémon in that group. The cutoff also changes the votes above and the results on the Models tab.</p>
+<div class="pickers">
+<label>Model<select id="who"></select></label>
+<label>Test generation<select id="when"></select></label>
+<label>Cutoff <output id="at" for="limit"></output><input id="limit" type="range" min="1" max="99" value="50"></label>
+</div>
+<div class="mistakeGrid">
+<div><div id="matrix" role="group" aria-label="Confusion matrix"></div><p class="note">The top row shows the model’s Legendary picks. The bottom row shows who it passed over. Correct calls are on the diagonal.</p></div>
+<div><p role="status" id="tally"></p><div id="matches"></div></div>
+</div>
+<details open><summary>Which stats mattered most</summary>
+<p>I shuffled one stat at a time among Pokémon in the test generation. A bigger drop in average precision means the model relied more on that stat to put Legendaries near the top of its list.</p>
+<div id="importance"></div>
+<p class="note">I repeated each shuffle 20 times. “All generations” gives each generation equal weight. For the total-only model I added up the stats again after each shuffle. A negative drop means the ranking improved. Stats can overlap, so the bars don’t add up to 100%.</p>
+</details>
+<details><summary>Precision, recall and calibration</summary>
+<div class="plotPair">
+<figure class="sketch"><figcaption>Precision and recall</figcaption><p>Moving right means finding more Legendaries. Moving up means getting more of your picks right. The dot marks your cutoff.</p><div id="prPlot"></div><p id="prRead"></p></figure>
+<figure class="sketch"><figcaption>Can I trust the scores?</figcaption><p>If a score of 70% meant a 70% chance, about seven of every ten Pokémon with that score would be Legendary. Dots on the diagonal match that pattern.</p><div id="calPlot"></div><p id="calRead"></p></figure>
+</div>
+<p class="note">I grouped scores into five equal-width ranges. Bigger dots mean more entries. Small groups can jump around a lot. Changing the cutoff changes the picks, but the scores stay the same.</p>
+<div class="scroll" id="calTable"></div>
+</details>
 </section>
 <section id="results" hidden>
 <div class="chapter"><h2>Results by Generation</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
@@ -94,6 +131,7 @@
 <p><strong>○ Training AP</strong> &nbsp; <b>✦ Test AP</b><br>Six-generation averages, independent of the cutoff and filter.</p>
 <div id="gapPlot"></div></figure>
 </div>
+<p><a href="#fooled">See individual mistakes, stat importance and precision-recall curves →</a></p>
 <div class="scroll" id="metrics"></div>
 <p class="note">Average precision (AP) measures how well a model ranks Legendaries. Precision tells you what fraction of its picks were Legendary. Recall tells you what fraction of all Legendaries it found. A dash means the model picked none.</p>
 <h3>Pruning the trees</h3>
@@ -123,6 +161,9 @@
 </section>
 <section id="methods" hidden>
 <div class="chapter"><h2>Methods</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/201.svg"></div>
+<h3>2022 vs. 2026</h3>
+<p>In <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">my 2022 notebook</a> I randomly set aside 25% of the rows for testing. Different forms of the same Pokémon could land on opposite sides of that split.</p>
+<p>This time I left out a whole generation, trained on the other five and repeated that for each generation. That keeps all forms of a species together. Since the tests changed, comparing the two years’ scores directly would be misleading.</p>
 <h3>The 2022 dataset</h3>
 <p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels throughout. The models predict those labels, which can differ from current classifications.</p>
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
@@ -130,7 +171,7 @@
 <p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/analysis.py">Python code</a> includes the full search grid.</p>
 <p>For the decision tree, I favored stronger pruning when the validation scores were within two AP points of the best. For the random forest, each of the 150 trees drew an 80% bootstrap sample. I tried depth limits of 3 and 4 and minimum leaf sizes of 8 and 14.</p>
 <h3>Additional Tests</h3><p>For the <a href="#results">forward test</a>, I tuned each model using only earlier generations. Each inner split trained on all generations before its validation generation. Generation III is the first possible outer test because tuning needs at least two earlier generations. The separate paired bootstrap uses the six held-out generations from the 2026 analysis. Both analyses are in <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/extensions.py">extensions.py</a>.</p>
-<h3>Limitations</h3><p>Each form counts once, so Pokémon with several forms have more weight. Scores can vary in scale across folds. If you change the cutoff here, you’re trying it on the same 800 entries. I’d need a new test set to see how well that cutoff holds up.</p>
+<h3>Limitations</h3><p>In a separate check on newer generations, all five models had lower average precision. I’d be cautious about using these rankings beyond Generations I–VI. Each form counts once in the main analysis, so Pokémon with several forms have more weight. Scores can vary in scale across folds. If you change the cutoff here, you’re trying it on the same 800 entries. I’d need a new test set to see how well that cutoff holds up.</p>
 </section>
 </main>
 <footer class="wrap"><div class="policy-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><a href="https://juliettegudknecht-code.github.io/portfolio/">Juliette Gudknecht</a> · Artwork via <a href="https://github.com/PokeAPI/sprites">PokéAPI</a>. Alternate forms share an illustration. Pokémon and its artwork belong to their respective owners.</footer>

@@ -6,6 +6,20 @@ Slaking and Kyogre both have 670 base stat points. Only Kyogre is Legendary. My 
 
 I first worked on this for my Python for Data Science class in 2022. Four years later, I still love stats and Pokémon, so I revisited it for fun. This time I held out entire generations to see how well five models could predict Legendary status from base stats alone.
 
+## Pokémon that fooled my models
+
+[See the votes and explore the mistakes](https://juliettegudknecht-code.github.io/PokemonProject/#fooled)
+
+At the 50% cutoff, all five models missed Articuno and all five picked Mega Garchomp. Nearest neighbors had the highest average precision by a small margin. The decision tree found the most Legendaries, but it also made the most false alarms.
+
+I wanted to know which stats the models leaned on. I [shuffled one stat at a time](analysis/diagnostics.py) inside each test generation, repeated that 20 times and averaged the drop in average precision. Special Attack had the biggest average effect for four models. The forest relied most on Speed. Shuffling changes which stats go together, so this measures model behavior and can create unusual combinations.
+
+The score explanation for an individual Pokémon uses the largest absolute contribution to the logistic model’s log odds relative to its training averages. The precision-recall curve keeps tied scores together. The calibration plot groups predictions into five score ranges and compares average scores with the share actually labeled Legendary. Its Brier score is the average squared difference between score and label.
+
+## 2022 vs. 2026
+
+My original notebook randomly set aside 25% of the rows. This time I tested whole generations, keeping alternate forms together. The two designs answer different questions, so I wouldn’t compare their accuracy directly. In a separate exploratory check on newer generations, all five models had lower average precision. The interactive analysis here covers Generations I–VI.
+
 ## Project files
 
 | Folder | What’s inside |
@@ -95,13 +109,16 @@ python -m pip install -r requirements.txt
 python analysis/analysis.py
 python analysis/extensions.py
 python analysis/robustness.py
+python analysis/diagnostics.py
 python -m unittest
 python -m http.server 8000 --directory docs
 ```
 
+Run `node tests/notes.js` with Node 22 to check the interactive results.
+
 For the [before and after comparison](analysis/compare_trees.py), run `python analysis/compare_trees.py` in a full Git clone. You can also pass a folder containing the earlier `data.js` and `extra.js` as the first argument.
 
-Open http://localhost:8000. The scripts read `Pokemon.csv` and rebuild the three files in [docs/data](docs/data). GitHub Pages serves [docs](docs) directly from `main`.
+Open http://localhost:8000. The scripts read `Pokemon.csv` and rebuild the four files in [docs/data](docs/data). GitHub Pages serves [docs](docs) directly from `main`.
 
 ## Sources
 

@@ -26,9 +26,15 @@ for(const width of [320,390,430]){
     }
     if(!doc.querySelector('#pair')?.textContent.includes('Kyogre'))errors.push('Initial pair unavailable');
     if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth)errors.push('Horizontal overflow');
+    const tab=doc.querySelector('#fooled');
+    doc.querySelector('#compare').hidden=true;
+    tab.hidden=false;
+    tab.querySelectorAll('details').forEach(el=>el.open=true);
+    if(!tab.querySelector('#story').textContent.includes('Articuno'))errors.push('Missing featured Pokémon');
+    if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth)errors.push('Mistakes overflow');
     status.textContent=width+'px · '+(errors.join(', ')||'Passed');
   };
-  frame.src='../index.html?layout=blush11';
+  frame.src='../index.html?layout=notes1';
   item.append(status,frame);
   document.body.append(item);
 }

@@ -35,7 +35,7 @@ for(const id of ['left','right']){
 const cutoff=()=>Number($('threshold').value)/100;
 const call=s=>s>=cutoff()?'Legendary':'Not Legendary';
 const cases = [
-  ['Slaking','Kyogre','Slaking and Kyogre','Look at Special Defense! Kyogre has 75 more points than Slaking. Tap either Pokémon to swap it out.'],
+  ['Slaking','Kyogre','Slaking and Kyogre','Kyogre has 75 more points in Special Defense!'],
   ['Dragonite','Articuno','Dragonite and Articuno', 'Dragonite has 20 more points than Articuno, and Articuno is the Legendary one!'],
   ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has exactly 100 points in every stat! Mewtwo puts 154 into Special Attack alone.'],
   ['Salamence','Latias','Salamence and Latias', 'Another tie! Both have 600 points. Take a look at their defenses.'],
@@ -137,7 +137,7 @@ function compare(){
     $('prompt').textContent='You caught '+a[1]+'! '+lead+'. '+correct+' of 5 models got its Legendary status right at the '+pct(cutoff())+' cutoff.';
   }
   const bar=v=>'<i><b style="width:'+v/255*100+'%"></b></i>';
-  const portrait=(r,side)=>'<button class="portrait '+side+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong>'+tags(r)+'<small>'+(r[5]?'✦ ':'')+truth(r)+'</small><span class="change">Change ↗</span></button>';
+  const portrait=(r,side)=>'<button class="portrait '+side+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong>'+tags(r)+'<small>'+(r[5]?'✦ ':'')+truth(r)+'</small><span class="change">Change</span></button>';
   $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Total<b>'+total(b)+'</b></div>'+
     stats.map((s,i)=>'<button class="bar" data-stat="'+i+'" aria-pressed="false">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</button>').join('')+
     '</div>'+portrait(b,'right');

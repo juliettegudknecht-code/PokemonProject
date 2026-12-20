@@ -13,7 +13,7 @@
     let plot='',alt=[];
     for(const v of [0,.25,.5,.75,1]){
       plot+=text(39,y(v)+5,v*100+'%','end')+
-        `<path d="M45 ${y(v)}H327" stroke="#e5ccdb" stroke-dasharray="3 3"/>`;
+        `<path d="M45 ${y(v)}H327" stroke="#c3b8cd" stroke-dasharray="3 3"/>`;
     }
     for(const m of [0,j]){
       const pts=EXTRA.forward.map((f,i)=>[x(i),y(f.scores[m])]);
@@ -43,8 +43,8 @@
       plot+=text(4,y,name,'start')+text(336,y,hits+' / '+known.length+' · '+fp+' false','end',berry);
       for(let i=0;i<known.length;i++){
         const x=6+i*5.1;
-        plot+=i<hits?`<rect x="${x-2}" y="${y+7}" width="4" height="14" rx="2" fill="${berry}"/>`:
-          `<circle cx="${x}" cy="${y+14}" r="1.85" fill="#aa92b4"/>`;
+        plot+=i<hits?`<rect x="${x-2}" y="${y+7}" width="3.6" height="13" rx="1.8" fill="#d84c84" transform="rotate(6 ${x} ${y+14})"/>`:
+          `<circle cx="${x}" cy="${y+14}" r="1.85" fill="#9581b2"/>`;
       }
       alt.push(name+' found '+hits+' of '+known.length+' with '+fp+' false positives');
     });

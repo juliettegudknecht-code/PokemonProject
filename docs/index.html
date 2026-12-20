@@ -2,22 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff3f8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5e8ee">
 <link rel="preload" href="fonts/itim-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
 <title>Pokemon ML Legendary Analysis, by Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=groups1">
-<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=voice1"></script>
+<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=compact3"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music12"><script defer src="js/theme.js?v=optin1"></script>
 <link rel="stylesheet" href="assets/charts.css?v=matte1">
-<script defer src="js/charts.js?v=1"></script>
+<script defer src="js/charts.js?v=compact3"></script>
 <link rel="stylesheet" href="assets/policies.css?v=matte1">
 <link rel="stylesheet" href="assets/notes.css?v=outline1">
 <script defer src="data/diagnostics.js?v=1"></script>
 <script defer src="js/notes.js?v=1"></script>
-<link rel="stylesheet" href="assets/notebook.css?v=ink2">
+<link rel="stylesheet" href="assets/notebook.css?v=compact3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Poké Notes">
+<script defer src="js/install.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
@@ -25,6 +31,7 @@
 <nav><a class="signature" href="https://juliettegudknecht-code.github.io/portfolio/"><i aria-hidden="true"></i> <span>Pokemon ML Legendary Analysis, <small>by Juliette Gudknecht</small></span></a>
 <a href="https://github.com/juliettegudknecht-code/PokemonProject">View code</a></nav>
 </header>
+<div id="offline" hidden role="status">Offline · Artwork and music need a connection.</div>
 <main id="main" class="wrap">
 <div class="tabs" aria-label="Project sections" role="navigation">
 <a href="#compare">Overview</a><a href="#results">Results</a><a href="#models">Models</a><a href="#fooled">Mistakes</a><a href="#explore">Data</a><a href="#methods">Methods</a></div>
@@ -150,11 +157,11 @@
 <div class="choices"><label>Test generation<select id="fold"></select></label><label>Prediction cutoff <output id="pct" for="threshold"></output><input type="range" min="1" max="99" value="50" id="threshold"></label></div>
 <div id="summary" aria-live="polite"></div>
 
-<div class="scroll" id="counts"></div>
-<p>False alarms are the Pokémon a model picked by mistake.</p>
+<div class="modelResults"><div><div class="scroll" id="counts"></div>
+<p>False alarms are the Pokémon a model picked by mistake.</p></div>
 <figure class="sketch singlePlot"><figcaption>Legendaries found</figcaption>
 <p>Each pink tick is a Legendary the model found. Each dot is one it missed.</p>
-<div id="foundPlot"></div></figure>
+<div id="foundPlot"></div></figure></div>
 <details><summary>Performance metrics</summary>
 <p>Precision tells you how many picks were right. Recall tells you what share of all Legendaries the model found. Accuracy counts all correct guesses, including Pokémon correctly ruled out.</p>
 <p>Average precision (AP) rewards putting Legendaries near the top of the list. ROC AUC measures how often a Legendary scores above a randomly chosen non-Legendary, with half credit for ties. These two scores stay the same when you move the cutoff.</p>

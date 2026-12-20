@@ -14,7 +14,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 STATS = ['HP', 'Attack', 'Defense', 'Sp. Atk', 'Sp. Def', 'Speed']
 
 
@@ -87,6 +87,6 @@ def build():
 
 if __name__ == '__main__':
     result = build()
-    (ROOT / 'docs').mkdir(exist_ok=True)
-    (ROOT / 'docs' / 'data.js').write_text('const DATA=' + json.dumps(result, separators=(',', ':')) + ';\n', encoding='utf-8')
+    (ROOT / 'docs/data').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'docs/data' / 'data.js').write_text('const DATA=' + json.dumps(result, separators=(',', ':')) + ';\n', encoding='utf-8')
     print(dict(zip(result['models'], result['metrics'][0])))

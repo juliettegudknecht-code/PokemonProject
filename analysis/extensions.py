@@ -52,8 +52,8 @@ def paired(rows, repeats=2000):
 
 if __name__ == '__main__':
     df = pd.read_csv(ROOT / 'Pokemon.csv')
-    rows = json.loads((ROOT/'docs/data.js').read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))['rows']
+    rows = json.loads((ROOT/'docs/data/data.js').read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))['rows']
     assert df['#'].tolist() == [r[0] for r in rows]
     results = dict(forward=forward(df), differences=paired(rows))
     print(results)
-    (ROOT/'docs/extra.js').write_text('const EXTRA='+json.dumps(results)+';\n', encoding='utf8')
+    (ROOT/'docs/data/extra.js').write_text('const EXTRA='+json.dumps(results)+';\n', encoding='utf8')

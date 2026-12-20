@@ -8,9 +8,9 @@
 <link rel="preload" href="fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
 <title>Predicting Legendary Pokémon with Machine Learning | Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
-<link rel="stylesheet" href="style.css?v=blush11">
-<script defer src="data.js?v=4cb0641"></script><script defer src="extra.js?v=field2"></script><script defer src="app.js?v=pick10"></script>
-<link rel="stylesheet" href="intro.css?v=music12"><script defer src="intro.js?v=music12"></script>
+<link rel="stylesheet" href="assets/style.css?v=blush11">
+<script defer src="data/data.js?v=4cb0641"></script><script defer src="data/extra.js?v=field2"></script><script defer src="js/app.js?v=pick10"></script>
+<link rel="stylesheet" href="assets/theme.css?v=music12"><script defer src="js/theme.js?v=music12"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
@@ -97,8 +97,8 @@
 <p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels, even where newer classifications differ.</p>
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
 <h3>Training and Testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
-<p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis.py">Python code</a> includes the full search grid.</p>
-<h3>Additional Tests</h3><p>For the <a href="#results">forward test</a>, I tuned each model using only earlier generations. Each inner split trained on all generations before its validation generation. Generation III is the first possible outer test because tuning needs at least two earlier generations. The separate paired bootstrap uses the six held-out generations from the 2026 analysis. Both analyses are in <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/extensions.py">extensions.py</a>.</p>
+<p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/analysis.py">Python code</a> includes the full search grid.</p>
+<h3>Additional Tests</h3><p>For the <a href="#results">forward test</a>, I tuned each model using only earlier generations. Each inner split trained on all generations before its validation generation. Generation III is the first possible outer test because tuning needs at least two earlier generations. The separate paired bootstrap uses the six held-out generations from the 2026 analysis. Both analyses are in <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis/extensions.py">extensions.py</a>.</p>
 <h3>Interpretation</h3><p>Each entry contributes one prediction to the pooled results. Changing the cutoff explores tradeoffs on these data. It does not provide a new independent test. Scores from different folds can have different scales. The results describe this dataset, with related forms and only six generations. They cannot establish which traits determine official status or guarantee performance on future releases.</p>
 </section>
 </main>

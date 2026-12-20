@@ -1,4 +1,4 @@
-"""Run with python -m unittest after regenerating docs/data.js."""
+"""Run with python -m unittest after regenerating docs/data/data.js."""
 import json
 import unittest
 from pathlib import Path
@@ -7,13 +7,13 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import confusion_matrix, average_precision_score
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class PredictionChecks(unittest.TestCase):
     def test_export(self):
         raw = pd.read_csv(ROOT / 'Pokemon.csv')
-        data = json.loads((ROOT / 'docs/data.js').read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))
+        data = json.loads((ROOT / 'docs/data/data.js').read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))
         rows = data['rows']
         self.assertEqual(len(rows), 800)
         self.assertEqual(len(data['audit']), 30)
@@ -41,7 +41,7 @@ class PredictionChecks(unittest.TestCase):
 
     def test_extended_results(self):
         def data(path):
-            return json.loads((ROOT/'docs'/path).read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))
+            return json.loads((ROOT/'docs/data'/path).read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))
         extra, base = data('extra.js'), data('data.js')
         raw = pd.read_csv(ROOT/'Pokemon.csv')
         self.assertEqual([d['gen'] for d in extra['forward']], [3, 4, 5, 6])

@@ -1,0 +1,35 @@
+.watch{border:1.5px solid #29223c;color:#29223c;padding:9px 16px;margin-top:14px;background:#ffda90;font:700 16px Bricolage,Arial;border-radius:16px 8px 15px 9px;box-shadow:1px 3px #29223c;min-height:44px}
+.watch span{font-size:14px;margin-right:5px}
+.watch:hover{background:#ffe6b7}
+#reel{width:min(810px,96%);background:#221d3a;color:#fff8e7;padding:0;border:2px solid #29223c;max-height:96dvh}
+#reel::backdrop{background:#150e29cf}
+.frame{background:radial-gradient(ellipse at top right,#49345e,transparent 70%),radial-gradient(#e4c9fa3b 1px,transparent 1px);background-size:auto,23px 23px;padding:18px 24px}
+.filmTop,.filmBottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filmTop{justify-content:space-between;font:700 17px Bricolage,Arial}
+.frame button{background:#332a50;color:white;min-height:44px;font-size:16px;border-color:#a398bb}
+.frame button:hover{background:#574570}
+.filmBottom a{margin-left:auto;color:#ffcadb;font-size:16px}
+#stage{height:clamp(300px,48vh,430px);display:grid;align-items:center;text-align:center;position:relative;overflow:hidden}
+#stage article{padding:0 8px;position:relative;animation:arrival .45s both}
+#stage h2{font:700 clamp(34px,6.7vw,76px)/1.02 Bricolage,Arial;letter-spacing:-.045em;text-wrap:balance}
+#stage h2 span{color:#ffaec3}
+#stage p{font-size:clamp(17px,2.7vw,23px);margin:16px auto 0;text-wrap:balance}
+#stage aside{display:inline-block;color:#251d3c;background:#ffdf93;padding:4px 15px;transform:rotate(-3deg);margin-bottom:20px;font-weight:700}
+.timeline{height:5px;background:#ffffff32;margin:0 0 14px;overflow:hidden}
+#progress{height:100%;background:#ffbcce;transform-origin:left;transform:scaleX(0)}
+.filmStats{height:90px;display:flex;justify-content:center;align-items:end;gap:6px;margin:0 auto 24px}
+.filmStats b{background:#ffb5ca;width:clamp(16px,5vw,43px);border-radius:5px 5px 0 0;animation:rise .6s both;transform-origin:bottom}
+.filmStats b:nth-child(even){background:#a8d9ff}
+#stage .equal{display:flex;justify-content:center;gap:7%;margin:12px auto 26px}
+.equal div{width:37%;max-width:200px;background:#ffced6;color:#28203c;padding:16px 0;transform:rotate(-4deg);font-weight:bold;box-shadow:0 5px #120f26;animation:arrival .55s both}
+.equal div:last-child{background:#b5dcff;transform:rotate(4deg);animation-delay:.18s}
+.equal strong{display:block;font:700 clamp(38px,7vw,72px) Bricolage,Arial}
+#stage .spark{position:absolute;font-size:29px;color:#ffdc93;animation:spark 2s ease-in-out infinite alternate}
+#stage .spark:first-child{top:7%;left:9%}
+#stage .spark:nth-child(2){bottom:7%;right:8%;animation-delay:-1s}
+#stage.hold *{animation-play-state:paused}
+@keyframes arrival{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes rise{from{scale:1 0}to{scale:1 1}}
+@keyframes spark{from{opacity:.3;rotate:-10deg}to{opacity:1;rotate:15deg}}
+@media(max-width:560px){.frame{padding:12px}.filmTop{font-size:15px}.filmBottom{justify-content:center}.filmBottom a{margin:auto;font-size:14px;padding:6px 0}#stage{height:clamp(280px,45dvh,360px)}#stage .spark{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#stage *{animation:none!important}}

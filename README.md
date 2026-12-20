@@ -29,11 +29,30 @@ Only 65 of the 800 entries are Legendary. Guessing “not Legendary” every tim
 
 At that cutoff, the decision tree found 18 more Legendaries than nearest neighbors, but it also made 21 more false positives.
 
+## Alternate forms and model rankings
+
+The file has 65 Legendary entries but only 46 distinct Legendary Pokémon. I [rescored the same predictions](analysis/robustness.py) three ways. Pooled AP gives every entry equal weight. Mean AP gives each held-out generation equal weight after scoring it separately. Species-weighted AP gives each form a weight of 1 divided by its species’ number of forms. Training still uses all forms.
+
+| Ranking | Pooled AP | Mean AP by generation | Species-weighted AP |
+| --- | ---: | ---: | ---: |
+| Total only | .665 | .723 | .678 |
+| Logistic regression | .725 | .741 | .737 |
+| Nearest neighbors | .729 | .785 | .729 |
+| Decision tree | .542 | .578 | .522 |
+| Random forest | .693 | .741 | .680 |
+| Raw stat total, no fitting | .690 | .723 | .707 |
+
+Nearest neighbors led on pooled AP by 0.36 percentage points. Giving each species equal weight put logistic regression ahead by 0.78 points. For comparisons across generations, I prefer the mean of the six APs because it avoids ranking scores from separate fits against one another. You can see the effect in the two total-based rankings. They agree within every generation but differ when pooled.
+
+## Training and test scores
+
+Averaging across the six splits, the decision tree fell from .783 AP in training to .578 on held-out generations. The random forest fell from .917 to .741. Those gaps suggest overfitting, although differences between generations also matter. Nearest neighbors averaged .786 in training and .785 in testing. Similar averages can hide individual weak spots, so I included [each split](https://juliettegudknecht-code.github.io/PokemonProject/#models).
+
 ## Predicting the next generation
 
 [Interactive results](https://juliettegudknecht-code.github.io/PokemonProject/#results) · [Python source](analysis/extensions.py)
 
-For the first round, I trained on Generation I, chose settings using Generation II, then refit on both to predict Generation III. I repeated that process through Generation VI, always tuning on earlier generations. I used the file’s species generations, which may predate the release of alternate forms.
+For the first round, I trained on Generation I, chose settings using Generation II, then refit on both to predict Generation III. I repeated that process through Generation VI, always tuning on earlier generations. I used the file’s species generations, which may predate the release of alternate forms. Later forms can therefore appear in earlier training groups. This is a species-generation test, not a reconstruction of the data available at each release.
 
 | Test generation | Legendary / total | Total only AP | Logistic AP | Neighbors AP | Tree AP | Forest AP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -50,7 +69,7 @@ For the six-generation comparison, I wanted to see how much the AP differences d
 
 Each outer fold tests one generation. Five inner folds select settings by mean AP using only the other generations. All forms with the same Pokédex number stay together. Scaling is fit inside the training pipeline. The six features are HP, Attack, Defense, Special Attack, Special Defense and Speed. The total appears only in the benchmark. The updated model set replaces XGBoost with a random forest.
 
-Scores are uncalibrated and pooled across different fits. Each row receives equal weight, so species with more forms contribute more. Related species can still cross generations. With only six generations, the results describe this file and are not a forecast of future releases. Choosing a cutoff after viewing these results is exploratory. Original notebook results use a different evaluation design.
+Scores are uncalibrated and pooled across different fits. In the main pooled analysis each row receives equal weight, so species with more forms contribute more. Related species can still cross generations. With only six generations, the results describe this file and are not a forecast of future releases. Choosing a cutoff after viewing these results is exploratory. Original notebook results use a different evaluation design.
 
 ## Run the analysis
 
@@ -60,11 +79,12 @@ From the repository root, run these commands in a fresh Python 3.12 virtual envi
 python -m pip install -r requirements.txt
 python analysis/analysis.py
 python analysis/extensions.py
+python analysis/robustness.py
 python -m unittest
 python -m http.server 8000 --directory docs
 ```
 
-Open http://localhost:8000. The scripts read `Pokemon.csv` and rebuild the two files in [docs/data](docs/data). GitHub Pages serves [docs](docs) directly from `main`.
+Open http://localhost:8000. The scripts read `Pokemon.csv` and rebuild the three files in [docs/data](docs/data). GitHub Pages serves [docs](docs) directly from `main`.
 
 ## Sources
 

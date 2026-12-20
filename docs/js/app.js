@@ -242,6 +242,9 @@ $('cards').onclick=e=>{
 };
 compare();results();browse();route();
 
+$('robustness').innerHTML=table(['Model','Pooled AP','Mean by generation','Species-weighted AP'],
+  ROBUSTNESS.map(r=>[r.model,pct(r.pooled),pct(r.generation),pct(r.species)]));
+
 function forecast(index){
   const f=EXTRA.forward[index];
   $('bygen').innerHTML=EXTRA.forward.map((d,i)=>'<button aria-pressed="'+(i===index)+'" data-test="'+i+'">Gen '+gens[d.gen]+'</button>').join('');

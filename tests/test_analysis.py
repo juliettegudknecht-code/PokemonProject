@@ -54,3 +54,47 @@ class PredictionChecks(unittest.TestCase):
         for j, (point, low, high) in enumerate(extra['differences'], 1):
             self.assertAlmostEqual(point, metrics[j]['ap'] - metrics[0]['ap'], places=4)
             self.assertLess(low, high)
+
+    def test_weighting_and_ranking(self):
+        from sklearn.metrics import roc_auc_score
+
+        def read(name):
+            source = (ROOT / 'docs/data' / name).read_text(encoding='utf8')
+            return json.loads(source.split('=', 1)[1].strip().rstrip(';'))
+
+        data, checks = read('data.js'), read('robustness.js')
+        raw = pd.read_csv(ROOT / 'Pokemon.csv')
+        labels = raw.Legendary
+        weights = 1 / raw.groupby('#')['#'].transform('size')
+        self.assertEqual(raw.groupby('#').Legendary.nunique().max(), 1)
+        self.assertAlmostEqual(weights.sum(), 721)
+        self.assertAlmostEqual(weights[labels].sum(), 46)
+        self.assertEqual([c['model'] for c in checks], data['models'] + ['Raw stat total'])
+        for j, check in enumerate(checks):
+            scores = raw.Total if j == 5 else pd.Series([r[12+j] for r in data['rows']])
+            by_gen = []
+            for gen, group in raw.groupby('Generation'):
+                idx = group.index
+                by_gen.append(average_precision_score(labels[idx], scores[idx]))
+                if j < 5:
+                    expected = data['metrics'][str(gen)][j]['auc']
+                    self.assertEqual(round(float(roc_auc_score(labels[idx], scores[idx])), 5), expected)
+                if j == 0:
+                    np.testing.assert_array_equal(scores[idx].rank(), raw.Total[idx].rank())
+            self.assertAlmostEqual(np.mean(by_gen), check['generation'], places=6)
+            self.assertAlmostEqual(average_precision_score(labels, scores), check['pooled'], places=6)
+            # Independently compute weighted AP by grouping tied scores.
+            ranked = pd.DataFrame({'positive': labels*weights, 'weight': weights})
+            totals = ranked.groupby(scores, sort=True).sum().iloc[::-1]
+            precision = totals.positive.cumsum() / totals.weight.cumsum()
+            value = (precision * totals.positive).sum() / totals.positive.sum()
+            self.assertAlmostEqual(value, check['species'], places=6)
+
+    def test_fit_summary(self):
+        data = json.loads((ROOT/'docs/data/data.js').read_text().split('=', 1)[1].strip().rstrip(';'))
+        for j, train, test in [(2, .786, .785), (3, .783, .578), (4, .917, .741)]:
+            folds = [a for a in data['audit'] if a['model'] == j]
+            self.assertEqual(sorted(a['gen'] for a in folds), list(range(1, 7)))
+            self.assertAlmostEqual(np.mean([a['train'] for a in folds]), train, places=3)
+            held_out = [data['metrics'][str(a['gen'])][j]['ap'] for a in folds]
+            self.assertAlmostEqual(np.mean(held_out), test, places=3)

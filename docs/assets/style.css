@@ -178,8 +178,6 @@ dialog .line{margin:0 0 5px}
 h1 em,h2:not(#caseTitle){font-family:Itim,Arial,sans-serif;font-weight:400;letter-spacing:0}
 h2:not(#caseTitle){font-size:clamp(34px,4.3vw,50px)}
 h3{letter-spacing:0}
-#results,#methods{max-width:830px;margin:auto}
-#results p,#methods p{line-height:1.58}
 #bygen{display:flex;gap:8px}
 #bygen button{min-height:44px;flex:1;max-width:110px;padding:6px 2px}
 #bygen [aria-pressed=true]{background:var(--ink);color:white}

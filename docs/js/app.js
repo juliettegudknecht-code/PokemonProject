@@ -102,7 +102,7 @@ $('randomPick').onclick=()=>{
   compare();
 };
 function compare(){
-  drawParty();
+
   const pair=[$('left'),$('right')].map(el=>rows[el.value]);
   const [a,b]=pair;
   const index=cases.findIndex(c=>c[0]===a[1]&&c[1]===b[1]);
@@ -139,6 +139,11 @@ function results(){
   const n=sample.reduce((s,r)=>s+r[5],0);
   $('pct').textContent=pct(cutoff());
   $('summary').textContent=n+' Legendary entries out of '+sample.length+' ('+pct(n/sample.length)+')';
+  $('counts').innerHTML=table(['Model','Found','Missed','False alarms'],models.map((m,i)=>{
+    const picks=sample.filter(r=>r[12+i]>=cutoff());
+    const found=picks.filter(r=>r[5]).length;
+    return [m,found,n-found,picks.length-found];
+  }));
   $('metrics').innerHTML=table(['Model','AP','ROC AUC','Found','False alarms','Precision','Recall','Accuracy'],models.map((m,i)=>{
     const pos=sample.filter(r=>r[12+i]>=cutoff()),tp=pos.filter(r=>r[5]).length,fp=pos.length-tp;
     const d=metrics[g][i];
@@ -204,41 +209,6 @@ $('download').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv'}));
   a.download='pokemon-predictions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-let party=[];
-try {
-  const ids=JSON.parse(localStorage.getItem('jg-pokemon-party')||'[]');
-  party=[...new Set(ids.filter(i=>Number.isInteger(i)&&rows[i]))].slice(0,6);
-} catch { /* Session-only if browser storage is unavailable. */ }
-function drawParty(){
-  $('partyCount').textContent='My party · '+party.length+' / 6';
-  $('slots').innerHTML=Array.from({length:6},(_,i)=>i<party.length?art(rows[party[i]][0]):'<i></i>').join('');
-  for(const side of ['left','right']){
-    const i=+$(side).value,btn=$(side==='left'?'saveLeft':'saveRight');
-    const saved=party.includes(i);
-    btn.disabled=!saved&&party.length===6;
-    btn.textContent=saved?'★ In party':btn.disabled?'Party full':'☆ Add to party';
-    btn.setAttribute('aria-label',(saved?'Remove ':'Save ')+rows[i][1]);
-    btn.setAttribute('aria-pressed',saved);
-    btn.onclick=()=>toggle(i);
-  }
-  $('cards').innerHTML=party.map(i=>{
-    const r=rows[i];
-    return '<div><button data-pick="'+i+'">'+number(r)+art(r[0])+'<strong>'+r[1]+'</strong><br>'+total(r)+' pts</button><button data-remove="'+i+'" aria-label="Remove '+r[1]+'">Remove</button></div>';
-  }).join('');
-}
-function toggle(i){
-  if(party.includes(i))party=party.filter(k=>k!==i);
-  else if(party.length<6){party.push(i);$('collection').open=true}
-  try{localStorage.setItem('jg-pokemon-party',JSON.stringify(party))}catch{}
-  drawParty();
-}
-$('cards').onclick=e=>{
-  const btn=e.target.closest('button');
-  if(!btn)return;
-  if(btn.dataset.remove!==undefined)return toggle(+btn.dataset.remove);
-  if($('right').value===btn.dataset.pick)$('right').value=$('left').value;
-  $('left').value=btn.dataset.pick;compare();document.querySelector('[data-side=left]').focus();
-};
 compare();results();browse();route();
 
 $('robustness').innerHTML=table(['Model','Pooled AP','Mean by generation','Species-weighted AP'],
@@ -277,8 +247,8 @@ $('pruning').innerHTML=table(['Model','Training AP','Test AP','Gap (points)'],
   }));
 
 // The overview of results always uses all entries at the original 50% cutoff.
-$('mainResults').innerHTML=table(['Model','Average precision','Found out of 65','False alarms'],
+$('mainResults').innerHTML=table(['Model','Found','Missed','False alarms'],
   models.map((label,j)=>{
     const m=metrics[0][j];
-    return [label,pct(m.ap),m.counts[3],m.counts[1]];
+    return [label,m.counts[3],m.counts[2],m.counts[1]];
   }));

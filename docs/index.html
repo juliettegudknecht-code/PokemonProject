@@ -9,7 +9,7 @@
 <title>Predicting Legendary Pokémon with Machine Learning | Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=matte1">
-<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=overview2"></script>
+<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=plain3"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music12"><script defer src="js/theme.js?v=optin1"></script>
 <link rel="stylesheet" href="assets/charts.css?v=matte1">
 <script defer src="js/charts.js?v=1"></script>
@@ -46,12 +46,12 @@
 <input id="left" type="hidden"><input id="right" type="hidden">
 <div id="pair" aria-live="polite"></div>
 <div id="statNote" aria-live="polite"></div>
-<div class="save"><button id="saveLeft"></button><button id="saveRight"></button></div>
+
 <dialog id="chooser" aria-labelledby="pickTitle"><div class="line"><h2 id="pickTitle">Choose a Pokémon</h2><button id="close" aria-label="Close">✕</button></div>
 <input type="search" id="query" aria-label="Search all Pokémon" placeholder="Search by name or number" autofocus>
 <div id="options"></div></dialog>
 <p id="observation"></p>
-<details id="collection"><summary id="savedTitle"><span id="partyCount">My party</span><span id="slots" aria-hidden="true"></span></summary><p>Save up to six favorites in this browser. Choose a card to compare it with the second Pokémon.</p><div id="cards"></div></details>
+
 <h3>What did the models guess?</h3>
 <p>Each row shows one model’s guesses. The model learned from Pokémon in other generations. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
 <div class="scroll" id="predictions"></div>
@@ -59,12 +59,22 @@
 </section>
 <section id="results" hidden>
 <div class="chapter"><h2>Results</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
-<p>Only 65 of the 800 entries are Legendary. I checked how well each model ranked those 65 and how many it picked at a 50% cutoff.</p>
+<h3>Can stats tell us which Pokémon are Legendary?</h3>
+<p><strong>Stats help, but every model missed some Legendaries.</strong> Of the 800 entries, 65 were Legendary. Here’s how two very different approaches did.</p>
+<ul>
+<li><strong>Found the most.</strong> The decision tree spotted 41 of the 65 Legendaries. It also called 26 other Pokémon Legendary by mistake.</li>
+<li><strong>Fewest false alarms.</strong> Logistic regression picked 21 Pokémon and got 19 right. That left 46 Legendaries off its list.</li>
+</ul>
+<h3>How did all five compare?</h3>
+<p>Each model called a Pokémon Legendary if it scored 50% or higher. A false alarm means the model picked a Pokémon that wasn’t Legendary.</p>
 <div id="mainResults" class="scroll"></div>
-<p class="note">Average precision (AP) is higher when more Legendaries appear near the top of the list. A false alarm is a Pokémon the model incorrectly called Legendary.</p>
-<p>For a short list, I’d use six-stat logistic regression. It got 19 of its 21 picks right. The decision tree found more than twice as many Legendaries, but I’d have to sort through 26 false alarms.</p>
-<p><a href="#models">Try a different cutoff</a> · <a href="#fooled">See which Pokémon fooled my models</a></p>
-<h3>Predicting the next generation</h3>
+<p class="note">These results always use 50%. You can change that rule on the Models page.</p>
+
+<p><a href="#models">How the five models work</a> · <a href="#fooled">See which Pokémon fooled them</a></p>
+<h3>What if we just want a list to search?</h3>
+<p>Nearest neighbors came first by a small margin when I ranked all 800 entries by score. It tended to put Legendaries near the top. That’s useful if you want to check the first few names yourself.</p>
+<details><summary>How well did the models predict later generations?</summary>
+<p>The winner changed from one generation to the next. Even adding up the stats was enough to win once.</p>
 <p>The total alone ranked Legendaries best in Generation V. In VI, the random forest edged it out by less than a third of a percentage point.</p>
 <p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species. Some of those forms came out after the generation I’m testing. This comparison follows species generations rather than historical release dates.</p>
 <div class="trendPair"><div><div id="bygen" role="group" aria-label="Test generation"></div>
@@ -76,7 +86,7 @@
 <label>Compare with the total<select id="trendModel"></select></label>
 <p><b>✦ Selected model</b> &nbsp; <strong>○ Total only</strong></p>
 <div id="trend" aria-live="polite"></div>
-<p>Each point is a separate test using only earlier generations for training.</p></figure></div>
+<p>Each point is a separate test using only earlier generations for training.</p></figure></div></details>
 <h3>How reliable are the rankings?</h3>
 <details><summary>Counting alternate forms</summary>
 <p>There are 65 Legendary entries, but only 46 distinct Legendary Pokémon. I wanted to know whether counting every form separately changed which model came out ahead.</p>
@@ -93,19 +103,30 @@
 </details>
 </section>
 <section id="models" hidden>
-<div class="chapter"><h2>Model performance</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
-<p>If I guessed “not Legendary” every time, I’d get 735 out of 800 right. That’s 91.9% accuracy for a model that misses every Legendary.</p>
-<h3>Changing the cutoff</h3>
-<p>Lower the cutoff to see which models find more Legendaries and how many extra false alarms come with them.</p>
+<div class="chapter"><h2>How the five models work</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
+<p>Each model learned from Pokémon whose Legendary status was already known. Then I gave it the stats of Pokémon from a generation it hadn’t seen and asked it to guess.</p>
+<p><strong>Total only</strong> adds up the six stats. Slaking and Kyogre both score 670, so this model gives them the same guess.</p>
+<p><strong>Logistic regression</strong> gives each stat its own weight. A point in Speed might matter more than a point in Defense, so two Pokémon with the same total can get different scores.</p>
+<p><strong>Nearest neighbors</strong> looks for Pokémon with similar stats. If most of those lookalikes are Legendary, it leans toward Legendary too.</p>
+<p><strong>Decision tree</strong> asks a series of yes-or-no questions, like “Is Attack above 100?” Each answer leads to another question or a guess.</p>
+<p><strong>Random forest</strong> combines many decision trees. Each tree learns from a slightly different sample of Pokémon, and the model averages their scores.</p>
+<h3>How picky should the models be?</h3>
+<p>The cutoff is the score a Pokémon needs for a model to call it Legendary. At 50%, a score of 45% falls short. Drag the slider down to 40% and that same Pokémon makes the list. Watch how many more Legendaries you find and how many wrong picks come with them.</p>
 <div class="choices"><label>Test generation<select id="fold"></select></label><label>Prediction cutoff <output id="pct" for="threshold"></output><input type="range" min="1" max="99" value="50" id="threshold"></label></div>
 <div id="summary" aria-live="polite"></div>
-<div class="scroll" id="metrics"></div>
-<p class="note">Average precision (AP) measures how well a model ranks Legendaries. Precision tells you what fraction of its picks were Legendary. Recall tells you what fraction of all Legendaries it found. A dash means the model picked none.</p>
+
+
 
 <figure class="sketch singlePlot"><figcaption>Legendaries found</figcaption>
-<p>Each pink tick is a correct pick. Each dot is a missed Legendary. False positives are listed separately.</p>
+<p>Each pink tick is a Legendary the model found. Each dot is one it missed.</p>
 <div id="foundPlot"></div></figure>
-<p><a href="#fooled">Explore mistakes, stat importance and score calibration</a></p>
+<div class="scroll" id="counts"></div>
+<p>A false alarm is a Pokémon the model incorrectly picked as Legendary. <a href="#fooled">See examples of mistakes</a></p>
+<details><summary>More ways to measure performance</summary>
+<p>Precision tells you how many picks were right. Recall tells you what share of all Legendaries the model found. Accuracy counts all correct guesses, including Pokémon correctly ruled out.</p>
+<p>Average precision (AP) rewards putting Legendaries near the top of the list. ROC AUC measures how often a Legendary scores above a randomly chosen non-Legendary, with half credit for ties. These two scores stay the same when you move the cutoff.</p>
+<div class="scroll" id="metrics"></div></details>
+<details><summary>How I tested and fine-tuned the models</summary>
 <h3>Training and testing</h3>
 <div class="trendPair"><div><p>I compared scores on the Pokémon each model learned from with scores on the generation I left out. A big drop can mean the model learned patterns that don’t carry over.</p>
 <p>The forest averaged 84.1% AP in training and 74.1% on new generations. Nearest neighbors stayed close to 78.5% on both.</p><p class="note">This chart always shows all six generations. The controls above only change the prediction counts and metrics for the selected sample.</p></div><figure class="sketch"><figcaption>Training vs. test</figcaption>
@@ -123,7 +144,7 @@
 <p class="note">These are averages across six held-out generations. The gap is training AP minus test AP, in percentage points. The cutoff and generation filters above don’t change this comparison.</p>
 <p>The smaller trees scored lower on the Pokémon they trained on and about the same on the ones I held back. The forest made four false alarms instead of ten at the 50% cutoff. It also found six fewer Legendaries. The pruned tree still found 41, with two fewer false alarms.</p>
 <p>I used the same generations to compare versions, so I’d want to check these changes on a new generation before calling them an improvement.</p>
-</details>
+</details></details>
 </section>
 <section id="fooled" hidden>
 <h2>Pokémon that fooled my models</h2>

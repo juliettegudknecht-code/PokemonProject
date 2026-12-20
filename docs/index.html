@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fff3f8">
 <link rel="preload" href="fonts/itim-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
-<title>Predicting Legendary Pokémon with Machine Learning | Juliette Gudknecht</title>
+<title>Pokemon ML Legendary Analysis, by Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=groups1">
 <script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=voice1"></script>
@@ -17,21 +17,25 @@
 <link rel="stylesheet" href="assets/notes.css?v=outline1">
 <script defer src="data/diagnostics.js?v=1"></script>
 <script defer src="js/notes.js?v=1"></script>
-<link rel="stylesheet" href="assets/notebook.css">
+<link rel="stylesheet" href="assets/notebook.css?v=ink2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
 <header class="wrap">
-<nav><a class="signature" href="https://juliettegudknecht-code.github.io/portfolio/"><i aria-hidden="true"></i> Side project by Juliette Gudknecht</a>
-<a href="https://github.com/juliettegudknecht-code/PokemonProject">View code ↗</a></nav>
+<nav><a class="signature" href="https://juliettegudknecht-code.github.io/portfolio/"><i aria-hidden="true"></i> <span>Pokemon ML Legendary Analysis, <small>by Juliette Gudknecht</small></span></a>
+<a href="https://github.com/juliettegudknecht-code/PokemonProject">View code</a></nav>
 </header>
 <main id="main" class="wrap">
 <div class="tabs" aria-label="Project sections" role="navigation">
 <a href="#compare">Overview</a><a href="#results">Results</a><a href="#models">Models</a><a href="#fooled">Mistakes</a><a href="#explore">Data</a><a href="#methods">Methods</a></div>
 <div id="audioDock" hidden><span>Pokémon Theme</span><button id="dockToggle">Pause</button><button id="dockClose" aria-label="Close player">×</button></div>
 <section id="compare">
-<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
-<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<div class="folio" aria-hidden="true"><svg class="doodle" viewBox="0 0 112 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 19q12-11 21 0t19 0q9-9 0-10t-1 12q7 9 18-2"/>
+<path d="M74 27C47 12 68 5 73 15C81-1 94 12 74 27Z" fill="var(--tab)"/>
+<path d="M86 23l6-1 3-8 1 8 7 2-7 1-3 7-1-7zM99 7l6 1m-3-4v7"/>
+</svg><i></i>
+<svg class="stamp" viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
 <rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
 <circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
 <path d="M43 10v26" stroke-dasharray="2 2"/>
@@ -71,8 +75,12 @@
 <p class="note">Think of the scores as a ranking. An 80% score doesn’t mean an 80% chance of being Legendary.</p>
 </section>
 <section id="results" hidden>
-<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
-<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<div class="folio" aria-hidden="true"><svg class="doodle" viewBox="0 0 112 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 19q12-11 21 0t19 0q9-9 0-10t-1 12q7 9 18-2"/>
+<path d="M74 27C47 12 68 5 73 15C81-1 94 12 74 27Z" fill="var(--tab)"/>
+<path d="M86 23l6-1 3-8 1 8 7 2-7 1-3 7-1-7zM99 7l6 1m-3-4v7"/>
+</svg><i></i>
+<svg class="stamp" viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
 <rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
 <circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
 <path d="M43 10v26" stroke-dasharray="2 2"/>
@@ -119,8 +127,12 @@
 </details>
 </section>
 <section id="models" hidden>
-<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
-<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<div class="folio" aria-hidden="true"><svg class="doodle" viewBox="0 0 112 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 19q12-11 21 0t19 0q9-9 0-10t-1 12q7 9 18-2"/>
+<path d="M74 27C47 12 68 5 73 15C81-1 94 12 74 27Z" fill="var(--tab)"/>
+<path d="M86 23l6-1 3-8 1 8 7 2-7 1-3 7-1-7zM99 7l6 1m-3-4v7"/>
+</svg><i></i>
+<svg class="stamp" viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
 <rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
 <circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
 <path d="M43 10v26" stroke-dasharray="2 2"/>
@@ -168,8 +180,12 @@
 </details></details>
 </section>
 <section id="fooled" hidden>
-<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
-<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<div class="folio" aria-hidden="true"><svg class="doodle" viewBox="0 0 112 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 19q12-11 21 0t19 0q9-9 0-10t-1 12q7 9 18-2"/>
+<path d="M74 27C47 12 68 5 73 15C81-1 94 12 74 27Z" fill="var(--tab)"/>
+<path d="M86 23l6-1 3-8 1 8 7 2-7 1-3 7-1-7zM99 7l6 1m-3-4v7"/>
+</svg><i></i>
+<svg class="stamp" viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
 <rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
 <circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
 <path d="M43 10v26" stroke-dasharray="2 2"/>
@@ -208,8 +224,12 @@
 </details>
 </section>
 <section id="explore" hidden>
-<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
-<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<div class="folio" aria-hidden="true"><svg class="doodle" viewBox="0 0 112 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 19q12-11 21 0t19 0q9-9 0-10t-1 12q7 9 18-2"/>
+<path d="M74 27C47 12 68 5 73 15C81-1 94 12 74 27Z" fill="var(--tab)"/>
+<path d="M86 23l6-1 3-8 1 8 7 2-7 1-3 7-1-7zM99 7l6 1m-3-4v7"/>
+</svg><i></i>
+<svg class="stamp" viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
 <rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
 <circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
 <path d="M43 10v26" stroke-dasharray="2 2"/>
@@ -229,8 +249,12 @@
 <button id="download">Download filtered CSV ↓</button>
 </section>
 <section id="methods" hidden>
-<div class="folio" aria-hidden="true"><span>Juliette’s Pokémon notebook</span><i></i>
-<svg viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
+<div class="folio" aria-hidden="true"><svg class="doodle" viewBox="0 0 112 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 19q12-11 21 0t19 0q9-9 0-10t-1 12q7 9 18-2"/>
+<path d="M74 27C47 12 68 5 73 15C81-1 94 12 74 27Z" fill="var(--tab)"/>
+<path d="M86 23l6-1 3-8 1 8 7 2-7 1-3 7-1-7zM99 7l6 1m-3-4v7"/>
+</svg><i></i>
+<svg class="stamp" viewBox="0 0 132 46" fill="none" stroke="currentColor" stroke-width="1.6">
 <rect x="2" y="3" width="128" height="40" rx="5"/><rect x="5" y="6" width="122" height="34" rx="3" stroke-width=".8"/>
 <circle cx="24" cy="23" r="12"/><path d="M12 23h8m8 0h8M13 20q11-20 22 0Z" fill="currentColor"/><circle cx="24" cy="23" r="4"/>
 <path d="M43 10v26" stroke-dasharray="2 2"/>

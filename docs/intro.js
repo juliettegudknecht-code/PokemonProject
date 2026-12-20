@@ -5,7 +5,7 @@
   // Plot the actual held-out comparison, on a common scale.
   const picks=['Slaking','Kyogre'].map(name=>DATA.rows.find(r=>r[1]===name));
   const values=picks.map(r=>r.slice(6,12));
-  const ink=['#b32f56','#295b9d'];
+  const ink=['#98284a','#244f8d'];
   const sums=values.map(v=>v.reduce((a,n)=>[...a,a[a.length-1]+n],[0]));
   const X=i=>43+63*i, Y=n=>275-n*.305;
   const names=['Start','HP','Atk','Def','Sp. Atk','Sp. Def','Speed'];
@@ -20,7 +20,7 @@
     const pieces=ink.map((color,k)=>'<g id="piece'+k+'" stroke="#fffaf0" stroke-width="2.5" fill="'+color+'">'+(k?
       '<path d="M0-15L15 0 0 15-15 0Z"/><path d="M-6 1q3-6 6-2t6-2" stroke-linecap="round" fill="none"/>':
       '<circle r="13"/><path d="M2-8-5 1H0L-2 8 6-2H1Z" stroke="none" fill="white"/>')+'</g>').join('');
-    stage.innerHTML='<div class="sheet"><svg role="img" aria-label="Cumulative base stats. Slaking leads until Kyogre passes it at Special Defense. Both finish at 670." viewBox="0 0 460 338"><g class="axisInk">'+grid+axis+
+    stage.innerHTML='<div class="sheet"><svg role="img" aria-label="Cumulative base stats. Slaking leads until Kyogre passes it at Special Defense. Both finish at 670." viewBox="0 0 460 338"><path fill="#fbd6de" d="M33 13L196 11 191 39 37 42Z"/><path fill="#d6e8fc" d="M258 11L428 14 423 41 261 39Z"/><g class="axisInk">'+grid+axis+
       '<text x="230" y="326" text-anchor="middle">Cumulative base stats</text></g>'+
       '<path d="M46 48H185" stroke="'+ink[0]+'" stroke-width="3"/><path d="M275 48H411" stroke="'+ink[1]+'" stroke-width="3" stroke-dasharray="9 6"/>'+
       lanes+pieces+'</svg></div><p id="caption"></p>';

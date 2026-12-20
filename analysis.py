@@ -8,7 +8,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score, confusion_matrix
-from sklearn.model_selection import LeaveOneGroupOut
+from sklearn.model_selection import LeaveOneGroupOut, GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -30,12 +30,7 @@ def evaluate(y, scores):
                 counts=[int(v) for v in (tn, fp, fn, tp)])
 
 
-def build():
-    df = pd.read_csv(ROOT / 'Pokemon.csv').fillna({'Type 2': ''})
-    assert len(df) == 800 and df['#'].nunique() == 721
-    assert df.groupby('#').Generation.nunique().max() == 1
-    assert df[STATS].sum(axis=1).equals(df.Total)
-    x, y, groups = df[STATS].to_numpy(), df.Legendary.astype(int).to_numpy(), df.Generation.to_numpy()
+def settings():
     models = {
         'Total only': make_pipeline(StandardScaler(), LogisticRegression()),
         'Logistic regression': make_pipeline(StandardScaler(), LogisticRegression()),
@@ -43,8 +38,6 @@ def build():
         'Decision tree': DecisionTreeClassifier(max_depth=5, min_samples_leaf=5, random_state=42),
         'Random forest': RandomForestClassifier(n_estimators=150, min_samples_leaf=2, random_state=42)
     }
-    out = np.full((len(df), len(models)), np.nan)
-    from sklearn.model_selection import GridSearchCV
     grids = [
         {'logisticregression__C': [.1, 1, 10]},
         {'logisticregression__C': [.01, .1, 1, 10]},
@@ -52,6 +45,17 @@ def build():
         {'max_depth': [2, 4, 6], 'min_samples_leaf': [5, 15]},
         {'max_depth': [4, None], 'min_samples_leaf': [2, 6]}
     ]
+    return models, grids
+
+
+def build():
+    df = pd.read_csv(ROOT / 'Pokemon.csv').fillna({'Type 2': ''})
+    assert len(df) == 800 and df['#'].nunique() == 721
+    assert df.groupby('#').Generation.nunique().max() == 1
+    assert df[STATS].sum(axis=1).equals(df.Total)
+    x, y, groups = df[STATS].to_numpy(), df.Legendary.astype(int).to_numpy(), df.Generation.to_numpy()
+    models, grids = settings()
+    out = np.full((len(df), len(models)), np.nan)
     audit = []
     for train, test in LeaveOneGroupOut().split(x, y, groups):
         assert not set(df.iloc[train]['#']) & set(df.iloc[test]['#'])

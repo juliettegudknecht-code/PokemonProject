@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#faf6ee">
 <title>What makes a Pokémon Legendary? | Juliette Gudknecht</title>
 <meta name="description" content="Revisiting my Python for Data Science project with 800 Pokémon, six generations and five models. Compare stats and explore the mistakes.">
-<link rel="stylesheet" href="style.css?v=journal1">
-<script defer src="data.js?v=4cb0641"></script><script defer src="app.js?v=journal1"></script>
+<link rel="stylesheet" href="style.css?v=field2">
+<script defer src="data.js?v=4cb0641"></script><script defer src="extra.js?v=field2"></script><script defer src="app.js?v=field2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
@@ -17,7 +17,7 @@
 </header>
 <main id="main" class="wrap">
 <div class="tabs" aria-label="Project sections" role="navigation">
-<a href="#compare">Compare</a><a href="#models">Models</a><a href="#explore">Pokédex</a><a href="#methods">Methods</a></div>
+<a href="#compare">Compare</a><a href="#results">Results</a><a href="#models">Models</a><a href="#explore">Pokédex</a><a href="#methods">Methods</a></div>
 <section id="compare">
 <div class="opening">
 <div><h1>What makes a Pokémon <em>Legendary?</em></h1>
@@ -38,7 +38,23 @@
 <h3>How the models called it</h3>
 <p>Each score comes from a model trained without that Pokémon’s generation. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
 <div class="scroll" id="predictions"></div>
-<p class="note">Scores are model outputs, not verified probabilities. <a href="#models">Change the cutoff →</a></p>
+<p class="note">Scores are model outputs, not verified probabilities. <a href="#models">Change the cutoff →</a> · <a href="#results">Do six stats beat one? →</a></p>
+</section>
+<section id="results" hidden>
+<h2>Do six stats beat one?</h2>
+<p>I expected a model that knew all six stats to beat one that only knew the total. That depended on which generation I asked it to predict.</p>
+<h3>Predicting the next generation</h3>
+<p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species.</p>
+<div id="bygen" role="group" aria-label="Test generation"></div>
+<div id="forecast" aria-live="polite"></div>
+<p class="note">Average precision (AP) rewards a model for putting Legendaries near the top of its list. Higher is better. The share of Legendary entries varies by generation, so compare models within each test.</p>
+<p class="observation">Nearest neighbors led in III and IV. The total alone led in V and VI. Generation VI had only eight Legendary entries, so a few rankings can make a big difference.</p>
+<h3>How certain is the difference?</h3>
+<p>Back in the original six-generation test, I compared each model with the total-only benchmark. The dots show the difference in average precision, in percentage points. The lines show the middle 95% of 2,000 paired bootstrap samples.</p>
+<div id="intervals"></div>
+<p>Adding the six individual stats to a logistic model in place of the total improved its score by 6.0 points in this sample. The range runs from −1.6 to +14.1 points, so I wouldn’t assume the improvement will hold up.</p>
+<details><summary>How I calculated the ranges</summary><p>I resampled Pokédex numbers within each generation, keeping all forms together. Every model was evaluated on the same draw. I held the fitted predictions fixed, so these ranges describe sensitivity to the Pokémon in the sample. They do not include the uncertainty of retraining or predicting an entirely new generation.</p></details>
+<a href="#models">Explore the original six-generation test →</a>
 </section>
 <section id="models" hidden>
 <h2>Model performance</h2>
@@ -70,10 +86,11 @@
 <section id="methods" hidden>
 <h2>Methods</h2>
 <h3>Original project</h3>
-<p>For this 2026 update, I used the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I kept the file’s Legendary labels, even where newer classifications differ.</p>
+<p>For this 2026 update, I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I kept the file’s Legendary labels, even where newer classifications differ.</p>
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. I kept their sum out of the six-stat models because it repeats information. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
 <h3>Training and testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
 <p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis.py">Python code</a> includes the full search grid.</p>
+<h3>Additional tests</h3><p>For the <a href="#results">forward test</a>, I tuned each model using only earlier generations. Each inner split trained on all generations before its validation generation. Generation III is the first possible outer test because tuning needs at least two earlier generations. The separate paired bootstrap uses the original six held-out folds. Both analyses are in <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/extensions.py">extensions.py</a>.</p>
 <h3>Interpretation</h3><p>Each entry contributes one prediction to the pooled results. Changing the cutoff explores tradeoffs on these data. It does not provide a new independent test. Scores from different folds can have different scales. The results describe this dataset, with related forms and only six generations. They cannot establish which traits determine official status or guarantee performance on future releases.</p>
 </section>
 </main>

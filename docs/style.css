@@ -12,7 +12,7 @@ p{max-width:800px;margin:12px 0 22px}
 section{padding:35px 0 54px}
 .choices,.filters{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0}
 .filters{grid-template-columns:repeat(3,1fr)}
-label{display:block;min-width:0;font:bold 16px/1.4 Bricolage,Arial}
+label{display:block;min-width:0;font:bold 16px/1.4 Atkinson,Arial}
 input,select,button{font:17px Atkinson,Arial;color:inherit;accent-color:#86327c}
 select,input{width:100%;height:46px;border-radius:9px;padding:0 12px;background:white;border:1px solid #aca4c1;margin-top:6px}
 button{border:1px solid #aea1bf;border-radius:8px;background:white;padding:9px 15px;cursor:pointer}
@@ -28,7 +28,7 @@ small,.note,footer{font-size:16px;color:#56516b}
 .scroll{overflow:auto;padding:0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:16px}
 th,td{border-bottom:1px solid #eae5f2;padding:13px 15px;white-space:nowrap}
-th{background:#f3e9db;font:bold 15px Bricolage,Arial}
+th{background:#f3e9db;font:bold 15px Atkinson,Arial}
 tr:last-child td{border:0}
 td:first-child,th:first-child{text-align:left}
 td button{border:none;color:#633790;text-decoration:underline;padding:0}
@@ -88,7 +88,7 @@ nav a{font-size:16px;color:var(--ink)}
 .tabs [aria-current]{border-color:#d94d78;color:var(--rose)}
 .opening{display:flex;justify-content:space-between;align-items:center;gap:26px;margin-bottom:32px}
 h1{font-size:clamp(40px,4.55vw,65px);line-height:1.09;letter-spacing:-.055em}
-em{font:italic 1.05em Georgia,serif;color:var(--rose);position:relative;white-space:nowrap}
+em{font:700 1em Bricolage,Arial;color:var(--rose);position:relative;white-space:nowrap}
 em:after{content:"";position:absolute;left:1%;right:1%;bottom:-7px;height:9px;border:3px solid #ec9a99;border-color:#ec9a99 transparent transparent;border-radius:50%;transform:rotate(-2deg)}
 .opening p{max-width:720px;margin:17px 0 0;color:#4e4557}
 .sticker{flex:none;position:relative;width:142px;transform:rotate(8deg);margin-right:18px}
@@ -98,7 +98,7 @@ em:after{content:"";position:absolute;left:1%;right:1%;bottom:-7px;height:9px;bo
 .casebar{border-top:1px dashed #ad9e94;padding-top:21px}
 .casebar button{width:44px;height:44px;padding:0;border-radius:50%;font-size:23px;border:1.5px solid var(--ink);box-shadow:0 2px var(--ink)}
 .casebar button:active{transform:translateY(2px);box-shadow:none}
-#step,.serial{font:700 14px ui-monospace,monospace;white-space:nowrap}
+#step,.serial{font:700 14px Atkinson,Arial;white-space:nowrap}
 .casebar h2{font-size:32px}
 #prompt{margin:4px 0 25px}
 #pair,.save{display:grid;grid-template-columns:minmax(0,1fr) 1.55fr minmax(0,1fr);align-items:center;gap:3.5%}
@@ -175,3 +175,31 @@ dialog .line{margin:0 0 5px}
  .observation{margin-top:9px;padding:11px 13px}
 }
 @media(max-width:360px){.tabs a{font-size:13px}.signature{font-size:15px}.casebar h2{font-size:19px}}
+/* Two portfolio typefaces throughout, with aligned numbers for data. */
+h1 em,h2:not(#caseTitle){font-family:Bricolage,Arial,sans-serif;font-weight:700;letter-spacing:-.04em}
+h2:not(#caseTitle){font-size:clamp(34px,4.3vw,50px)}
+h3{letter-spacing:-.025em}
+#results,#methods{max-width:830px;margin:auto}
+#results p,#methods p{line-height:1.58}
+#bygen{display:flex;gap:8px}
+#bygen button{min-height:44px;flex:1;max-width:110px;padding:6px 2px}
+#bygen [aria-pressed=true]{background:var(--ink);color:white}
+#forecast,#intervals{font-variant-numeric:tabular-nums}
+.forecastRow{display:grid;grid-template-columns:170px 1fr 70px;align-items:center;gap:12px;margin:14px 0}
+.forecastRow strong{text-align:right}
+.forecastRow i{background:#e7e0d6}
+.forecastRow b{background:#456da8;height:15px;display:block}
+.forecastRow:first-of-type b{background:var(--rose)}
+.range div,.axis{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.range i{display:block;position:relative;height:34px;background:linear-gradient(to right,transparent 49.8%,#534a59 49.8% 50.2%,transparent 50.2%)}
+.range b,.range u{position:absolute;background:#315884;height:4px;top:15px}
+.range u{background:#ad2f5a;top:9px;width:16px;height:16px;transform:translateX(-50%);border-radius:50%;border:2px solid white}
+.axis{border-top:1px solid #bcb3aa;font-size:15px}
+@media(max-width:740px){
+ .tabs a{font-size:clamp(12px,3.65vw,16px)}
+ .forecastRow{grid-template-columns:116px 1fr 52px;gap:7px;font-size:15px}
+ .range{margin:12px 0}
+ .range div{font-size:15px}
+ .range span{white-space:nowrap}
+ h3{font-size:25px}
+}

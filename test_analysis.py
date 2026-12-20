@@ -38,3 +38,19 @@ class PredictionChecks(unittest.TestCase):
         self.assertEqual(pair.Generation.tolist(), [3, 3])
         self.assertEqual(pair.Legendary.tolist(), [False, True])
         self.assertIn('Slaking and Kyogre', (ROOT / 'docs/index.html').read_text(encoding='utf8'))
+
+    def test_extended_results(self):
+        def data(path):
+            return json.loads((ROOT/'docs'/path).read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))
+        extra, base = data('extra.js'), data('data.js')
+        raw = pd.read_csv(ROOT/'Pokemon.csv')
+        self.assertEqual([d['gen'] for d in extra['forward']], [3, 4, 5, 6])
+        for d in extra['forward']:
+            labels = raw.loc[raw.Generation == d['gen'], 'Legendary']
+            self.assertEqual((d['n'], d['positives']), (len(labels), labels.sum()))
+            self.assertEqual(len(d['scores']), 5)
+            self.assertTrue(all(0 <= v <= 1 for v in d['scores']))
+        metrics = base['metrics']['0']
+        for j, (point, low, high) in enumerate(extra['differences'], 1):
+            self.assertAlmostEqual(point, metrics[j]['ap'] - metrics[0]['ap'], places=4)
+            self.assertLess(low, high)

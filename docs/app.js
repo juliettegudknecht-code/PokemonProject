@@ -139,7 +139,7 @@ function browse(){
   $('download').disabled=!pages;
 }
 function route(){
-  const tab=['compare','models','explore','methods'].find(t=>location.hash==='#'+t)||'compare';
+  const tab=['compare','results','models','explore','methods'].find(t=>location.hash==='#'+t)||'compare';
   document.querySelectorAll('section').forEach(el=>el.hidden=el.id!==tab);
   document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(location.hash&&location.hash!=='#main')window.scrollTo(0,0);
@@ -205,3 +205,23 @@ $('cards').onclick=e=>{
   $('left').value=btn.dataset.pick;compare();document.querySelector('[data-side=left]').focus();
 };
 compare();results();browse();route();
+
+function forecast(index){
+  const f=EXTRA.forward[index];
+  $('bygen').innerHTML=EXTRA.forward.map((d,i)=>'<button aria-pressed="'+(i===index)+'" data-test="'+i+'">Gen '+gens[d.gen]+'</button>').join('');
+  $('forecast').innerHTML='<p>Trained on I–'+gens[f.gen-1]+' · Tested on '+f.n+' entries including '+f.positives+' Legendaries</p>'+
+    f.scores.map((s,i)=>'<div class="forecastRow"><span>'+models[i]+'</span><i><b style="width:'+s*100+'%"></b></i><strong>'+pct(s)+'</strong></div>').join('');
+}
+$('bygen').onclick=e=>{
+  const btn=e.target.closest('[data-test]');
+  if(!btn)return;
+  forecast(+btn.dataset.test);
+  $('bygen').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
+forecast(0);
+const points=x=>Math.abs(x)<.0005?'≈0.0':(x>0?'+':'−')+Math.abs(x*100).toFixed(1);
+const position=x=>50+100*x/.6;
+$('intervals').innerHTML=EXTRA.differences.map(([est,lo,hi],i)=>
+  '<div class="range"><div><strong>'+models[i+1]+'</strong><span>'+points(est)+' ('+points(lo)+' to '+points(hi)+')</span></div>'+
+  '<i aria-hidden="true"><b style="left:'+position(lo)+'%;width:'+(position(hi)-position(lo))+'%"></b><u style="left:'+position(est)+'%"></u></i></div>').join('')+
+  '<div class="axis"><span>−30</span><span>0</span><span>+30</span></div>';

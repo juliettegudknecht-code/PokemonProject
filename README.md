@@ -20,6 +20,21 @@ Across 800 entries, only 65 carry the Legendary label. Predicting the majority c
 
 The tree caught more Legendaries and also had the most false positives. The two highest AP values are close. I would not read this as evidence of a statistically reliable winner.
 
+## Additional analysis
+
+[Interactive results](https://juliettegudknecht-code.github.io/PokemonProject/#results) · [Python source](extensions.py)
+
+I trained on earlier generations and tested on the next one. All tuning splits respect that ordering. The first test uses I to tune on II and then refits on I and II to predict III. I used the file’s species generations, which may predate the release of alternate forms.
+
+| Test generation | Legendary / total | Total only AP | Logistic AP | Neighbors AP | Tree AP | Forest AP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| III | 18 / 160 | .702 | .758 | .762 | .178 | .706 |
+| IV | 13 / 121 | .734 | .819 | .830 | .366 | .723 |
+| V | 15 / 165 | .800 | .771 | .715 | .416 | .707 |
+| VI | 8 / 82 | .944 | .932 | .895 | .682 | .924 |
+
+I also compared the original pooled predictions with a paired bootstrap. I sampled Pokédex numbers with replacement within generation 2,000 times, keeping all forms together and using the same sample for all five models. Logistic regression with six stats gained 6.0 AP points over the total alone. The 95% percentile interval runs from −1.6 to +14.1 points. This measures sensitivity to the observed sample with predictions held fixed. It does not capture retraining variation or uncertainty across future generations.
+
 ## Validation
 
 Each outer fold tests one generation. Five inner folds select settings by mean AP using only the other generations. All forms with the same Pokédex number stay together. Scaling is fit inside the training pipeline. The six features are HP, Attack, Defense, Special Attack, Special Defense and Speed. The total appears only in the benchmark. The updated model set replaces XGBoost with a random forest.
@@ -33,11 +48,12 @@ Use Python 3.12 in a fresh virtual environment.
 ```sh
 python -m pip install -r requirements.txt
 python analysis.py
+python extensions.py
 python -m unittest
 python -m http.server 8000 --directory docs
 ```
 
-Open http://localhost:8000. The build reads the existing Pokemon.csv and writes docs/data.js. No Python server is needed on GitHub Pages. Publish main from /docs.
+Open http://localhost:8000. The build reads the existing Pokemon.csv and writes docs/data.js and docs/extra.js. No Python server is needed on GitHub Pages. Publish main from /docs.
 
 ## Sources
 

@@ -234,3 +234,21 @@ button.bar:is(:hover,[aria-pressed=true]){background:#ffedb6}
  button.bar{min-height:42px;margin:0}
  #statNote{font-size:15px;margin:12px 0}
 }
+
+/* Type stickers and a preview of the saved party. */
+.types{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:5px 0}
+.types span{padding:2px 9px;border:1px solid #352d4540;border-radius:12px;font:700 14px Atkinson,Arial;color:#32263d}
+#slots{margin-left:14px;display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+#slots i{width:20px;height:20px;border:1px dashed #918697;border-radius:50%;margin:0 4px}
+#slots .sprite{margin:0;width:28px;height:28px}
+#options .sprite{width:34px;height:34px;margin-right:8px}
+#caseTitle{overflow-wrap:anywhere}
+.casebar>div{flex-shrink:0}
+#savedTitle:hover,.save button[aria-pressed=true]{color:var(--rose)}
+@media(max-width:520px){
+  .types span{font-size:13px;padding:2px 6px}
+  #slots{gap:3px;margin-left:6px}
+  #slots i{width:13px;height:13px;margin:0 3px}
+  #slots .sprite{width:19px;height:22px}
+  #savedTitle{font-size:16px}
+}

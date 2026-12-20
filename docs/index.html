@@ -6,22 +6,11 @@
 <meta name="theme-color" content="#faf6ee">
 <title>Predicting Legendary Pokémon | Juliette Gudknecht</title>
 <meta name="description" content="Revisiting my Python for Data Science project with 800 Pokémon, six generations and five models. Compare stats and explore the mistakes.">
-<link rel="stylesheet" href="style.css?v=paper6">
-<script defer src="data.js?v=4cb0641"></script><script defer src="extra.js?v=field2"></script><script defer src="app.js?v=paper6"></script>
-<link rel="stylesheet" href="intro.css?v=paper6"><script defer src="intro.js?v=paper5"></script>
+<link rel="stylesheet" href="style.css?v=notes7">
+<script defer src="data.js?v=4cb0641"></script><script defer src="extra.js?v=field2"></script><script defer src="app.js?v=notes7"></script>
+<link rel="stylesheet" href="intro.css?v=notes7"><script defer src="intro.js?v=notes7"></script>
 </head>
 <body>
-<dialog id="reel" aria-label="Predicting Legendary Pokémon intro">
-<div class="frame">
-<div class="filmTop"><span>Slaking vs. Kyogre</span><button id="skipFilm">Close ×</button></div>
-<div id="stage" aria-live="polite"></div>
-<div class="timeline"><div id="progress"></div></div>
-<div class="filmBottom">
-<button id="pauseFilm">Pause</button>
-<span>Juliette Gudknecht</span>
-</div>
-</div>
-</dialog>
 <a class="skip" href="#main">Skip to analysis</a>
 <header class="wrap">
 <nav><a class="signature" href="https://juliettegudknecht-code.github.io/portfolio/"><i aria-hidden="true"></i> Juliette Gudknecht</a>
@@ -33,8 +22,7 @@
 <section id="compare">
 <div class="opening">
 <div><h1>Predicting <em>Legendary</em> Pokémon</h1>
-<p>I pulled up my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">2022 Python class project</a> for fun. For the 2026 update, I tried leaving out a whole generation to see which Pokémon would fool the models.</p><div class="listening"><button class="watch" id="watch"><span aria-hidden="true">▶</span> Race the stats</button>
-<button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
+<p>I pulled up my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">2022 Python class project</a> for fun. For the 2026 update, I tried leaving out a whole generation to see which Pokémon would fool the models.</p><div class="listening"><button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a>
 </div></div></div>
 <div class="sticker" aria-hidden="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/25.svg"><svg viewBox="0 0 200 160" fill="none" stroke="#593953" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42q7 1 11-16 0 15 9 16-11 4-11 13-2-10-9-13Z" fill="#ffce57"/><path d="M49 29 43 12m14 15 4-11M39 38l-10-7M162 104l17-6m-14 14 21 4m-24 4 9 9"/><path d="M12 127q19 16 35 11m-9-8 11 8-12 7" stroke="#aa3655"/></svg></div>
@@ -50,7 +38,7 @@
 <input type="search" id="query" aria-label="Search all Pokémon" placeholder="Search by name or number" autofocus>
 <div id="options"></div></dialog>
 <p class="observation" id="observation"></p>
-<details id="collection"><summary id="savedTitle">My party</summary><p>Save up to six favorites in this browser. Choose a card to compare it with the second Pokémon.</p><div id="cards"></div></details>
+<details id="collection"><summary id="savedTitle"><span id="partyCount">My party</span><span id="slots" aria-hidden="true"></span></summary><p>Save up to six favorites in this browser. Choose a card to compare it with the second Pokémon.</p><div id="cards"></div></details>
 <h3>Model Predictions</h3>
 <p>Each score comes from a model trained without that Pokémon’s generation. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
 <div class="scroll" id="predictions"></div>

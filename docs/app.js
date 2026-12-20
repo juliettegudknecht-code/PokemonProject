@@ -49,10 +49,16 @@ function feature(delta){
 }
 $('nextPair').onclick=()=>feature(1);
 $('previousPair').onclick=()=>feature(-1);
+const typeInk={Normal:'#eee6da',Fire:'#ffccaa',Water:'#b6dbff',Grass:'#bde6b6',Electric:'#ffe387',
+  Ice:'#beefee',Fighting:'#ffbdb4',Poison:'#e3c3f3',Ground:'#f0ce9f',Flying:'#d3dafe',Psychic:'#ffbddb',
+  Bug:'#e1ec9f',Rock:'#e0d0a9',Ghost:'#d6c9f3',Dragon:'#c6c2ff',Dark:'#d4cbd0',Steel:'#d0dde2',Fairy:'#ffd7ed'};
+function tags(r){
+  return '<span class="types">'+r.slice(2,4).filter(Boolean).map(t=>'<span style="background:'+typeInk[t]+'">'+t+'</span>').join('')+'</span>';
+}
 function renderOptions(){
   const q=$('query').value.trim().toLowerCase();
   const options=rows.map((r,i)=>[r,i]).filter(([r])=>r[1].toLowerCase().includes(q)||number(r).includes(q));
-  $('options').innerHTML=options.map(([r,i])=>'<button data-choice="'+i+'"><small>'+number(r)+'</small> '+r[1]+'</button>').join('')||'<p>No matches. Try a shorter name.</p>';
+  $('options').innerHTML=options.map(([r,i])=>'<button data-choice="'+i+'">'+(options.length<=24?art(r[0]):'')+'<small>'+number(r)+'</small> '+r[1]+'</button>').join('')||'<p>No matches. Try a shorter name.</p>';
   $('options').scrollTop=0;
 }
 $('query').oninput=renderOptions;
@@ -91,11 +97,11 @@ function compare(){
   const [a,b]=pair;
   const index=cases.findIndex(c=>c[0]===a[1]&&c[1]===b[1]);
   if(index>=0)active=index;
-  $('caseTitle').textContent=index<0?'Your comparison':cases[index][2];
+  $('caseTitle').textContent=index<0?a[1]+' and '+b[1]:cases[index][2];
   $('step').textContent=index<0?'Pairs':(index+1)+' / '+cases.length;
   $('prompt').textContent=index<0?'Select either portrait to change your picks.':cases[index][3];
   const bar=v=>'<i><b style="width:'+v/255*100+'%"></b></i>';
-  const portrait=(r,side)=>'<button class="portrait '+side+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong><span>'+[r[2],r[3]].filter(Boolean).join(' / ')+'</span><small>'+truth(r)+'</small><span class="change">Change ↗</span></button>';
+  const portrait=(r,side)=>'<button class="portrait '+side+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong>'+tags(r)+'<small>'+(r[5]?'✦ ':'')+truth(r)+'</small><span class="change">Change ↗</span></button>';
   $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Base total<b>'+total(b)+'</b></div>'+
     stats.map((s,i)=>'<button class="bar" data-stat="'+i+'" aria-pressed="false">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</button>').join('')+
     '</div>'+portrait(b,'right');
@@ -105,7 +111,7 @@ function compare(){
   const hits=models.filter((_,i)=>pair.every(r=>Number(r[i+12]>=cutoff())===r[5]));
   const right=hits.length===0?'none of the five models':hits.length===2?hits.join(' and '):hits.length===1?hits[0]:hits.length+' of the 5 models';
   $('observation').textContent=(diff?(gap[k]>0?a[1]:b[1])+' has '+diff+' more points in '+stats[k]+' than '+(gap[k]>0?b[1]:a[1])+'. ':'The six stats are identical. ')+
-    'At a '+pct(cutoff())+' cutoff, '+right.charAt(0).toLowerCase()+right.slice(1)+' got both labels right.';
+    'At a '+pct(cutoff())+' cutoff, '+right.toLowerCase()+' got both labels right.';
   $('predictions').innerHTML=table(['Model',a[1],b[1]],models.map((m,i)=>[m,...pair.map(r=>
     pct(r[12+i])+' · '+call(r[12+i]))]));
   $('current').textContent=pct(cutoff());
@@ -186,7 +192,8 @@ try {
   party=[...new Set(ids.filter(i=>Number.isInteger(i)&&rows[i]))].slice(0,6);
 } catch { /* Session-only if browser storage is unavailable. */ }
 function drawParty(){
-  $('savedTitle').textContent='My party · '+party.length+' / 6';
+  $('partyCount').textContent='My party · '+party.length+' / 6';
+  $('slots').innerHTML=Array.from({length:6},(_,i)=>i<party.length?art(rows[party[i]][0]):'<i></i>').join('');
   for(const side of ['left','right']){
     const i=+$(side).value,btn=$(side==='left'?'saveLeft':'saveRight');
     const saved=party.includes(i);

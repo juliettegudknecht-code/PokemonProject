@@ -9,14 +9,14 @@
 <title>Pokemon ML Legendary Analysis, by Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with seven machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=aligned1">
-<script defer src="data/data.js?v=seven1"></script><script defer src="data/extra.js?v=seven1"></script><script defer src="data/robustness.js?v=seven1"></script><script defer src="js/app.js?v=short1"></script>
+<script defer src="data/data.js?v=seven1"></script><script defer src="data/extra.js?v=seven1"></script><script defer src="data/robustness.js?v=seven1"></script><script defer src="js/app.js?v=paper1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music13"><script defer src="js/theme.js?v=mixtape1"></script>
 <link rel="stylesheet" href="assets/charts.css?v=matte1">
 <script defer src="js/charts.js?v=seven1"></script>
 <link rel="stylesheet" href="assets/policies.css?v=matte1">
 <link rel="stylesheet" href="assets/notes.css?v=outline1">
 <script defer src="data/diagnostics.js?v=seven1"></script>
-<script defer src="js/notes.js?v=seven1"></script>
+<script defer src="js/notes.js?v=paper1"></script>
 <link rel="stylesheet" href="assets/notebook.css?v=models4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="assets/reader.css">
 <script defer src="data/code.js?v=seven1"></script>
 <script defer src="js/reader.js"></script>
-<link rel="stylesheet" href="assets/dex.css?v=hint2">
+<link rel="stylesheet" href="assets/dex.css?v=paper1">
 <script defer src="js/stats-music.js?v=short1"></script>
 <script defer src="js/intro.js?v=hint1"></script>
 </head>
@@ -67,7 +67,7 @@
 
 <div class="casebar"><h2 id="caseTitle">Slaking and Kyogre</h2>
 <div><button id="previousPair" aria-label="Previous featured pair">←</button><span id="step"></span><button id="nextPair" aria-label="Next featured pair">→</button></div></div>
-<p id="prompt" role="status">Both have 670 points. Only Kyogre is Legendary!</p>
+<p id="pairNote"><span id="prompt" role="status">Both have 670 points. Only Kyogre is Legendary!</span> <button id="undoCatch" hidden>↶ Undo</button></p>
 <input id="left" type="hidden"><input id="right" type="hidden">
 <div id="pair" aria-live="polite"></div>
 <div class="musicLine"><button id="hearPair">♫ Hear their stats</button><span id="musicNote">Higher stats, higher notes!</span></div>

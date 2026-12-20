@@ -45,6 +45,7 @@ const cases = [
 ];
 let active=0, picking='left';
 function feature(delta){
+  catchHistory=[];
   active=(active+delta+cases.length)%cases.length;
   ['left','right'].forEach((key,i)=>$(key).value=rows.findIndex(r=>r[1]===cases[active][i]));
   compare();
@@ -80,6 +81,11 @@ function renderOptions(){
   $('options').scrollTop=0;
 }
 $('query').oninput=renderOptions;
+$('query').onkeydown=e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  const matches=$('options').querySelectorAll('[data-choice]');
+  if(matches.length===1)matches[0].click();
+};
 $('close').onclick=()=>$('chooser').close();
 $('pair').onclick=e=>{
   const stat=e.target.closest('[data-stat]');
@@ -87,6 +93,7 @@ $('pair').onclick=e=>{
   const btn=e.target.closest('[data-side]');
   if(!btn)return;
   picking=btn.dataset.side;
+  $('pickTitle').textContent='Swap out '+rows[$(picking).value][1]+'?';
   $('query').value='';
   pickStatus='all';
   renderOptions();
@@ -96,6 +103,7 @@ $('pair').onclick=e=>{
 $('options').onclick=e=>{
   const btn=e.target.closest('[data-choice]');
   if(!btn)return;
+  catchHistory=[];
   const other=picking==='left'?'right':'left';
   if($(other).value===btn.dataset.choice)$(other).value=$(picking).value;
   $(picking).value=btn.dataset.choice;
@@ -110,14 +118,22 @@ function annotate(k){
   document.querySelectorAll('[data-stat]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.stat===k));
   $('statNote').innerHTML='<strong>'+labels[k]+'</strong> · '+a[1]+' outranks '+share(a)+' of 800 entries. '+b[1]+' outranks '+share(b)+'. <small>Ties don’t count.</small>';
 }
-let caught=-1;
+let catchHistory=[];
+$('undoCatch').onclick=()=>{
+  const previous=catchHistory.pop();
+  if(!previous)return;
+  $('left').value=previous.left;
+  compare();
+  if(!catchHistory.length)$('randomPick').focus({preventScroll:true});
+};
 $('randomPick').onclick=()=>{
   const previous=rows[$('left').value], other=rows[$('right').value];
   // Keep the reference fixed. Avoid repeating the same species artwork.
   const eligible=rows.filter(r=>r[0]!==previous[0] && r[0]!==other[0]);
   const pick=eligible[Math.floor(Math.random()*eligible.length)];
-  caught=rows.indexOf(pick);
-  $('left').value=caught;
+  const next=String(rows.indexOf(pick));
+  catchHistory.push({left:$('left').value,right:$('right').value,next});
+  $('left').value=next;
   compare();
 };
 function compare(){
@@ -128,16 +144,22 @@ function compare(){
   if(index>=0)active=index;
   $('caseTitle').textContent=index<0?a[1]+' and '+b[1]:cases[index][2];
   $('step').textContent=index<0?'Pairs':(index+1)+' / '+cases.length;
-  $('prompt').textContent=index<0?'Tap either Pokémon to swap.':cases[index][3];
-  if(caught!==+$('left').value)caught=-1;
-  if(caught>=0){
+  const difference=total(a)-total(b);
+  $('prompt').textContent=index>=0?cases[index][3]:difference
+    ?(difference>0?a:b)[1]+' has '+Math.abs(difference)+' more '+(Math.abs(difference)===1?'point':'points')+' overall.'
+    :'A tie! Both have '+total(a)+' points.';
+  const last=catchHistory.at(-1);
+  if(last&&(last.next!==$('left').value||last.right!==$('right').value))catchHistory=[];
+  $('undoCatch').hidden=!catchHistory.length;
+  if(catchHistory.length){
+    $('undoCatch').title='Bring back '+rows[last.left][1];
     const best=Math.max(...a.slice(6,12));
     const high=stats.filter((_,i)=>a[i+6]===best);
     $('prompt').textContent='You caught '+a[1]+'! '+(high.length===6?'All stats':high.join(' / '))+' · '+best;
   }
   const bar=v=>'<i><b style="width:'+v/255*100+'%"></b></i>';
   const portrait=(r,side)=>'<button class="portrait '+side+'" style="--type-color:'+typeInk[r[2]]+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong>'+tags(r)+'<small>'+(r[5]?'✦ ':'')+truth(r)+'</small><span class="change">Change</span></button>';
-  $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Total<b>'+total(b)+'</b></div>'+
+  $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals'+(difference===0?' tied':'')+'"><b>'+total(a)+'</b>Total<b>'+total(b)+'</b></div>'+
     stats.map((s,i)=>'<button class="bar" data-stat="'+i+'" aria-pressed="false">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</button>').join('')+
     '</div>'+portrait(b,'right');
   $('statNote').textContent='Tap a stat to see rankings.';
@@ -226,6 +248,7 @@ document.querySelector('.filters').oninput=()=>{page=0;browse()};
 $('table').onclick=e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
+  catchHistory=[];
   if($('right').value===btn.dataset.index)$('right').value=$('left').value;
   $('left').value=btn.dataset.index;compare();location.hash='compare';
 };

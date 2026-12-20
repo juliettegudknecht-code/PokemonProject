@@ -21,7 +21,7 @@
     $('story').innerHTML=art(r[0])+'<h3>'+r[1]+'</h3><b>'+truth(r)+' · '+total(r)+' pts</b><p>'+
       (story?story[2]:names.map((s,k)=>s+' '+r[6+k]).join(' · '))+'</p><a href="#compare" id="pairLink">Compare with '+ref+' →</a>';
     $('pairLink').onclick=()=>{
-      caught=-1;$('left').value=current;$('right').value=byName(ref);compare();
+      catchHistory=[];$('left').value=current;$('right').value=byName(ref);compare();
     };
     const wrong=models.filter((_,j)=>Number(r[12+j]>=cutoff())!==r[5]).length;
     $('voteTitle').textContent=wrong+' of '+models.length+' wrong at '+Math.round(cutoff()*100)+'%';

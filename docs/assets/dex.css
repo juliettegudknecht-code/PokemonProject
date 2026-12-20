@@ -79,3 +79,27 @@ button[data-pika]:active{transform:scale(.96)}
 }
 .scribble[data-pika]{top:-3%;pointer-events:auto;cursor:pointer}
 main .opening button.sticker{overflow:visible;z-index:1}
+
+/* Little strips of washi on the outer corners */
+#pair .portrait::before{
+ display:block;position:absolute;left:-9px;top:2px;width:clamp(36px,5vw,57px);height:14px;
+ transform:rotate(-34deg);background:repeating-linear-gradient(90deg,#ffc0d4 0 4px,#ffe3ec 4px 7px);
+ opacity:.92;pointer-events:none
+}
+#pair .right::before{left:auto;right:-9px;transform:rotate(37deg);background:repeating-linear-gradient(90deg,#c7b7f4 0 5px,#e9e1ff 5px 8px)}
+#pairNote{margin:3px 0 17px;max-width:none;line-height:1.4}
+#undoCatch{border:0;background:none;color:#932252;text-decoration:underline;text-underline-offset:3px;padding:4px 7px;font:700 15px Nunito,Arial}
+.tied b{position:relative}
+.tied b::after{
+ content:"";position:absolute;inset:5% -15% 2%;pointer-events:none;
+ border:1.6px solid currentColor;border-radius:48% 55% 47% 54%;transform:rotate(-8deg);
+}
+.tied b:last-child::after{transform:rotate(6deg);border-radius:52% 48% 56% 45%}
+#chooser #pickTitle{font-size:clamp(23px,6vw,32px);overflow-wrap:anywhere}
+@media(max-width:740px){
+ #pairNote{font-size:15px}
+ main .opening .sticker{top:6px}
+ main .opening .listening{gap:3px 12px}
+ main .opening #randomPick{flex-basis:100%;justify-content:center}
+ main .opening #trainerSound,#playIntro{min-height:40px;background:none;border:0;padding:4px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+}

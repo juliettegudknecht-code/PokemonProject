@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="assets/style.css?v=blush11">
 <script defer src="data/data.js?v=4cb0641"></script><script defer src="data/extra.js?v=field2"></script><script defer src="data/robustness.js?v=1"></script><script defer src="js/app.js?v=checks1"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music12"><script defer src="js/theme.js?v=music13"></script>
+<link rel="stylesheet" href="assets/charts.css?v=1">
+<script defer src="js/charts.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
@@ -53,10 +55,16 @@
 <p>In Generations V and VI, the simplest model ranked Legendaries best. All it had to go on was the base stat total.</p>
 <h3>Predicting the next generation</h3>
 <p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species. Some of those forms came out after the generation I’m testing. This comparison follows species generations rather than historical release dates.</p>
-<div id="bygen" role="group" aria-label="Test generation"></div>
+<div class="trendPair"><div><div id="bygen" role="group" aria-label="Test generation"></div>
 <div id="forecast" aria-live="polite"></div>
 <p class="note">Average precision (AP) rewards a model for putting Legendaries near the top of its list. Higher is better. The share of Legendary entries varies by generation, so compare models within each test.</p>
 <p class="observation">Nearest neighbors did best in Generations III and IV. Generation VI had just eight Legendaries, so moving even one down the list can make a big difference.</p>
+</div>
+<figure class="sketch"><figcaption>Average precision by generation</figcaption>
+<label>Compare with the total<select id="trendModel"></select></label>
+<p><b>✦ Selected model</b> &nbsp; <strong>○ Total only</strong></p>
+<div id="trend" aria-live="polite"></div>
+<p>Each point is a separate test using only earlier generations for training.</p></figure></div>
 <h3>Alternate forms and model rankings</h3>
 <p>There are 65 Legendary entries, but only 46 distinct Legendary Pokémon. I wanted to know whether counting every form separately changed which model came out ahead.</p>
 <div id="robustness" class="scroll"></div>
@@ -75,6 +83,14 @@
 <p>If I guessed “not Legendary” every time, I’d get 735 out of 800 right. That’s 91.9% accuracy for a model that misses every Legendary.</p>
 <div class="choices"><label>Test generation<select id="fold"></select></label><label>Prediction cutoff <output id="pct" for="threshold"></output><input type="range" min="1" max="99" value="50" id="threshold"></label></div>
 <div id="summary" aria-live="polite"></div>
+<div class="plotPair">
+<figure class="sketch"><figcaption>Legendaries found</figcaption>
+<p>Each pink tick is a correct pick. Each dot is a missed Legendary. False positives are listed separately.</p>
+<div id="foundPlot"></div></figure>
+<figure class="sketch"><figcaption>Training vs. test</figcaption>
+<p><strong>○ Training AP</strong> &nbsp; <b>✦ Test AP</b><br>Six-generation averages, independent of the cutoff and filter.</p>
+<div id="gapPlot"></div></figure>
+</div>
 <div class="scroll" id="metrics"></div>
 <p class="note">Average precision (AP) measures how well a model ranks Legendaries. Precision tells you what fraction of its picks were Legendary. Recall tells you what fraction of all Legendaries it found. A dash means the model picked none.</p>
 <h3>Training and Test Scores</h3>

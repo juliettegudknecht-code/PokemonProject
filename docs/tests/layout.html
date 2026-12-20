@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Responsive layout checks</title>
+<style>
+body{display:flex;gap:18px;background:#dedbe4;font:16px system-ui;margin:12px}
+iframe{border:0;background:white}output{display:block;padding:6px}
+</style>
+<body>
+<script>
+// Fixed CSS viewports allow reviewers to reproduce mobile widths in any browser.
+for(const width of [320,390,430]){
+  const item=document.createElement('div'),frame=document.createElement('iframe'),status=document.createElement('output');
+  frame.width=width;
+  frame.height=850;
+  frame.title=width+'px comparison';
+  frame.onload=()=>{
+    const doc=frame.contentDocument;
+    const errors=[];
+    for(const id of ['pair','predictions','left','right']){
+      if(!doc.getElementById(id))errors.push('Missing '+id);
+    }
+    if(!doc.querySelector('#pair')?.textContent.includes('Kyogre'))errors.push('Initial pair unavailable');
+    if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth)errors.push('Horizontal overflow');
+    status.textContent=width+'px · '+(errors.join(', ')||'Passed');
+  };
+  frame.src='../index.html?layout=journal1';
+  item.append(status,frame);
+  document.body.append(item);
+}
+</script>
+</body></html>

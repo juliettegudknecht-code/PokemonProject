@@ -29,19 +29,73 @@ fill('type',types);
 for(const id of ['gen','fold'])fill(id,gens);
 for(const id of ['classifier','diagnostic']){fill(id,models);$(id).value=2}
 for(const id of ['left','right']){
-  fill(id,rows.map(r=>number(r)+' '+r[1]));
+
   $(id).value=rows.findIndex(r=>r[1]===(id==='left'?'Slaking':'Kyogre'));
 }
 const cutoff=()=>Number($('threshold').value)/100;
 const call=s=>s>=cutoff()?'Legendary':'Not Legendary';
+const cases = [
+  ['Slaking','Kyogre','A tie at 670','Slaking and Kyogre each have 670 points. Only one is Legendary. Look at where those points went.'],
+  ['Dragonite','Articuno','Does the higher total win?', 'Dragonite has 20 more points than Articuno. The dataset labels Articuno as Legendary.'],
+  ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has exactly 100 points in every stat. Mewtwo puts 154 into Special Attack alone.'],
+  ['Salamence','Latias','Another tie, another test', 'Both have 600 points. This time, compare their defenses.'],
+  ['Pikachu','Snorlax','Speed or staying power?', 'Pikachu is three times as fast by base Speed. Snorlax has more than four times the HP.']
+];
+let active=0, picking='left';
+function feature(delta){
+  active=(active+delta+cases.length)%cases.length;
+  ['left','right'].forEach((key,i)=>$(key).value=rows.findIndex(r=>r[1]===cases[active][i]));
+  compare();
+}
+$('nextPair').onclick=()=>feature(1);
+$('previousPair').onclick=()=>feature(-1);
+function renderOptions(){
+  const q=$('query').value.trim().toLowerCase();
+  const options=rows.map((r,i)=>[r,i]).filter(([r])=>r[1].toLowerCase().includes(q)||number(r).includes(q));
+  $('options').innerHTML=options.map(([r,i])=>'<button data-choice="'+i+'"><small>'+number(r)+'</small> '+r[1]+'</button>').join('')||'<p>No matches. Try a shorter name.</p>';
+  $('options').scrollTop=0;
+}
+$('query').oninput=renderOptions;
+$('close').onclick=()=>$('chooser').close();
+$('pair').onclick=e=>{
+  const btn=e.target.closest('[data-side]');
+  if(!btn)return;
+  picking=btn.dataset.side;
+  $('query').value='';
+  renderOptions();
+  $('chooser').showModal();
+  $('query').focus();
+};
+$('options').onclick=e=>{
+  const btn=e.target.closest('[data-choice]');
+  if(!btn)return;
+  const other=picking==='left'?'right':'left';
+  if($(other).value===btn.dataset.choice)$(other).value=$(picking).value;
+  $(picking).value=btn.dataset.choice;
+  $('chooser').close();
+  compare();
+  document.querySelector('[data-side="'+picking+'"]').focus({preventScroll:true});
+};
 function compare(){
   drawParty();
   const pair=[$('left'),$('right')].map(el=>rows[el.value]);
   const [a,b]=pair;
+  const index=cases.findIndex(c=>c[0]===a[1]&&c[1]===b[1]);
+  if(index>=0)active=index;
+  $('caseTitle').textContent=index<0?'Your comparison':cases[index][2];
+  $('step').textContent=index<0?'Pairs':(index+1)+' / '+cases.length;
+  $('prompt').textContent=index<0?'Select either portrait to change your picks.':cases[index][3];
   const bar=v=>'<i><b style="width:'+v/255*100+'%"></b></i>';
-  $('pair').innerHTML='<div class="pairhead">'+pair.map(r=>
-    '<div>'+art(r[0])+'<strong>'+r[1]+'</strong><small>'+[r[2],r[3]].filter(Boolean).join(' / ')+' · '+truth(r)+'</small><br>'+total(r)+' total</div>').join('')+
-    '</div>'+stats.map((s,i)=>'<div class="bar">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</div>').join('');
+  const portrait=(r,side)=>'<button class="portrait '+side+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong><span>'+[r[2],r[3]].filter(Boolean).join(' / ')+'</span><small>'+truth(r)+'</small><span class="change">Change ↗</span></button>';
+  $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Base total<b>'+total(b)+'</b></div>'+
+    stats.map((s,i)=>'<div class="bar">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</div>').join('')+
+    '</div>'+portrait(b,'right');
+  const gap=stats.map((_,i)=>a[6+i]-b[6+i]);
+  const diff=Math.max(...gap.map(Math.abs)),k=gap.findIndex(v=>Math.abs(v)===diff);
+  const hits=models.filter((_,i)=>pair.every(r=>Number(r[i+12]>=cutoff())===r[5]));
+  const right=hits.length===0?'none of the five models':hits.length===2?hits.join(' and '):hits.length===1?hits[0]:hits.length+' of the 5 models';
+  $('observation').textContent=(diff?(gap[k]>0?a[1]:b[1])+' has '+diff+' more points in '+stats[k]+' than '+(gap[k]>0?b[1]:a[1])+'. ':'The six stats are identical. ')+
+    'At a '+pct(cutoff())+' cutoff, '+right.charAt(0).toLowerCase()+right.slice(1)+' got both labels right.';
   $('predictions').innerHTML=table(['Model',a[1],b[1]],models.map((m,i)=>[m,...pair.map(r=>
     pct(r[12+i])+' · '+call(r[12+i]))]));
   $('current').textContent=pct(cutoff());
@@ -88,7 +142,7 @@ function route(){
   const tab=['compare','models','explore','methods'].find(t=>location.hash==='#'+t)||'compare';
   document.querySelectorAll('section').forEach(el=>el.hidden=el.id!==tab);
   document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(location.hash)document.querySelector('.tabs').scrollIntoView();
+  if(location.hash&&location.hash!=='#main')window.scrollTo(0,0);
 }
 window.onhashchange=route;
 $('left').onchange=$('right').onchange=compare;
@@ -127,7 +181,9 @@ function drawParty(){
     const i=+$(side).value,btn=$(side==='left'?'saveLeft':'saveRight');
     const saved=party.includes(i);
     btn.disabled=!saved&&party.length===6;
-    btn.textContent=(saved?'★ Remove ':btn.disabled?'Party full · ':'☆ Save ')+rows[i][1];
+    btn.textContent=saved?'★ In party':btn.disabled?'Party full':'☆ Add to party';
+    btn.setAttribute('aria-label',(saved?'Remove ':'Save ')+rows[i][1]);
+    btn.setAttribute('aria-pressed',saved);
     btn.onclick=()=>toggle(i);
   }
   $('cards').innerHTML=party.map(i=>{
@@ -146,6 +202,6 @@ $('cards').onclick=e=>{
   if(!btn)return;
   if(btn.dataset.remove!==undefined)return toggle(+btn.dataset.remove);
   if($('right').value===btn.dataset.pick)$('right').value=$('left').value;
-  $('left').value=btn.dataset.pick;compare();$('left').focus();
+  $('left').value=btn.dataset.pick;compare();document.querySelector('[data-side=left]').focus();
 };
 compare();results();browse();route();

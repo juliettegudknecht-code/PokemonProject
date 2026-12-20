@@ -3,32 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#141632">
+<meta name="theme-color" content="#faf6ee">
 <title>What makes a Pokémon Legendary? | Juliette Gudknecht</title>
 <meta name="description" content="Revisiting my Python for Data Science project with 800 Pokémon, six generations and five models. Compare stats and explore the mistakes.">
-<link rel="stylesheet" href="style.css?v=4cb0641">
-<script defer src="data.js?v=4cb0641"></script><script defer src="app.js?v=6bb2f90"></script>
+<link rel="stylesheet" href="style.css?v=journal1">
+<script defer src="data.js?v=4cb0641"></script><script defer src="app.js?v=journal1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
-<header>
-<nav class="wrap"><a class="signature" href="https://juliettegudknecht-code.github.io/portfolio/"><span>✦</span> Juliette Gudknecht</a><a href="https://github.com/juliettegudknecht-code/PokemonProject">GitHub ↗</a></nav>
-<div class="hero wrap">
-<div><h1>What makes a Pokémon <em>Legendary?</em></h1>
-<p>I first asked this in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python for Data Science class project</a>. This time, I wanted to see if a model could recognize Legendary Pokémon from a generation it had never seen.</p></div>
-<div class="sky" aria-hidden="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/151.svg"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/25.svg"></div>
-</div></header>
+<header class="wrap">
+<nav><a class="signature" href="https://juliettegudknecht-code.github.io/portfolio/"><i aria-hidden="true"></i> Juliette Gudknecht</a>
+<a href="https://github.com/juliettegudknecht-code/PokemonProject">View code ↗</a></nav>
+</header>
 <main id="main" class="wrap">
 <div class="tabs" aria-label="Project sections" role="navigation">
 <a href="#compare">Compare</a><a href="#models">Models</a><a href="#explore">Pokédex</a><a href="#methods">Methods</a></div>
 <section id="compare">
-<h2>Compare Pokémon</h2>
-<p>Slaking and Kyogre are both from Generation III and have 670 base stat points each. Only one is Legendary. Can the models tell them apart?</p>
-<div class="choices"><label>First Pokémon<select id="left"></select></label><label>Second Pokémon<select id="right"></select></label></div>
-<div class="paper" id="pair" aria-live="polite"></div>
+<div class="opening">
+<div><h1>What makes a Pokémon <em>Legendary?</em></h1>
+<p>I picked Pokémon for my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python for Data Science class project</a>. I’m revisiting it with a harder question. Can a model pick out the Legendaries in a generation it’s never seen?</p></div>
+<div class="sticker" aria-hidden="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/25.svg"><span>✧</span></div>
+</div>
+<div class="casebar"><h2 id="caseTitle">Same total, different story</h2>
+<div><button id="previousPair" aria-label="Previous featured pair">←</button><span id="step"></span><button id="nextPair" aria-label="Next featured pair">→</button></div></div>
+<p id="prompt">Slaking and Kyogre each have 670 points. Only one is Legendary.</p>
+<input id="left" type="hidden"><input id="right" type="hidden">
+<div id="pair" aria-live="polite"></div>
 <div class="save"><button id="saveLeft"></button><button id="saveRight"></button></div>
+<dialog id="chooser" aria-labelledby="pickTitle"><div class="line"><h2 id="pickTitle">Choose a Pokémon</h2><button id="close" aria-label="Close">✕</button></div>
+<input type="search" id="query" aria-label="Search all Pokémon" placeholder="Search by name or number" autofocus>
+<div id="options"></div></dialog>
+<p class="observation" id="observation"></p>
 <details id="collection"><summary id="savedTitle">My party</summary><p>Save up to six favorites in this browser. Choose a card to compare it with the second Pokémon.</p><div id="cards"></div></details>
-<h3>Model predictions</h3>
+<h3>How the models called it</h3>
 <p>Each score comes from a model trained without that Pokémon’s generation. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
 <div class="scroll" id="predictions"></div>
 <p class="note">Scores are model outputs, not verified probabilities. <a href="#models">Change the cutoff →</a></p>

@@ -30,7 +30,7 @@
 <div id="audioDock" hidden><span>Pokémon Theme</span><button id="dockToggle">Pause</button><button id="dockClose" aria-label="Close player">×</button></div>
 <section id="compare">
 <div class="opening">
-<div><h1>Can you spot a <em>Legendary</em> Pokémon by its stats?</h1>
+<div><h1>Predicting <em>Legendary</em> Pokémon</h1>
 <p>I originally did this project for my Python for Data Science class in 2022. I love Pokémon and thought it would be interesting to see if I could predict whether a Pokémon was Legendary just by looking at its stats. Four years later and I still love Pokémon and stats! :-)</p>
 <p>I tried five machine learning models on 800 Pokémon entries. Take Slaking and Kyogre for example. Both have 670 points, but only Kyogre is Legendary!</p>
 <div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
@@ -57,24 +57,24 @@
 <div id="options"></div></dialog>
 <p id="observation"></p>
 
-<h3>What did the models guess?</h3>
+<h3>Model predictions</h3>
 <p>Each model learned from other generations. A score of <strong id="current">50%</strong> or higher means it picked that Pokémon as Legendary.</p>
 <div class="scroll" id="predictions"></div>
 <p class="note">Think of the scores as a ranking. An 80% score doesn’t mean an 80% chance of being Legendary.</p>
 </section>
 <section id="results" hidden>
 <div class="chapter"><h2>Results</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
-<h3>The decision tree found 41 of the 65 Legendaries</h3>
-<p>Out of the five models I tried, the decision tree found the most Legendaries! It also picked 26 Pokémon that weren’t Legendary, including Mega Garchomp.</p>
+<h3>Decision tree vs. logistic regression</h3>
+<p>My decision tree found 41 of the 65 Legendaries, the most of any model! It also picked 26 Pokémon that weren’t Legendary, including Mega Garchomp.</p>
 <p>If I only wanted a few guesses, I’d go with logistic regression. It got 19 of its 21 picks right! The downside is that it missed 46 Legendaries. One of them was Mewtwo.</p>
 
-<h3>All five models at the 50% cutoff</h3>
+<h3>Results at 50%</h3>
 <p>I counted scores of 50% or higher as Legendary. A false alarm is a Pokémon the model picked by mistake.</p>
 <div id="mainResults" class="scroll"></div>
 
-<h3>Ranking all 800 Pokémon entries</h3>
+<h3>Overall rankings</h3>
 <p>When I sorted each model’s scores from highest to lowest, nearest neighbors did slightly better at putting Legendaries near the top. Its average precision was 72.9%, just ahead of logistic regression at 72.5%.</p>
-<details><summary>How well did the models predict later generations?</summary>
+<details><summary>Predictions for later generations</summary>
 
 <p>The total alone ranked Legendaries best in Generation V. In VI, the random forest edged it out by less than a third of a percentage point.</p>
 <p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species. Some of those forms came out after the generation I’m testing. This comparison follows species generations rather than historical release dates.</p>
@@ -88,30 +88,30 @@
 <p><b>✦ Selected model</b> &nbsp; <strong>○ Total only</strong></p>
 <div id="trend" aria-live="polite"></div>
 <p>Each point is a separate test using only earlier generations for training.</p></figure></div></details>
-<h3>How reliable are the rankings?</h3>
+<h3>Ranking reliability</h3>
 <details><summary>Counting alternate forms</summary>
 <p>There are 65 Legendary entries, but only 46 distinct Legendary Pokémon. I wanted to know whether counting every form separately changed which model came out ahead.</p>
 <div id="robustness" class="scroll"></div>
 <p class="note">I scored the same predictions three ways. The first column counts each entry equally. The second gives each generation equal weight. The third gives each species one vote, so a Pokémon with four forms gets a quarter of a vote per form.</p>
 <p>Nearest neighbors ranked first by entry and by generation. Giving each species equal weight put logistic regression ahead by just 0.8 percentage points. That’s too close for me to pick a winner.</p>
-<details><summary>Why the two totals differ</summary><p>“Raw stat total” simply ranks Pokémon by total points. “Total only” uses logistic regression on that same number. They give the same ranking within each generation. Fitting a separate regression for each holdout changes how the scores line up when I pool them.</p></details>
+<details><summary>Raw totals vs. model scores</summary><p>“Raw stat total” simply ranks Pokémon by total points. “Total only” uses logistic regression on that same number. They give the same ranking within each generation. Fitting a separate regression for each holdout changes how the scores line up when I pool them.</p></details>
 </details>
 <details><summary>Six stats versus the total</summary>
 <p>Dots to the right of zero mean the model ranked Legendaries better than the total alone. Dots to the left mean it did worse. I drew 2,000 samples to see how much the results depended on which Pokémon were included. The lines show the middle 95% of those differences.</p>
 <div id="intervals"></div>
 <p>When I gave logistic regression all six stats separately, average precision went up 6.0 points. The interval runs from −1.6 to +14.1, so the data are also consistent with a small drop.</p>
-<details><summary>How I calculated the intervals</summary><p>I resampled Pokédex numbers within each generation, keeping all forms together. Every model was evaluated on the same draw. I held the fitted predictions fixed, so these ranges describe sensitivity to the Pokémon in the sample. They do not include the uncertainty of retraining or predicting an entirely new generation.</p></details>
+<details><summary>Confidence intervals</summary><p>I resampled Pokédex numbers within each generation, keeping all forms together. Every model was evaluated on the same draw. I held the fitted predictions fixed, so these ranges describe sensitivity to the Pokémon in the sample. They do not include the uncertainty of retraining or predicting an entirely new generation.</p></details>
 </details>
 </section>
 <section id="models" hidden>
-<div class="chapter"><h2>How the five models work</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
+<div class="chapter"><h2>Five ML models</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/137.svg"></div>
 <p>I’ll use Slaking and Kyogre again since they’re both from Generation III. I had each model learn from the other five generations first. Then I gave it their stats. Here’s where the guesses started to differ!</p>
 <p><strong>Total only</strong> gave Slaking and Kyogre the exact same score, 51.8%. All I gave this model was their total, so as far as it knew they were identical!</p>
 <p><strong>Logistic regression</strong> learns how much weight to give each stat. It scored Kyogre a little higher than Slaking, but both fell below 50%.</p>
 <p><strong>Nearest neighbors</strong> looks for Pokémon with similar stats and checks how many are Legendary. This one got both right, barely! Kyogre scored 52.2% and Slaking scored 47.8%.</p>
 <p>A <strong>decision tree</strong> narrows down its guess with yes-or-no questions about the stats. For example, it might ask whether Attack is above 100. Slaking’s is 160 and Kyogre’s is exactly 100, so they’d go down different branches.</p>
 <p>A <strong>random forest</strong> averages the scores from many decision trees. Each tree learns from a slightly different sample of Pokémon.</p>
-<h3>Try a different cutoff</h3>
+<h3>Prediction cutoff</h3>
 <p>Remember how logistic regression missed Mewtwo? It gave Mewtwo a score of 42.2%. With all generations selected, move the cutoff from 50% to 40% and Mewtwo makes the list! Check what happens to the number of false alarms too.</p>
 <div class="choices"><label>Test generation<select id="fold"></select></label><label>Prediction cutoff <output id="pct" for="threshold"></output><input type="range" min="1" max="99" value="50" id="threshold"></label></div>
 <div id="summary" aria-live="polite"></div>
@@ -121,11 +121,11 @@
 <div id="foundPlot"></div></figure>
 <div class="scroll" id="counts"></div>
 <p>False alarms are the Pokémon a model picked by mistake.</p>
-<details><summary>More ways to measure performance</summary>
+<details><summary>Performance metrics</summary>
 <p>Precision tells you how many picks were right. Recall tells you what share of all Legendaries the model found. Accuracy counts all correct guesses, including Pokémon correctly ruled out.</p>
 <p>Average precision (AP) rewards putting Legendaries near the top of the list. ROC AUC measures how often a Legendary scores above a randomly chosen non-Legendary, with half credit for ties. These two scores stay the same when you move the cutoff.</p>
 <div class="scroll" id="metrics"></div></details>
-<details><summary>How I tested and fine-tuned the models</summary>
+<details><summary>Model testing and tuning</summary>
 <h3>Training and testing</h3>
 <div class="trendPair"><div><p>I compared scores on the Pokémon each model learned from with scores on the generation I left out. A big drop can mean the model learned patterns that don’t carry over.</p>
 <p>The forest averaged 84.1% AP in training and 74.1% on new generations. Nearest neighbors stayed close to 78.5% on both.</p><p class="note">This chart always shows all six generations. The controls above only change the prediction counts and metrics for the selected sample.</p></div><figure class="sketch"><figcaption>Training vs. test</figcaption>
@@ -146,14 +146,14 @@
 </details></details>
 </section>
 <section id="fooled" hidden>
-<h2>Pokémon that fooled my models</h2>
+<h2>Prediction mistakes</h2>
 <p>I had to double-check Articuno. At the usual 50% cutoff, all five models missed it! And every single one picked Mega Garchomp, who isn’t Legendary.</p>
 <div id="picks" role="group" aria-label="Featured Pokémon"></div>
 <div class="postcard">
 <div id="story" aria-live="polite"></div>
 <div><h3 id="voteTitle">The votes</h3><div id="votes"></div><p class="note" id="why"></p></div>
 </div>
-<h3>Find the mistakes</h3>
+<h3>Mistakes by model</h3>
 <p>Want to see who else they missed? Choose a model and a generation, then tap any number in the table. Changing the cutoff here also updates the votes above and the results on the Models tab.</p>
 <div class="pickers">
 <label>Model<select id="who"></select></label>
@@ -164,7 +164,7 @@
 <div><div id="matrix" role="group" aria-label="Confusion matrix"></div><p class="note">The top row shows the model’s Legendary picks. The bottom row shows who it passed over. Correct calls are on the diagonal.</p></div>
 <div><p role="status" id="tally"></p><div id="matches"></div></div>
 </div>
-<details open><summary>Which stats mattered most</summary>
+<details open><summary>Stat importance</summary>
 <p>I shuffled one stat at a time among Pokémon in the test generation. A bigger drop in average precision means the model relied more on that stat to put Legendaries near the top of its list.</p>
 <div id="importance"></div>
 <p class="note">I repeated each shuffle 20 times. “All generations” gives each generation equal weight. For the total-only model I added up the stats again after each shuffle. A negative drop means the ranking improved. Stats can overlap, so the bars don’t add up to 100%.</p>
@@ -172,7 +172,7 @@
 <details><summary>Precision, recall and calibration</summary>
 <div class="plotPair">
 <figure class="sketch"><figcaption>Precision and recall</figcaption><p>Moving right means finding more Legendaries. Moving up means getting more of your picks right. The dot marks your cutoff.</p><div id="prPlot"></div><p id="prRead"></p></figure>
-<figure class="sketch"><figcaption>Can I trust the scores?</figcaption><p>If a score of 70% meant a 70% chance, about seven of every ten Pokémon with that score would be Legendary. Dots on the diagonal match that pattern.</p><div id="calPlot"></div><p id="calRead"></p></figure>
+<figure class="sketch"><figcaption>Score calibration</figcaption><p>If a score of 70% meant a 70% chance, about seven of every ten Pokémon with that score would be Legendary. Dots on the diagonal match that pattern.</p><div id="calPlot"></div><p id="calRead"></p></figure>
 </div>
 <p class="note">I grouped scores into five equal-width ranges. Bigger dots mean more entries. Small groups can jump around a lot. Changing the cutoff changes the picks, but the scores stay the same.</p>
 <div class="scroll" id="calTable"></div>
@@ -195,10 +195,10 @@
 <section id="methods" hidden>
 <div class="chapter"><h2>Methods</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/201.svg"></div>
 <p><a href="https://github.com/juliettegudknecht-code/PokemonProject#run-the-analysis">Reproduce the results</a></p>
-<h3>What I changed since my Python class</h3>
+<h3>2022 vs. 2026</h3>
 <p>In <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">my 2022 notebook</a> I randomly set aside 25% of the rows for testing. Different forms of the same Pokémon could land on opposite sides of that split.</p>
 <p>This time I left out an entire generation! I trained the models on the other five, tested them on the one I left out and did that for all six generations. That way, all the forms of a Pokémon stayed together. Since I changed the test, I can’t compare my scores directly with the ones I got in 2022.</p>
-<h3>The 2022 dataset</h3>
+<h3>2022 dataset</h3>
 <p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my original notebook. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels throughout. The models predict those labels, which can differ from current classifications.</p>
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
 <h3>Training and testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>

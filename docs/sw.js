@@ -45,7 +45,7 @@ const prefix='pokemon-notebook-'+self.registration.scope;
 const version=prefix+'-14';
 const urls=new Set(files.map(file=>new URL(file,self.registration.scope).pathname));
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(version).then(cache=>cache.addAll(files)));
+  event.waitUntil(caches.open(version).catch(()=>null).then(cache=>cache?.addAll(files)).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
@@ -61,19 +61,29 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET'||url.origin!==self.location.origin)return;
   if(url.href.split('?')[0]===self.registration.scope+'index.html')url.pathname=new URL(self.registration.scope).pathname;
   if(!urls.has(url.pathname))return;
+  const key=request.mode==="navigate"?url.origin+url.pathname:url.href;
+  // Cache storage may be unavailable even when the network works.
+  const network=fetch(request);
+  event.waitUntil(network.then(async response=>{
+    if(response.status===200){
+      const copy=response.clone();
+      const cache=await caches.open(version);
+      await cache.put(key,copy);
+    }
+  }).catch(()=>{}));
   event.respondWith((async()=>{
-    const cache=await caches.open(version);
-    const key=request.mode==="navigate"?url.origin+url.pathname:url.href;
+    let response;
     try{
-      const response=await fetch(request);
-      if(response.ok){
-        try{await cache.put(key,response.clone())}catch{}
-      }
-      return response;
-    }catch(error){
+      response=await network;
+      if(response.status<500)return response;
+    }catch{}
+    try{
+      const cache=await caches.open(version);
       const saved=await cache.match(key)||await cache.match(key,{ignoreSearch:true});
       if(saved)return saved;
-      throw error;
-    }
+    }catch{}
+    if(response)return response;
+    if(request.mode==="navigate")return fetch(request,{cache:'reload'});
+    return Response.error();
   })());
 });

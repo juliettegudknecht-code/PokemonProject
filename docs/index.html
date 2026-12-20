@@ -21,7 +21,7 @@
 <section id="compare">
 <div class="opening">
 <div><h1>What makes a Pokémon <em>Legendary?</em></h1>
-<p>I picked Pokémon for my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python for Data Science class project</a>. I’m revisiting it with a harder question. Can a model pick out the Legendaries in a generation it’s never seen?</p></div>
+<p>I first analyzed Pokémon stats in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">2022 Python for Data Science project</a>. For this 2026 update, I tested whether the models could spot Legendary Pokémon in a generation they’d never seen.</p></div>
 <div class="sticker" aria-hidden="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/25.svg"><span>✧</span></div>
 </div>
 <div class="casebar"><h2 id="caseTitle">Same total, different story</h2>
@@ -70,7 +70,7 @@
 <section id="methods" hidden>
 <h2>Methods</h2>
 <h3>Original project</h3>
-<p>I started with the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I kept the file’s Legendary labels, even where newer classifications differ.</p>
+<p>For this 2026 update, I used the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I kept the file’s Legendary labels, even where newer classifications differ.</p>
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. I kept their sum out of the six-stat models because it repeats information. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
 <h3>Training and testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
 <p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis.py">Python code</a> includes the full search grid.</p>

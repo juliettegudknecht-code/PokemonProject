@@ -2,7 +2,7 @@
 
 [Open the interactive analysis](https://juliettegudknecht-code.github.io/PokemonProject/) · [Original 2022 notebook](JulietteGudknecht_final_project.ipynb) · [Original write-up](ORIGINAL.md)
 
-I first analyzed Pokémon stats for my Python for Data Science class in 2022. For the 2026 update, I tested how well the models recognized Legendary Pokémon from a generation they had never seen.
+I first analyzed Pokémon stats for my Python for Data Science class in 2022. In 2026, I picked it back up as a side project for fun. This time, I tested how well the models recognized Legendary Pokémon from a generation they had never seen.
 
 Slaking and Kyogre each have 670 base stat points. Compare them on the site, adjust the cutoff, filter model errors and export the predictions. My party keeps six favorites in local browser storage. The analysis runs in Python and the website displays its saved results.
 

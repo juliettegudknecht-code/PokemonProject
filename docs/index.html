@@ -22,7 +22,7 @@
 <section id="compare">
 <div class="opening">
 <div><h1>Predicting <em>Legendary</em> Pokémon</h1>
-<p>I pulled up my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">2022 Python class project</a> for fun. For the 2026 update, I tried leaving out a whole generation to see which Pokémon would fool the models.</p><div class="listening"><button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
+<p>I first looked at Pokémon stats for a <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python class project in 2022</a>. Four years later, I still love stats and Pokémon :-)</p><p>So I pulled out my old notebook and tried leaving out an entire generation at a time to see which Pokémon would fool my models.</p><div class="listening"><button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a>
 </div></div></div>
 <div class="sticker" aria-hidden="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/25.svg"><svg viewBox="0 0 200 160" fill="none" stroke="#593953" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42q7 1 11-16 0 15 9 16-11 4-11 13-2-10-9-13Z" fill="#ffce57"/><path d="M49 29 43 12m14 15 4-11M39 38l-10-7M162 104l17-6m-14 14 21 4m-24 4 9 9"/><path d="M12 127q19 16 35 11m-9-8 11 8-12 7" stroke="#aa3655"/></svg></div>
@@ -89,7 +89,7 @@
 </section>
 <section id="methods" hidden>
 <div class="chapter"><h2>Methods</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/201.svg"></div>
-<h3>Original Project</h3>
+<h3>Original Project and 2026 Update</h3>
 <p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels, even where newer classifications differ.</p>
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
 <h3>Training and Testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>

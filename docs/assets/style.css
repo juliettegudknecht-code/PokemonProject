@@ -124,7 +124,6 @@ em:after{content:"";position:absolute;left:1%;right:1%;bottom:-7px;height:9px;bo
 .save button{min-height:44px;border:0;background:none;font-weight:bold;color:#64405f}
 .save button:hover{background:#f6e6da}
 #saveRight{grid-column:3}
-.observation{padding:14px 20px;border-left:4px solid #ce7949;background:#fff0ca;max-width:none;margin:16px 0}
 dialog{width:min(470px,94%);padding:20px;border:1px solid var(--ink);border-radius:16px;color:var(--ink);background:#fffaf1}
 dialog::backdrop{background:#241c38aa}
 dialog h2{font-size:26px}
@@ -173,7 +172,6 @@ dialog .line{margin:0 0 5px}
  #saveRight{grid-column:2}
  .save{margin:0}
  .save button{font-size:15px;padding:0}
- .observation{margin-top:9px;padding:11px 13px}
 }
 @media(max-width:360px){.tabs a{font-size:13px}.signature{font-size:15px}.casebar h2{font-size:19px}}
 /* Two portfolio typefaces throughout, with aligned numbers for data. */
@@ -223,7 +221,6 @@ button.bar{width:100%;background:none;padding:6px 0;margin:4px 0;border:0;border
 .bar span{font-weight:bold;text-decoration:underline dotted #8e8496;text-underline-offset:4px}
 button.bar:is(:hover,[aria-pressed=true]){background:#ffedb6}
 #statNote{font-size:16px;color:#54425d;text-align:center;margin-top:20px}
-.observation{background:#ffedb9;border-left:3px solid #e9b360;border-radius:0;padding:12px 16px;margin-top:16px}
 @media(max-width:740px){
  .tabs{gap:3px;justify-content:space-between}
  .tabs a{font-size:clamp(12px,3.65vw,16px);padding:12px 0 10px;text-align:center;flex:1;border-radius:10px 10px 0 0}
@@ -274,8 +271,7 @@ body,.tabs{background-color:#fff5f9}
 button.bar:is(:hover,[aria-pressed=true]){background:#fff0c8}
 .casebar button{background:#f1e9ff;border-color:#77628b;box-shadow:0 2px #ac98bf}
 .casebar button:hover{background:#e8d8fa}
-.observation{background:#ffe5f1;border-color:#d96c9e}
-#collection{background:#ffe2ef;border-radius:10px;padding:3px 13px}
+#collection{padding:3px 0}
 th,td:first-child:not(:only-child):has(button){background:#ffe7f2}
 .forecastRow b{background:#8db4e5;border:1px solid #5476a2}
 .forecastRow:first-of-type b{background:#ef9eb8;border-color:#b65379}

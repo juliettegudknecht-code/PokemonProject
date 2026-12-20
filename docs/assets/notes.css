@@ -1,7 +1,5 @@
 .tabs a:nth-child(2){--tab:#facbe4}
 .tabs a:last-child{--tab:#e5dcff}
-.shortStory{margin:12px 0 26px;border-left:4px solid #e891b4;padding:9px 17px;background:#fffafc;font-size:17px}
-.shortStory strong{display:block;font:24px Itim,Arial;color:#912858}
 #fooled{scroll-margin-top:110px}
 #fooled button{min-height:44px;color:#562646}
 #fooled button[aria-pressed=true]{background:#ffdaea;border-color:#9a325f;box-shadow:inset 0 0 0 1px #9a325f}
@@ -9,13 +7,13 @@
 #picks button{border-radius:20px;padding:4px 12px;font-weight:bold}
 #picks .sprite{width:32px;height:32px;margin-right:5px}
 .postcard,.mistakeGrid{display:grid;grid-template-columns:2fr 3fr;gap:25px;align-items:center}
-.postcard{padding:24px;background:#fffdfb;border:1px solid #d99fb9;border-radius:19px 12px 24px 15px;box-shadow:0 5px #f5d5e5}
+.postcard{margin:24px 0 34px}
 #story{text-align:center;scroll-margin-top:130px}
 #story .sprite{width:150px;height:140px;margin:0 auto;background:radial-gradient(ellipse,#ffe1eb 45%,transparent 70%)}
 .postcard h3{margin:0 0 10px;color:#872655}
 .postcard p{font-size:16px;margin:10px 0}
 #votes>div{display:grid;grid-template-columns:1.4fr .6fr 1.2fr;gap:5px;font-size:16px;padding:10px 6px;border-bottom:1px dashed #d5b5c6}
-#votes .oops{background:#fff0f5;color:#88284e}
+#votes .oops{color:#88284e}
 .pickers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .pickers select{width:100%}
 .mistakeGrid{grid-template-columns:1fr 1fr;align-items:start;margin:18px 0}
@@ -32,7 +30,7 @@
 #importance b{display:block;background:#e692b4;border:1px solid #a52f65;height:14px;border-radius:10px}
 #importance b.negative{background:#d6c7ee;border-color:#694894}
 #importance span:last-child{text-align:right}
-@media(max-width:920px){.tabs a{padding-inline:7px}.postcard,.mistakeGrid{grid-template-columns:1fr}.postcard{padding:15px}.pickers{grid-template-columns:1fr 1fr}.pickers label:last-child{grid-column:1/-1}}
+@media(max-width:920px){.tabs a{padding-inline:7px}.postcard,.mistakeGrid{grid-template-columns:1fr}.pickers{grid-template-columns:1fr 1fr}.pickers label:last-child{grid-column:1/-1}}
 @media(max-width:650px){
  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
  .tabs a{font-size:15px;text-align:center;padding:10px 1px;border-radius:10px}

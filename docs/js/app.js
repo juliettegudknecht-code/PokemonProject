@@ -174,7 +174,7 @@ function browse(){
   $('download').disabled=!pages;
 }
 function route(){
-  const tab=['compare','results','models','explore','methods'].find(t=>location.hash==='#'+t)||'compare';
+  const tab=['compare','results','models','explore','methods','new'].find(t=>location.hash==='#'+t)||'compare';
   document.querySelectorAll('section').forEach(el=>el.hidden=el.id!==tab);
   document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(location.hash&&location.hash!=='#main')window.scrollTo(0,0);

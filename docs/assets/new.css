@@ -1,0 +1,22 @@
+.tabs a:last-child{--tab:#fad4e6}
+#newStars>div{display:grid;grid-template-columns:175px 1fr 66px;align-items:center;gap:6px;margin:12px 0;font-size:16px}
+#newStars span[aria-hidden]{font:16px monospace;letter-spacing:1px;color:#826d96;overflow-wrap:anywhere}
+#newStars strong{text-align:right}
+.moonPair{display:flex;max-width:540px;align-items:center;background:#f1eaff;border-radius:18px}
+.moonPair figure{flex:1;text-align:center;margin:8px 3px;font:19px Itim,Arial}
+.moonPair img{width:106px;max-width:100%;image-rendering:pixelated}
+#new .choices label{min-width:0}
+@media(max-width:940px){
+ #newStars>div{grid-template-columns:1fr auto;gap:1px}
+ #newStars span[aria-hidden]{grid-column:1/-1;grid-row:2;font-size:clamp(10px,2vw,15px);letter-spacing:0}
+ .tabs a{padding-inline:6px}
+}
+@media(max-width:620px){
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+ .tabs a{font-size:15px;border-radius:9px;padding:9px 0}
+ #new .choices{grid-template-columns:1fr;gap:10px}
+ #newStars span[aria-hidden]{font-size:clamp(10px,2.4vw,14px)}
+}
+#newStars span[aria-hidden]{display:grid;grid-template-columns:repeat(33,1fr);width:100%;letter-spacing:0}
+#newStars i{font-style:normal}
+@media(max-width:460px){#newStars span[aria-hidden]{grid-template-columns:repeat(17,1fr);font-size:15px;line-height:1.25}}

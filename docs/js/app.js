@@ -55,10 +55,26 @@ const typeInk={Normal:'#eee6da',Fire:'#ffccaa',Water:'#b6dbff',Grass:'#bde6b6',E
 function tags(r){
   return '<span class="types">'+r.slice(2,4).filter(Boolean).map(t=>'<span style="background:'+typeInk[t]+'">'+t+'</span>').join('')+'</span>';
 }
+let pickStatus='all';
+$('pickStatus').onclick=e=>{
+  const btn=e.target.closest('[data-status]');
+  if(!btn)return;
+  pickStatus=btn.dataset.status;
+  renderOptions();
+};
 function renderOptions(){
   const q=$('query').value.trim().toLowerCase();
   const options=rows.map((r,i)=>[r,i]).filter(([r])=>r[1].toLowerCase().includes(q)||number(r).includes(q));
-  $('options').innerHTML=options.map(([r,i])=>'<button data-choice="'+i+'">'+(options.length<=24?art(r[0]):'')+'<small>'+number(r)+'</small> '+r[1]+'</button>').join('')||'<p>No matches. Try a shorter name.</p>';
+  $('pickStatus').querySelectorAll('button').forEach(btn=>
+    btn.setAttribute('aria-pressed',btn.dataset.status===pickStatus));
+  $('options').innerHTML=[1,0].map(status=>{
+    if(pickStatus!=='all'&&Number(pickStatus)!==status)return '';
+    const group=options.filter(([r])=>r[5]===status);
+    if(!group.length)return '';
+    const label=truth(group[0][0]);
+    return '<div role="group" aria-label="'+label+'"><h3>'+label+' · '+group.length+'</h3>'+
+      group.map(([r,i])=>'<button data-choice="'+i+'">'+(options.length<=24?art(r[0]):'')+'<small>'+number(r)+'</small> '+r[1]+'</button>').join('')+'</div>';
+  }).join('')||'<p>No matches. Try another name or filter.</p>';
   $('options').scrollTop=0;
 }
 $('query').oninput=renderOptions;
@@ -70,6 +86,7 @@ $('pair').onclick=e=>{
   if(!btn)return;
   picking=btn.dataset.side;
   $('query').value='';
+  pickStatus='all';
   renderOptions();
   $('chooser').showModal();
   $('query').focus();

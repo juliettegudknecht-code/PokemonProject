@@ -308,3 +308,9 @@ nav>a:last-child{white-space:nowrap}
 @media(max-width:740px){
  .portrait::before,.portrait.right::before{height:15px;top:-8px}
 }
+
+#pickStatus{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+#pickStatus button{flex:auto;font-size:14px;padding:7px 5px;min-height:40px}
+#pickStatus button[aria-pressed=true]{background:var(--ink);color:white}
+#options{scroll-padding-top:40px}
+#options h3{position:sticky;top:0;z-index:1;background:#ffe6dd;color:var(--ink);margin:0;padding:8px 12px;font-size:17px;line-height:22px}

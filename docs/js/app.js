@@ -35,11 +35,11 @@ for(const id of ['left','right']){
 const cutoff=()=>Number($('threshold').value)/100;
 const call=s=>s>=cutoff()?'Legendary':'Not Legendary';
 const cases = [
-  ['Slaking','Kyogre','Slaking and Kyogre','Special Defense helps a Pokémon withstand special attacks. Tap it to see where these two rank, or choose a portrait to swap Pokémon.'],
-  ['Dragonite','Articuno','Dragonite and Articuno', 'Dragonite has 20 more points than Articuno. The dataset labels Articuno as Legendary.'],
-  ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has exactly 100 points in every stat. Mewtwo puts 154 into Special Attack alone.'],
-  ['Salamence','Latias','Salamence and Latias', 'Both have 600 points. This time, compare their defenses.'],
-  ['Pikachu','Snorlax','Pikachu and Snorlax', 'Pikachu is three times as fast by base Speed. Snorlax has more than four times the HP.']
+  ['Slaking','Kyogre','Slaking and Kyogre','Look at Special Defense! Kyogre has 75 more points than Slaking. Tap either Pokémon to swap it out.'],
+  ['Dragonite','Articuno','Dragonite and Articuno', 'Dragonite has 20 more points than Articuno, and Articuno is the Legendary one!'],
+  ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has exactly 100 points in every stat! Mewtwo puts 154 into Special Attack alone.'],
+  ['Salamence','Latias','Salamence and Latias', 'Another tie! Both have 600 points. Take a look at their defenses.'],
+  ['Pikachu','Snorlax','Pikachu and Snorlax', 'Pikachu is three times as fast by base Speed. Snorlax has more than four times the HP!']
 ];
 let active=0, picking='left';
 function feature(delta){

@@ -3,7 +3,6 @@
 .policy{width:min(92%,710px);margin:0 auto;padding:20px 0 36px;overflow-wrap:anywhere}
 .policy main{padding:clamp(18px,4vw,42px);background:#fffdfd;border:1px solid #ecc8dd;border-radius:19px 14px 23px 16px;margin:20px 0}
 .policy h1{font:400 clamp(34px,7vw,48px)/1.12 Itim,Arial;color:#892752;max-width:none}
-.policy h1::after{content:"";display:inline-block;margin-left:9px;background:url(glints.svg) center/contain no-repeat;width:30px;height:30px}
 .policy h2{font:400 26px/1.2 Itim,Arial;color:#6b325d;margin:26px 0 7px}
 .policy p{font:17px/1.55 Nunito,Arial;margin:8px 0 15px}
 .policy .stamp{font-size:15px;color:#69536a;margin-bottom:24px}

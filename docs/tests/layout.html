@@ -24,7 +24,7 @@ for(const width of [320,390,430]){
     if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth)errors.push('Horizontal overflow');
     status.textContent=width+'px · '+(errors.join(', ')||'Passed');
   };
-  frame.src='../index.html?layout=hand3';
+  frame.src='../index.html?layout=hand4';
   item.append(status,frame);
   document.body.append(item);
 }

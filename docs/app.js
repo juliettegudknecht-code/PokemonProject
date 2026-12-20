@@ -36,7 +36,7 @@ const cutoff=()=>Number($('threshold').value)/100;
 const call=s=>s>=cutoff()?'Legendary':'Not Legendary';
 const cases = [
   ['Slaking','Kyogre','Slaking and Kyogre','I picked these two because they both have 670 points. Only Kyogre is Legendary. Take a look at Special Defense.'],
-  ['Dragonite','Articuno','Does the higher total win?', 'Dragonite has 20 more points than Articuno. The dataset labels Articuno as Legendary.'],
+  ['Dragonite','Articuno','Dragonite and Articuno', 'Dragonite has 20 more points than Articuno. The dataset labels Articuno as Legendary.'],
   ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has exactly 100 points in every stat. Mewtwo puts 154 into Special Attack alone.'],
   ['Salamence','Latias','Salamence and Latias', 'Both have 600 points. This time, compare their defenses.'],
   ['Pikachu','Snorlax','Pikachu and Snorlax', 'Pikachu is three times as fast by base Speed. Snorlax has more than four times the HP.']

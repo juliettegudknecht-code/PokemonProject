@@ -91,6 +91,16 @@ function annotate(k){
   document.querySelectorAll('[data-stat]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.stat===k));
   $('statNote').innerHTML='<strong>'+labels[k]+'</strong> · '+a[1]+' outranks '+share(a)+' of 800 entries. '+b[1]+' outranks '+share(b)+'. <small>Ties don’t count.</small>';
 }
+let caught=-1;
+$('randomPick').onclick=()=>{
+  const previous=rows[$('left').value], other=rows[$('right').value];
+  // Keep the reference fixed. Avoid repeating the same species artwork.
+  const eligible=rows.filter(r=>r[0]!==previous[0] && r[0]!==other[0]);
+  const pick=eligible[Math.floor(Math.random()*eligible.length)];
+  caught=rows.indexOf(pick);
+  $('left').value=caught;
+  compare();
+};
 function compare(){
   drawParty();
   const pair=[$('left'),$('right')].map(el=>rows[el.value]);
@@ -100,6 +110,15 @@ function compare(){
   $('caseTitle').textContent=index<0?a[1]+' and '+b[1]:cases[index][2];
   $('step').textContent=index<0?'Pairs':(index+1)+' / '+cases.length;
   $('prompt').textContent=index<0?'Select either portrait to change your picks.':cases[index][3];
+  if(caught!==+$('left').value)caught=-1;
+  if(caught>=0){
+    const best=Math.max(...a.slice(6,12));
+    const high=stats.filter((_,i)=>a[i+6]===best);
+    const correct=models.filter((_,j)=>Number(a[12+j]>=cutoff())===a[5]).length;
+    const lead=high.length===6?'All six stats are '+best:high.length===1?
+      'Its highest stat is '+high[0]+' ('+best+')':high.join(' / ')+' tie at '+best;
+    $('prompt').textContent='You caught '+a[1]+'! '+lead+'. '+correct+' of 5 models got its Legendary status right at the '+pct(cutoff())+' cutoff.';
+  }
   const bar=v=>'<i><b style="width:'+v/255*100+'%"></b></i>';
   const portrait=(r,side)=>'<button class="portrait '+side+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong>'+tags(r)+'<small>'+(r[5]?'✦ ':'')+truth(r)+'</small><span class="change">Change ↗</span></button>';
   $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Base total<b>'+total(b)+'</b></div>'+

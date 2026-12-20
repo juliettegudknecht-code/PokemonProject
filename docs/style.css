@@ -82,8 +82,8 @@ body{background-image:radial-gradient(#50312e12 .9px,transparent 1px);background
 nav{padding:19px 0 12px}
 nav a{font-size:16px;color:var(--ink)}
 .signature{display:flex;align-items:center;gap:11px;font:400 23px Itim,Arial;text-decoration:none}
-.signature i{position:relative;display:inline-block;width:29px;height:29px;border:2px solid;border-radius:50%;background:linear-gradient(#ff8194 44%,var(--ink) 44% 55%,#fff 55%);transform:rotate(-23deg)}
-.signature i:after{content:"";position:absolute;inset:7px;background:#fff;border:2px solid;border-radius:50%}
+.signature i,#randomPick i{position:relative;display:inline-block;width:29px;height:29px;border:2px solid;border-radius:50%;background:linear-gradient(#ff8194 44%,var(--ink) 44% 55%,#fff 55%);transform:rotate(-23deg)}
+.signature i:after,#randomPick i:after{content:"";position:absolute;inset:7px;background:#fff;border:2px solid;border-radius:50%}
 .tabs{justify-content:flex-start;gap:36px;border-bottom:1px solid var(--ink);background:#fcf8ee;position:sticky;top:0;z-index:3}
 .tabs a{padding:13px 0 10px;color:#433950;font:700 17px Nunito,Arial;text-decoration:none;border-bottom:4px solid transparent}
 .tabs [aria-current]{border-color:#d94d78;color:var(--rose)}
@@ -145,7 +145,7 @@ dialog .line{margin:0 0 5px}
  nav{padding:13px 0 6px}
  .signature{font-size:17px;gap:7px}
  .signature i{width:24px;height:24px}
- .signature i:after{inset:5px}
+ .signature i:after,#randomPick i:after{inset:5px}
  nav a{font-size:14px}
  .tabs{justify-content:space-between;gap:0}
  .tabs a{font-size:15px;padding:13px 1px 10px}
@@ -286,3 +286,10 @@ th,td:first-child:not(:only-child):has(button){background:#f4edff}
  td:first-child{background:#f3eaff}
 }
 @media(max-width:380px){#collection{padding:2px 5px}#slots{gap:1px;margin-left:4px}}
+
+#randomPick{display:inline-flex;align-items:center;gap:9px;background:#ffdfeb;border:1px solid #95526d;color:#54233e;min-height:44px;padding:8px 15px;border-radius:13px 9px 12px 8px;box-shadow:0 2px #a75b79;font:700 16px Nunito,Arial}
+#randomPick i{width:21px;height:21px;flex:none}
+#randomPick i:after{inset:4px}
+#randomPick:hover{background:#ffcee3}
+#randomPick:active{transform:translateY(2px);box-shadow:none}
+@media(max-width:520px){.opening .listening{gap:5px 12px;align-items:center}#randomPick{font-size:14px;padding:7px 9px;gap:6px}.opening #trainerSound{font-size:14px}}

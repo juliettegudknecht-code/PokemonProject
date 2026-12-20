@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#faf6ee">
 <title>Predicting Legendary Pokémon | Juliette Gudknecht</title>
 <meta name="description" content="Revisiting my Python for Data Science project with 800 Pokémon, six generations and five models. Compare stats and explore the mistakes.">
-<link rel="stylesheet" href="style.css?v=hand4">
-<script defer src="data.js?v=4cb0641"></script><script defer src="extra.js?v=field2"></script><script defer src="app.js?v=hand4"></script>
-<link rel="stylesheet" href="intro.css?v=paper5"><script defer src="intro.js?v=paper5"></script>
+<link rel="stylesheet" href="style.css?v=paper6">
+<script defer src="data.js?v=4cb0641"></script><script defer src="extra.js?v=field2"></script><script defer src="app.js?v=paper6"></script>
+<link rel="stylesheet" href="intro.css?v=paper6"><script defer src="intro.js?v=paper5"></script>
 </head>
 <body>
 <dialog id="reel" aria-label="Predicting Legendary Pokémon intro">
 <div class="frame">
-<div class="filmTop"><span>Stat Race · Gen III</span><button id="skipFilm">Close ×</button></div>
+<div class="filmTop"><span>Slaking vs. Kyogre</span><button id="skipFilm">Close ×</button></div>
 <div id="stage" aria-live="polite"></div>
 <div class="timeline"><div id="progress"></div></div>
 <div class="filmBottom">
@@ -33,7 +33,7 @@
 <section id="compare">
 <div class="opening">
 <div><h1>Predicting <em>Legendary</em> Pokémon</h1>
-<p>I originally did this analysis for my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python for Data Science class in 2022</a>. When I revisited it in 2026, I was curious how well my models would do if I left out an entire generation of Pokémon.</p><div class="listening"><button class="watch" id="watch"><span aria-hidden="true">▶</span> Stat race · 12 sec</button>
+<p>I pulled up my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">2022 Python class project</a> for fun. For the 2026 update, I tried leaving out a whole generation to see which Pokémon would fool the models.</p><div class="listening"><button class="watch" id="watch"><span aria-hidden="true">▶</span> Race the stats</button>
 <button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a>
 </div></div></div>
@@ -58,7 +58,7 @@
 </section>
 <section id="results" hidden>
 <div class="chapter"><h2>Results by Generation</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>
-<p>I thought using all six stats would give the models a pretty clear advantage. For Generations V and VI, the model with just the total actually came out ahead.</p>
+<p>I expected all six stats to beat the total alone. Then I got to Generations V and VI.</p>
 <h3>Testing on Later Generations</h3>
 <p>For Generation III, I trained on I and II. For IV, I trained on I through III, and so on. I used the generation labels in the file, so later forms still count with their original species.</p>
 <div id="bygen" role="group" aria-label="Test generation"></div>
@@ -102,7 +102,7 @@
 <section id="methods" hidden>
 <div class="chapter"><h2>Methods</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/201.svg"></div>
 <h3>Original Project</h3>
-<p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I kept the file’s Legendary labels, even where newer classifications differ.</p>
+<p>I kept the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original 2022 notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I used the file’s Legendary labels, even where newer classifications differ.</p>
 <h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. Those six stats already add up to the total, so I left the total out of these models. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
 <h3>Training and Testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
 <p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis.py">Python code</a> includes the full search grid.</p>

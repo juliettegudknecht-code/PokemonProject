@@ -1,4 +1,4 @@
-.watch{border:1.5px solid #29223c;color:#29223c;padding:9px 16px;margin-top:14px;background:#ffda90;font:700 16px Bricolage,Arial;border-radius:16px 8px 15px 9px;box-shadow:1px 3px #29223c;min-height:44px}
+.watch{border:1.5px solid #29223c;color:#29223c;padding:9px 16px;margin-top:14px;background:#ffda90;font:700 16px Bricolage,Arial;border-radius:8px;box-shadow:0 2px #29223c;min-height:44px}
 .watch span{font-size:14px;margin-right:5px}
 .watch:hover{background:#ffe6b7}
 #reel{width:min(738px,96%);padding:0;border:2px solid var(--ink);border-radius:12px 18px 13px 9px;max-height:96dvh;color:var(--ink);background:#fff6df;box-shadow:3px 4px #e6be86,4px 6px var(--ink),0 16px 42px #76553c33}
@@ -6,7 +6,7 @@
 .frame{padding:18px 24px;background:repeating-linear-gradient(0deg,transparent 0 29px,#ac8f6020 29px 30px)}
 .filmTop,.filmBottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .filmTop{justify-content:space-between;font:700 21px Bricolage,Arial}
-.filmTop span{background:#f8c6d3;border:1.5px solid var(--ink);border-radius:13px 7px 8px 3px;padding:7px 15px;transform:rotate(-2deg);box-shadow:1px 2px var(--ink)}
+.filmTop span{color:#492b3b}
 .frame button{background:#fffdf5;color:var(--ink);min-height:44px;font:700 16px Atkinson,Arial;border:1.5px solid var(--ink);box-shadow:1px 2px var(--ink);border-radius:9px 12px 8px 12px}
 #pauseFilm{background:#c8e6d4;min-width:100px}
 .frame button:hover,#pauseFilm:hover{background:#ffdf96}
@@ -25,8 +25,8 @@
 .sheet svg{width:100%;max-height:54dvh;display:block}
 #caption{font:700 clamp(17px,2.6vw,23px)/1.25 Bricolage,Arial;text-align:center;min-height:2.5em;margin:16px 0 0;text-wrap:balance;display:grid;place-items:center}
 @media(max-width:560px){.frame{padding:12px}.filmTop{font-size:15px}.filmBottom span{font-size:13px;margin-left:auto}.filmBottom{gap:6px}#pauseFilm{min-width:76px;padding-inline:8px}.filmTop span{padding:7px 10px}.sheet:before,.sheet:after{height:12px}.opening>div:first-child{min-width:0}.listening{gap:0 13px}}
-#trainerSound{background:#fffaf0;color:#67244c;border:1.5px solid #67244c;border-radius:9px 15px 8px 14px;min-height:44px;padding:8px 15px;font:700 16px Bricolage,Arial;box-shadow:1px 3px #67244c}
-#trainerSound:hover{background:#f9d3df}
+#trainerSound{background:none;color:#67244c;border:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 15px;font:700 16px Bricolage,Arial;box-shadow:none}
+#trainerSound:hover{color:#9d274f}
 #themePlayer{flex-basis:100%;max-width:450px;width:100%;min-width:0}
 #themePlayer iframe{width:100%;height:152px;display:block;border:none;border-radius:12px}
 #themePlayer #musicHint{font-size:15px;margin:8px 0}

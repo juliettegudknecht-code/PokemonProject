@@ -14,7 +14,7 @@
     photos.innerHTML=story.map(([id,name,caption,label,color,paper],i)=>
       '<div class="snapshot" style="--sun:'+color+';--paper:'+paper+'" hidden>'+
       '<p>'+caption+'</p><figure>'+
-      (id===25?'<button type="button" data-pika aria-label="Hear Pikachu say Pika!">'+art(id)+'</button>':art(id))+
+      (id===25?'<button type="button" data-pika aria-label="Hear Pikachu say Pika Pika!">'+art(id)+'</button>':art(id))+
       '<figcaption>'+name+'</figcaption><span class="scribble">'+label+'</span>'+
       '</figure></div>').join('');
     $('reelSteps').innerHTML='<i></i>'.repeat(story.length);

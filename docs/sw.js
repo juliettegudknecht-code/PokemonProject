@@ -8,8 +8,9 @@ const files=[
   "assets/featured/151.svg",
   "assets/featured/289.svg",
   "assets/featured/382.svg",
-  "assets/dex.css",
-  "js/intro.js",
+  "assets/dex.css?v=mixtape1",
+  "js/stats-music.js",
+  "js/intro.js?v=mixtape1",
   "assets/reader.css",
   "data/code.js?v=seven1",
   "js/reader.js",
@@ -23,7 +24,7 @@ const files=[
   "data/robustness.js?v=seven1",
   "js/app.js?v=dex1",
   "assets/theme.css?v=music13",
-  "js/theme.js?v=auto1",
+  "js/theme.js?v=mixtape1",
   "assets/charts.css?v=matte1",
   "js/charts.js?v=seven1",
   "assets/policies.css?v=matte1",
@@ -40,7 +41,7 @@ const files=[
   "assets/icon-512.png"
 ];
 const prefix='pokemon-notebook-'+self.registration.scope;
-const version=prefix+'-5';
+const version=prefix+'-6';
 const urls=new Set(files.map(file=>new URL(file,self.registration.scope).pathname));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).then(cache=>cache.addAll(files)));

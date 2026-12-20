@@ -129,8 +129,14 @@
     document.head.append(script);
   }
   show('idle');
-  if(navigator.onLine){
-    automatic=true;
-    toggle();
-  }
+  window.addEventListener('quietTheme',()=>{
+    if(state==='playing'){player.pause();show('paused')}
+    else if(!panel.hidden){automatic=true;close();automatic=false}
+  });
+  window.addEventListener('notebookReady',event=>{
+    if(navigator.onLine&&state==='idle'&&panel.hidden&&!event.detail.muted){
+      automatic=true;
+      toggle();
+    }
+  },{once:true});
 })();

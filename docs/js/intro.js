@@ -1,6 +1,6 @@
 // A short slideshow of the same still portraits used in the comparison.
 (()=>{
-  const reel=$('introReel'),photos=$('photos'),music=$('trainerSound');
+  const reel=$('introReel'),photos=$('photos'),music=$('introMusic');
   const pairs=[4,2,1,0].map(i=>cases[i].slice(0,2).map(name=>rows.find(r=>r[1]===name)));
   let timer,slide=0,prepared=false;
   function prepare(){
@@ -11,9 +11,25 @@
       '<figcaption><small>'+number(r)+'</small>'+r[1]+'</figcaption></figure>').join('')+'</div>').join('');
     $('reelSteps').innerHTML='<i></i>'.repeat(pairs.length);
   }
+  let muted=false;
+  function ready(){
+    window.dispatchEvent(new CustomEvent('notebookReady',{detail:{muted}}));
+  }
+  function soundtrack(){
+    music.textContent='♫ Sound on';
+    music.setAttribute('aria-pressed','false');
+    if(muted)return;
+    statMusic.play(pairs[slide-1],.125,true,()=>{
+      music.textContent='Mute ♫';
+      music.setAttribute('aria-pressed','true');
+    });
+  }
   function stop(){
+    if(!reel.open)return;
+    statMusic.stop();
     clearTimeout(timer);
-    if(reel.open)reel.close();
+    reel.close();
+    ready();
   }
   function next(){
     if(!reel.open)return;
@@ -23,27 +39,32 @@
       $('reelSteps').children[i].classList.toggle('seen',i<=slide);
     });
     slide++;
+    soundtrack();
     timer=setTimeout(next,1500);
   }
   function play(){
     prepare();
     slide=0;
+    window.dispatchEvent(new Event('quietTheme'));
     reel.showModal();
     next();
   }
-  function syncMusic(){
-    $('introMusic').textContent=music.textContent;
-    $('introMusic').hidden=!navigator.onLine;
-  }
-  new MutationObserver(syncMusic).observe(music,{childList:true});
-  syncMusic();
-  $('introMusic').onclick=()=>music.click();
+  music.hidden=!statMusic.supported;
+  music.onclick=()=>{
+    muted=music.getAttribute('aria-pressed')==='true';
+    if(muted){statMusic.stop();soundtrack()}
+    else{
+      clearTimeout(timer);
+      slide=0;
+      next();
+    }
+  };
   $('playIntro').onclick=play;
   $('skipIntro').onclick=stop;
   reel.oncancel=stop;
   window.addEventListener('hashchange',stop);
-  if(!navigator.onLine||document.hidden||!['','#compare'].includes(location.hash)||
-     matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(document.hidden||!['','#compare'].includes(location.hash)||
+     matchMedia('(prefers-reduced-motion: reduce)').matches)return ready();
   prepare();
   // Avoid holding the page up for missing artwork or interrupting a visitor.
   const requestedAt=performance.now();
@@ -52,8 +73,9 @@
   for(const event of ['pointerdown','keydown','wheel','touchstart'])
     document.addEventListener(event,cancel,{once:true,passive:true});
   const first=Array.from(photos.firstElementChild.querySelectorAll('img'));
-  Promise.all(first.map(img=>img.decode())).then(()=>{
+  Promise.race([Promise.all(first.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,3000))]).then(()=>{
     if(!interacted&&!document.hidden&&performance.now()-requestedAt<3000&&
        !document.querySelector('dialog[open]')&&['','#compare'].includes(location.hash))play();
-  }).catch(()=>{});
+    else ready();
+  }).catch(ready);
 })();

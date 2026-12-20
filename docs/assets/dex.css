@@ -39,3 +39,17 @@ body:has(#introReel[open]){overflow:hidden}
  #pair .serial{font-size:11px}
  #playIntro{font-size:13px}
 }
+.liner,.musicLine,.signOff{font:600 22px/1.2 Caveat,Itim,cursive;color:#803457}
+.liner{margin-top:12px}
+.musicLine{display:flex;gap:6px 13px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:14px;text-align:center}
+#hearPair{font:700 15px Nunito,Arial;color:#6b2450;border:1px solid #ae6185;border-radius:18px;background:#ffe4ef;padding:6px 12px;min-width:155px}
+#pair .sounding{outline:2px dashed #a42a64;outline-offset:1px}
+#pair .bar.sounding{background:#ffe4a6}
+.signOff{margin-bottom:13px;text-align:center}
+.signOff span{display:inline-block;margin-left:8px;transform:rotate(-4deg);font-size:26px}
+@media(max-width:520px){
+ .musicLine,.liner,.signOff{font-size:19px}
+ .musicLine{flex-direction:column}
+ .reelTop span{font-size:17px}
+ #introReel button{white-space:nowrap;padding:7px}
+}

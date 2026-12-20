@@ -2,7 +2,7 @@
 (()=>{
   const reel=$('introReel'),photos=$('photos'),music=$('introMusic');
   const story=[
-    [25,'Pikachu','I tested 7 machine learning models on 800 Pokédex entries!','Tap me! ♫','#ffdf74','#fff0ba'],
+    [25,'Pikachu','I tested 7 machine learning models on 800 Pokédex entries!','click me!','#ffdf74','#fff0ba'],
     [149,'Dragonite','Can you guess which one’s Legendary?','Dragonite?','#ffb378','#ffe8cf'],
     [144,'Articuno','Or is it Articuno?','Your guess?','#a9e1f8','#d8f4ff'],
     [144,'Articuno','It’s Articuno!','★ Legendary ★','#ffe088','#eee3ff']
@@ -14,8 +14,8 @@
     photos.innerHTML=story.map(([id,name,caption,label,color,paper],i)=>
       '<div class="snapshot" style="--sun:'+color+';--paper:'+paper+'" hidden>'+
       '<p>'+caption+'</p><figure>'+
-      (id===25?'<button type="button" data-pika aria-label="Hear Pikachu say Pika Pika!">'+art(id)+'</button>':art(id))+
-      '<figcaption>'+name+'</figcaption><span class="scribble">'+label+'</span>'+
+      (id===25?'<button type="button" data-pika aria-label="click me! Hear Pikachu say Pika Pika!">'+art(id)+'</button>':art(id))+
+      '<figcaption>'+name+'</figcaption><span class="scribble"'+(id===25?' data-pika':'')+'>'+label+'</span>'+
       '</figure></div>').join('');
     $('reelSteps').innerHTML='<i></i>'.repeat(story.length);
   }

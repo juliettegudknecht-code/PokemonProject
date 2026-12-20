@@ -71,3 +71,11 @@ button[data-pika]:active{transform:scale(.96)}
  .scribble{font-size:16px;right:-58%}
  .reelTop,.reelFoot{padding-block:3px}
 }
+.sticker .pikaHint{pointer-events:auto;top:50%;left:auto;right:113%;white-space:nowrap;color:#9b2459;font:600 23px/1 Caveat,Itim,cursive;transform:rotate(-15deg)}
+@media(min-width:741px){main .opening .sticker{margin-left:95px}}
+@media(max-width:740px){
+ .sticker .pikaHint{top:100%;right:50%;transform:translateX(50%) rotate(-12deg);font-size:17px}
+ main .opening h1{min-height:calc(min(19vw,78px) + 20px)}
+}
+.scribble[data-pika]{pointer-events:auto;cursor:pointer}
+main .opening button.sticker{overflow:visible;z-index:1}

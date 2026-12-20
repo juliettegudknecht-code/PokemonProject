@@ -27,9 +27,9 @@
 <link rel="stylesheet" href="assets/reader.css">
 <script defer src="data/code.js?v=seven1"></script>
 <script defer src="js/reader.js"></script>
-<link rel="stylesheet" href="assets/dex.css?v=welcome2">
+<link rel="stylesheet" href="assets/dex.css?v=pika3">
 <script defer src="js/stats-music.js?v=welcome2"></script>
-<script defer src="js/intro.js?v=welcome2"></script>
+<script defer src="js/intro.js?v=pika3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to analysis</a>
@@ -63,7 +63,7 @@
 <button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><div class="audioLinks"><button id="closeMusic">Close player</button><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></div>
 </div></div></div>
-<div class="sticker" aria-hidden="true"><img alt="" src="assets/featured/25.svg"><svg viewBox="0 0 200 160" fill="none" stroke="#593953" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42q7 1 11-16 0 15 9 16-11 4-11 13-2-10-9-13Z" fill="#ffce57"/><path d="M49 29 43 12m14 15 4-11M39 38l-10-7M162 104l17-6m-14 14 21 4m-24 4 9 9"/><path d="M12 127q19 16 35 11m-9-8 11 8-12 7" stroke="#aa3655"/></svg></div>
+<button type="button" class="sticker" data-pika aria-label="Hear Pikachu say Pika!" title="Pika!"><img alt="" src="assets/featured/25.svg"><svg viewBox="0 0 200 160" fill="none" stroke="#593953" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42q7 1 11-16 0 15 9 16-11 4-11 13-2-10-9-13Z" fill="#ffce57"/><path d="M49 29 43 12m14 15 4-11M39 38l-10-7M162 104l17-6m-14 14 21 4m-24 4 9 9"/><path d="M12 127q19 16 35 11m-9-8 11 8-12 7" stroke="#aa3655"/></svg></button>
 </div>
 
 <div class="casebar"><h2 id="caseTitle">Slaking and Kyogre</h2>
@@ -331,11 +331,12 @@
 <dialog id="introReel" aria-label="Pokémon photo intro">
 <div class="reelTop"><span>Hi, it’s Juliette! ♡</span><button id="skipIntro" autofocus>Skip intro ›</button></div>
 <div class="reelPage">
-<p>Come see my ML analysis!</p>
+<p>I taught a machine learning model to detect Legendary Pokémon status!</p>
 <div id="photos"></div>
 
 <div id="reelSteps" aria-hidden="true"></div>
 </div>
 <div class="reelFoot"><span aria-hidden="true">♡　✧　♡</span><button id="introMusic">♫ Sound on</button></div>
 </dialog>
+<audio id="pikaCry" preload="auto" src="assets/pika.mp3"></audio>
 </body></html>

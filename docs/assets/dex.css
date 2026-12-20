@@ -68,3 +68,8 @@ body:has(#introReel[open]){overflow:hidden}
 .duo figcaption{font:600 clamp(20px,4vw,34px)/1.23 Caveat,Itim,cursive}
 .reelFoot span{color:#b83a69}
 #reelSteps{margin-top:5%}
+.reelPage p{font-size:clamp(24px,4.5vw,41px);text-wrap:balance}
+button.sticker,#introReel button[data-pika]{display:block;border:0;padding:0;background:none;line-height:0;cursor:pointer}
+#introReel button[data-pika]{width:100%}
+button[data-pika]:hover img{filter:drop-shadow(0 0 4px #ffa939)}
+button[data-pika]:active{transform:scale(.96)}

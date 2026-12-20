@@ -7,10 +7,17 @@
     if(prepared)return;
     prepared=true;
     photos.innerHTML=pairs.map(pair=>'<div class="duo" hidden>'+pair.map(r=>
-      '<figure style="--type-color:'+typeInk[r[2]]+'">'+art(r[0])+
+      '<figure style="--type-color:'+typeInk[r[2]]+'">'+
+      (r[0]===25?'<button type="button" data-pika aria-label="Hear Pikachu say Pika!">'+art(25)+'</button>':art(r[0]))+
       '<figcaption>'+r[1]+'</figcaption></figure>').join('')+'</div>').join('');
     $('reelSteps').innerHTML='<i></i>'.repeat(pairs.length);
   }
+  const cry=$('pikaCry');
+  document.addEventListener('click',event=>{
+    if(!event.target.closest('[data-pika]'))return;
+    cry.currentTime=0;
+    cry.play().catch(()=>{});
+  });
   let muted=false;
   function ready(){
     window.dispatchEvent(new CustomEvent('notebookReady',{detail:{muted}}));

@@ -2,7 +2,7 @@
 (()=>{
   const reel=$('introReel'),photos=$('photos'),music=$('introMusic');
   const story=[
-    [25,'Pikachu','I taught a machine learning model to detect Legendary Pokémon status!','Tap me! ♫','#ffdf74','#fff0ba'],
+    [25,'Pikachu','I tested 7 models on 800 Pokédex entries!','Tap me! ♫','#ffdf74','#fff0ba'],
     [149,'Dragonite','Can you guess which one’s Legendary?','Dragonite?','#ffb378','#ffe8cf'],
     [144,'Articuno','Or is it Articuno?','Your guess?','#a9e1f8','#d8f4ff'],
     [144,'Articuno','It’s Articuno!','★ Legendary ★','#ffe088','#eee3ff']

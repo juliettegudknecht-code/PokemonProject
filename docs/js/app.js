@@ -37,11 +37,11 @@ for(const id of ['left','right']){
 const cutoff=()=>Number($('threshold').value)/100;
 const call=s=>s>=cutoff()?'Legendary':'Not Legendary';
 const cases = [
-  ['Slaking','Kyogre','Slaking and Kyogre','Kyogre has 75 more points in Special Defense!'],
-  ['Dragonite','Articuno','Dragonite and Articuno', 'Dragonite has 20 more points than Articuno, and Articuno is the Legendary one!'],
-  ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has exactly 100 points in every stat! Mewtwo puts 154 into Special Attack alone.'],
-  ['Salamence','Latias','Salamence and Latias', 'Another tie! Both have 600 points. Take a look at their defenses.'],
-  ['Pikachu','Snorlax','Pikachu and Snorlax', 'Pikachu is three times as fast by base Speed. Snorlax has more than four times the HP!']
+  ['Slaking','Kyogre','Slaking and Kyogre','Both have 670 points. Only Kyogre is Legendary!'],
+  ['Dragonite','Articuno','Dragonite and Articuno', 'Dragonite leads by 20 points. Articuno is the Legendary!'],
+  ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has 100 in every stat!'],
+  ['Salamence','Latias','Salamence and Latias', 'Another tie at 600!'],
+  ['Pikachu','Snorlax','Pikachu and Snorlax', 'Pikachu has triple Snorlax’s Speed!']
 ];
 let active=0, picking='left';
 function feature(delta){
@@ -128,27 +128,24 @@ function compare(){
   if(index>=0)active=index;
   $('caseTitle').textContent=index<0?a[1]+' and '+b[1]:cases[index][2];
   $('step').textContent=index<0?'Pairs':(index+1)+' / '+cases.length;
-  $('prompt').textContent=index<0?'Select either portrait to change your picks.':cases[index][3];
+  $('prompt').textContent=index<0?'Tap either Pokémon to swap.':cases[index][3];
   if(caught!==+$('left').value)caught=-1;
   if(caught>=0){
     const best=Math.max(...a.slice(6,12));
     const high=stats.filter((_,i)=>a[i+6]===best);
-    const correct=models.filter((_,j)=>Number(a[12+j]>=cutoff())===a[5]).length;
-    const lead=high.length===6?'All six stats are '+best:high.length===1?
-      'Its highest stat is '+high[0]+' ('+best+')':high.join(' / ')+' tie at '+best;
-    $('prompt').textContent='You caught '+a[1]+'! '+lead+'. '+correct+' of '+models.length+' models got its Legendary status right at the '+pct(cutoff())+' cutoff.';
+    $('prompt').textContent='You caught '+a[1]+'! '+(high.length===6?'All stats':high.join(' / '))+' · '+best;
   }
   const bar=v=>'<i><b style="width:'+v/255*100+'%"></b></i>';
   const portrait=(r,side)=>'<button class="portrait '+side+'" style="--type-color:'+typeInk[r[2]]+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong>'+tags(r)+'<small>'+(r[5]?'✦ ':'')+truth(r)+'</small><span class="change">Change</span></button>';
   $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Total<b>'+total(b)+'</b></div>'+
     stats.map((s,i)=>'<button class="bar" data-stat="'+i+'" aria-pressed="false">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</button>').join('')+
     '</div>'+portrait(b,'right');
-  $('statNote').textContent='Tap a stat to compare them with all 800 entries.';
+  $('statNote').textContent='Tap a stat to see rankings.';
   const gap=stats.map((_,i)=>a[6+i]-b[6+i]);
   const diff=Math.max(...gap.map(Math.abs)),k=gap.findIndex(v=>Math.abs(v)===diff);
   const hits=models.filter((_,i)=>pair.every(r=>Number(r[i+12]>=cutoff())===r[5]));
-  $('observation').textContent=(diff?(gap[k]>0?a[1]:b[1])+' has '+diff+' more points in '+stats[k]+' than '+(gap[k]>0?b[1]:a[1])+'. ':'The six stats are identical. ')+
-    hits.length+' out of '+models.length+' models got both guesses right.';
+  const gapNote=index>=0?'':diff?(gap[k]>0?a[1]:b[1])+' leads by '+diff+' in '+stats[k]+'. ':'Identical stats! ';
+  $('observation').textContent=gapNote+hits.length+' of '+models.length+' models got both right.';
   $('predictions').innerHTML=table(['Model',a[1],b[1]],models.map((m,i)=>[m,...pair.map(r=>
     pct(r[12+i])+' · '+call(r[12+i]))]));
   $('current').textContent=pct(cutoff());

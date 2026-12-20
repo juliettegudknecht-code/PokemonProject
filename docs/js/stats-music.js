@@ -86,7 +86,7 @@ const statMusic=(()=>{
     clearInterval(clock);
     statMusic.stop();
     button.textContent='♫ Hear their stats';
-    note.textContent='Six stats, six notes each! Higher stats play higher notes.';
+    note.textContent='Higher stats, higher notes!';
     document.querySelectorAll('.sounding').forEach(el=>el.classList.remove('sounding'));
   }
   button.onclick=()=>{

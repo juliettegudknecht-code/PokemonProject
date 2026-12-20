@@ -35,7 +35,7 @@ for(const id of ['left','right']){
 const cutoff=()=>Number($('threshold').value)/100;
 const call=s=>s>=cutoff()?'Legendary':'Not Legendary';
 const cases = [
-  ['Slaking','Kyogre','Slaking and Kyogre','Both have 670 points. Only Kyogre is Legendary. Try tapping Special Defense.'],
+  ['Slaking','Kyogre','Slaking and Kyogre','Special Defense helps a Pokémon withstand special attacks. Tap it to see where these two rank, or choose a portrait to swap Pokémon.'],
   ['Dragonite','Articuno','Dragonite and Articuno', 'Dragonite has 20 more points than Articuno. The dataset labels Articuno as Legendary.'],
   ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has exactly 100 points in every stat. Mewtwo puts 154 into Special Attack alone.'],
   ['Salamence','Latias','Salamence and Latias', 'Both have 600 points. This time, compare their defenses.'],
@@ -121,16 +121,15 @@ function compare(){
   }
   const bar=v=>'<i><b style="width:'+v/255*100+'%"></b></i>';
   const portrait=(r,side)=>'<button class="portrait '+side+'" data-side="'+side+'" aria-label="Change '+r[1]+'"><span class="serial">'+number(r)+' · GEN '+gens[r[4]]+'</span>'+art(r[0])+'<strong>'+r[1]+'</strong>'+tags(r)+'<small>'+(r[5]?'✦ ':'')+truth(r)+'</small><span class="change">Change ↗</span></button>';
-  $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Base total<b>'+total(b)+'</b></div>'+
+  $('pair').innerHTML=portrait(a,'left')+'<div class="stats"><div class="totals"><b>'+total(a)+'</b>Total<b>'+total(b)+'</b></div>'+
     stats.map((s,i)=>'<button class="bar" data-stat="'+i+'" aria-pressed="false">'+a[i+6]+bar(a[i+6])+'<span>'+s+'</span>'+bar(b[i+6])+b[i+6]+'</button>').join('')+
     '</div>'+portrait(b,'right');
   $('statNote').textContent='Tap a stat to compare them with all 800 entries.';
   const gap=stats.map((_,i)=>a[6+i]-b[6+i]);
   const diff=Math.max(...gap.map(Math.abs)),k=gap.findIndex(v=>Math.abs(v)===diff);
   const hits=models.filter((_,i)=>pair.every(r=>Number(r[i+12]>=cutoff())===r[5]));
-  const right=hits.length===0?'none of the five models':hits.length===2?hits.join(' and '):hits.length===1?hits[0]:hits.length+' of the 5 models';
   $('observation').textContent=(diff?(gap[k]>0?a[1]:b[1])+' has '+diff+' more points in '+stats[k]+' than '+(gap[k]>0?b[1]:a[1])+'. ':'The six stats are identical. ')+
-    'At a '+pct(cutoff())+' cutoff, '+right.toLowerCase()+' got both labels right.';
+    hits.length+' out of 5 models got both guesses right.';
   $('predictions').innerHTML=table(['Model',a[1],b[1]],models.map((m,i)=>[m,...pair.map(r=>
     pct(r[12+i])+' · '+call(r[12+i]))]));
   $('current').textContent=pct(cutoff());

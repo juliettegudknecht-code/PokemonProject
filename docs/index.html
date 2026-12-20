@@ -9,7 +9,7 @@
 <title>Predicting Legendary Pokémon with Machine Learning | Juliette Gudknecht</title>
 <meta name="description" content="Predicting Legendary status from Pokémon base stats with five machine learning models. Compare stats and explore the mistakes.">
 <link rel="stylesheet" href="assets/style.css?v=matte1">
-<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=outline1"></script>
+<script defer src="data/data.js?v=trees2"></script><script defer src="data/extra.js?v=trees2"></script><script defer src="data/robustness.js?v=trees2"></script><script defer src="js/app.js?v=overview2"></script>
 <link rel="stylesheet" href="assets/theme.css?v=music12"><script defer src="js/theme.js?v=optin1"></script>
 <link rel="stylesheet" href="assets/charts.css?v=matte1">
 <script defer src="js/charts.js?v=1"></script>
@@ -30,8 +30,10 @@
 <div id="audioDock" hidden><span>Pokémon Theme</span><button id="dockToggle">Pause</button><button id="dockClose" aria-label="Close player">×</button></div>
 <section id="compare">
 <div class="opening">
-<div><h1>Predicting <em>Legendary</em> Pokémon with Machine Learning</h1>
-<p>I first did this analysis for a <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python class in 2022</a>. Four years later, I still love stats and Pokémon :-)</p><p>I tested <strong>five models</strong> on 800 entries from Generations I–VI. I gave them only base stats and left out a whole generation each time. Nearest neighbors ranked Legendaries best by a small margin. <a href="#results">See the results</a></p><div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
+<div><h1>Can you spot a <em>Legendary</em> Pokémon by its stats?</h1>
+<p>Legendary Pokémon are a rare group in the games. They’re often powerful, but a high score alone can fool you. Slaking and Kyogre both have 670 points across six stats, yet only Kyogre is Legendary.</p>
+<p>I tested five machine learning AI statistical models on 800 Pokémon entries. Could they pick out the 65 Legendaries using just numbers like speed and attack? <a href="#results">See how they did</a></p>
+<div class="listening"><button id="randomPick"><i aria-hidden="true"></i>Catch a random Pokémon</button>
 <button id="trainerSound" aria-pressed="false" aria-controls="themePlayer">♫ Play theme</button><div id="themePlayer" hidden><p id="musicHint" role="status"></p>
 <div id="listen"></div><div class="audioLinks"><button id="closeMusic">Close player</button><a href="https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></div>
 </div></div></div>
@@ -50,10 +52,10 @@
 <div id="options"></div></dialog>
 <p id="observation"></p>
 <details id="collection"><summary id="savedTitle"><span id="partyCount">My party</span><span id="slots" aria-hidden="true"></span></summary><p>Save up to six favorites in this browser. Choose a card to compare it with the second Pokémon.</p><div id="cards"></div></details>
-<h3>Model predictions</h3>
-<p>Each score comes from a model trained without that Pokémon’s generation. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
+<h3>What did the models guess?</h3>
+<p>Each row shows one model’s guesses. The model learned from Pokémon in other generations. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
 <div class="scroll" id="predictions"></div>
-<p class="note">I didn’t calibrate these scores. An 80% score doesn’t necessarily mean an 80% chance of being Legendary. <a href="#models">Change the cutoff →</a> · <a href="#results">View results →</a></p>
+<p class="note">Higher scores mean the model leans more toward Legendary. A score of 80% doesn’t mean an 80% chance of being Legendary. <a href="#models">Change the cutoff →</a> · <a href="#results">View results →</a></p>
 </section>
 <section id="results" hidden>
 <div class="chapter"><h2>Results</h2><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/54.svg"></div>

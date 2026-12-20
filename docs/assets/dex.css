@@ -53,3 +53,18 @@ body:has(#introReel[open]){overflow:hidden}
  .reelTop span{font-size:17px}
  #introReel button{white-space:nowrap;padding:7px}
 }
+
+/* Taped snapshots in Juliette’s notebook */
+.reelTop{color:#713558}
+.reelPage p{color:#702e54;margin:0 0 4%}
+#photos{padding:4% 5% 2%;position:relative}
+#photos:after{content:"♡";position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-9deg);font:600 clamp(38px,7vw,72px)/1 Caveat,Itim,cursive;color:#bd3969;text-shadow:2px 2px #fff}
+.duo:not([hidden]){gap:8%}
+.duo figure{background:#fffefb;border:1px solid #bdacaf;padding:6% 6% 2%;position:relative;transform:rotate(-4deg);box-shadow:1px 2px #66423822}
+.duo figure+figure{transform:rotate(4deg)}
+.duo figure:before{content:"";position:absolute;left:28%;top:-5%;width:44%;height:10%;background:repeating-linear-gradient(45deg,#ffc4dcec 0 6px,#ffdaebd9 6px 12px);transform:rotate(3deg)}
+.duo figure+figure:before{background:repeating-linear-gradient(-45deg,#bce9dcde 0 6px,#d7f4ebdb 6px 12px);transform:rotate(-8deg)}
+.duo .sprite{background:var(--type-color);padding:5%;height:min(32vw,31dvh,230px)}
+.duo figcaption{font:600 clamp(20px,4vw,34px)/1.23 Caveat,Itim,cursive}
+.reelFoot span{color:#b83a69}
+#reelSteps{margin-top:5%}

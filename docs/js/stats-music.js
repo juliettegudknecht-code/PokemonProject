@@ -26,7 +26,7 @@ const statMusic=(()=>{
     osc.start(when);
     osc.stop(when+duration+.01);
   }
-  function play(pair,beat,backing,onStart){
+  function schedule(compose,onStart){
     stop();
     const id=session;
     try{
@@ -36,25 +36,44 @@ const statMusic=(()=>{
         bus=ctx.createGain();
         bus.connect(ctx.destination);
         const start=ctx.currentTime+.02;
-        pair.forEach((row,side)=>{
-          const t=start+side*6*beat;
-          if(backing){
-            tone(36+side*7,t,.65,.14,'triangle');
-            tone(55+side*2,t+beat*3,.36,.055);
-          }
-          row.slice(6,12).forEach((stat,i)=>{
-            const time=t+i*beat, key=pitch(stat);
-            tone(key,time,beat*2.8,.135,side?'triangle':'sine');
-            tone(key+12,time,beat*1.4,.032);
-          });
-        });
+        compose(start);
         onStart();
       };
       if(ctx.state==='running')begin();
       else ctx.resume().then(begin).catch(()=>{});
     }catch{ /* Sound is optional on browsers without Web Audio. */ }
   }
-  return {play,stop,supported:!!Audio};
+  function play(pair,beat,onStart){
+    schedule(start=>pair.forEach((row,side)=>{
+      row.slice(6,12).forEach((stat,i)=>{
+        const time=start+(side*6+i)*beat,key=pitch(stat);
+        tone(key,time,beat*2.8,.135,side?'triangle':'sine');
+        tone(key+12,time,beat*1.4,.032);
+      });
+    }),onStart);
+  }
+  // Four bars of a separate music-box theme for the welcome photos.
+  const tune=[
+    [48,76,79,84,0,83,79,76,0],
+    [45,72,76,81,84,0,81,79,0],
+    [41,77,81,84,0,86,84,81,77],
+    [43,79,74,83,79,84,0,0,0]
+  ];
+  function welcome(index,onStart){
+    schedule(start=>{
+      const [root,...line]=tune[index];
+      tone(root,start,.72,.13,'triangle');
+      tone(index===3?48:root+7,start+.75,.7,.12,'triangle');
+      line.forEach((key,i)=>{
+        if(!key)return;
+        const t=start+i*.1875;
+        tone(key,t,.55,.12);
+        tone(key+12,t,.21,.026);
+        if(i%2===0)tone(key-12,t,.46,.05,'triangle');
+      });
+    },onStart);
+  }
+  return {play,welcome,stop,supported:!!Audio};
 })();
 
 (()=>{
@@ -77,7 +96,7 @@ const statMusic=(()=>{
     playing=true;
     button.textContent='Stop ♫';
     note.textContent='Tap again if sound is unavailable.';
-    statMusic.play(pair,.3,false,()=>{
+    statMusic.play(pair,.3,()=>{
       let step=0;
       function mark(){
         if(step===12){reset();return}

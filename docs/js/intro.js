@@ -1,14 +1,14 @@
 // A short slideshow of the same still portraits used in the comparison.
 (()=>{
   const reel=$('introReel'),photos=$('photos'),music=$('introMusic');
-  const pairs=[4,2,1,0].map(i=>cases[i].slice(0,2).map(name=>rows.find(r=>r[1]===name)));
+  const pairs=[['Pikachu','Snorlax'],['Mew','Mewtwo'],['Dragonite','Articuno'],['Mew','Pikachu']].map(pair=>pair.map(name=>rows.find(r=>r[1]===name)));
   let timer,slide=0,prepared=false;
   function prepare(){
     if(prepared)return;
     prepared=true;
     photos.innerHTML=pairs.map(pair=>'<div class="duo" hidden>'+pair.map(r=>
       '<figure style="--type-color:'+typeInk[r[2]]+'">'+art(r[0])+
-      '<figcaption><small>'+number(r)+'</small>'+r[1]+'</figcaption></figure>').join('')+'</div>').join('');
+      '<figcaption>'+r[1]+'</figcaption></figure>').join('')+'</div>').join('');
     $('reelSteps').innerHTML='<i></i>'.repeat(pairs.length);
   }
   let muted=false;
@@ -19,7 +19,7 @@
     music.textContent='♫ Sound on';
     music.setAttribute('aria-pressed','false');
     if(muted)return;
-    statMusic.play(pairs[slide-1],.125,true,()=>{
+    statMusic.welcome(slide-1,()=>{
       music.textContent='Mute ♫';
       music.setAttribute('aria-pressed','true');
     });

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141632">
+<title>What makes a Pokémon Legendary? | Juliette Gudknecht</title>
+<meta name="description" content="Revisiting my Python for Data Science project with 800 Pokémon, six generations and five models. Compare stats and explore the mistakes.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to analysis</a>
+<header>
+<nav class="wrap"><a class="signature" href="https://juliettegudknecht-code.github.io/portfolio/"><span>✦</span> Juliette Gudknecht</a><a href="https://github.com/juliettegudknecht-code/PokemonProject">GitHub ↗</a></nav>
+<div class="hero wrap">
+<div><h1>What makes a Pokémon <em>Legendary?</em></h1>
+<p>I first asked this in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">Python for Data Science class project</a>. This time, I wanted to see if a model could recognize Legendary Pokémon from a generation it had never seen.</p></div>
+<div class="sky" aria-hidden="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/151.svg"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/25.svg"></div>
+</div></header>
+<main id="main" class="wrap">
+<div class="tabs" aria-label="Project sections" role="navigation">
+<a href="#compare">Compare</a><a href="#models">Models</a><a href="#explore">Pokédex</a><a href="#methods">Methods</a></div>
+<section id="compare">
+<h2>Compare Pokémon</h2>
+<p>Slaking and Mewtwo both have 680 base stat points. Only one is Legendary. Can the models tell them apart?</p>
+<div class="choices"><label>First Pokémon<select id="left"></select></label><label>Second Pokémon<select id="right"></select></label></div>
+<div class="paper" id="pair" aria-live="polite"></div>
+<div class="save"><button id="saveLeft"></button><button id="saveRight"></button></div>
+<details id="collection"><summary id="savedTitle">My party</summary><p>Save up to six favorites in this browser. Choose a card to compare it with the second Pokémon.</p><div id="cards"></div></details>
+<h3>Model predictions</h3>
+<p>Each score comes from a model trained without that Pokémon’s generation. A score of <strong id="current">50%</strong> or more counts as Legendary.</p>
+<div class="scroll" id="predictions"></div>
+<p class="note">Scores are model outputs, not verified probabilities. <a href="#models">Change the cutoff →</a></p>
+</section>
+<section id="models" hidden>
+<h2>Model performance</h2>
+<p>Guessing “not Legendary” every time gets 735 of 800 entries right. That’s 91.9% accuracy without finding a single Legendary Pokémon.</p>
+<div class="choices"><label>Test generation<select id="fold"></select></label><label>Prediction cutoff <output id="pct" for="threshold"></output><input type="range" min="1" max="99" value="50" id="threshold"></label></div>
+<div id="summary" aria-live="polite"></div>
+<div class="scroll" id="metrics"></div>
+<p class="note">Average precision (AP) measures how well the model ranks Legendary Pokémon across cutoffs. Precision asks how many flagged entries were Legendary. Recall asks how many Legendaries it found. A dash means no positive predictions.</p>
+<h3>Where the models struggle</h3>
+<p>The two highest pooled AP scores are only 0.36 percentage points apart. With just 65 Legendary entries, I wouldn’t call that a clear win. Choose a model to see how it did on each generation.</p>
+<label>Model<select id="diagnostic"></select></label>
+<div class="scroll" id="audit"></div>
+<p class="note">Training AP uses records the model already saw. Inner AP averages validation scores during tuning. Test AP uses a completely separate generation. Compare it with that generation’s Legendary share. A wide gap can reflect overfitting, differences between generations or a small test sample.</p>
+<a href="#explore" id="mistakes">Inspect this model’s errors →</a>
+</section>
+<section id="explore" hidden>
+<h2>Pokédex</h2><p>Browse all 800 entries, including alternate forms. Select a name to compare it with another Pokémon.</p>
+<div class="filters">
+<label>Search<input type="search" id="search" placeholder="Name or number"></label>
+<label>Generation<select id="gen"></select></label><label>Type<select id="type"></select></label>
+<label>Model<select id="classifier"></select></label>
+<label>Results<select id="status"><option>All entries</option><option>Legendary</option><option>Not Legendary</option><option>Errors</option><option>False positives</option><option>Missed Legendaries</option></select></label>
+<label>Sort by<select id="sort"><option>Pokédex number</option><option>Highest score</option><option>Lowest score</option><option>Highest total</option></select></label></div>
+<div class="line"><span id="count" aria-live="polite"></span><button id="reset">Reset filters</button></div>
+<div id="table" class="scroll"></div>
+<div class="line"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+<button id="download">Download filtered CSV ↓</button>
+</section>
+<section id="methods" hidden>
+<h2>Methods</h2>
+<h3>Original project</h3>
+<p>I started with the <a href="https://www.kaggle.com/datasets/abcsds/pokemon">same dataset</a> I used in my <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/JulietteGudknecht_final_project.ipynb">original notebook</a>. It covers generations I through VI. There are 721 distinct Pokédex numbers and 800 entries because some Pokémon have multiple forms. I kept the file’s Legendary labels, even where newer classifications differ.</p>
+<h3>Inputs</h3><p>I used HP, Attack, Defense, Special Attack, Special Defense and Speed. I kept their sum out of the six-stat models because it repeats information. A separate logistic regression uses just the total. Names, numbers, types and generation never enter the predictors.</p>
+<h3>Training and testing</h3><p>I left out one generation at a time. Within the other five, I held out each generation in turn to choose model settings by mean average precision. I then refit on all five and scored the untouched sixth. Every form of a given Pokémon stayed in the same fold. Scaling for logistic regression and nearest neighbors happened inside each fit.</p>
+<p>I tested different regularization strengths, neighbor counts, tree depths and minimum leaf sizes. This version uses a random forest in place of the original XGBoost model. The <a href="https://github.com/juliettegudknecht-code/PokemonProject/blob/main/analysis.py">Python code</a> includes the full search grid.</p>
+<h3>Interpretation</h3><p>Each entry contributes one prediction to the pooled results. Changing the cutoff explores tradeoffs on these data. It does not provide a new independent test. Scores from different folds can have different scales. The results describe this dataset, with related forms and only six generations. They cannot establish which traits determine official status or guarantee performance on future releases.</p>
+</section>
+</main>
+<footer class="wrap">By <a href="https://juliettegudknecht-code.github.io/portfolio/">Juliette Gudknecht</a> · Species artwork via <a href="https://github.com/PokeAPI/sprites">PokéAPI</a> · Alternate forms share species illustrations · Independent fan analysis · Pokémon belongs to its respective owners.</footer>
+</body></html>

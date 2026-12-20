@@ -76,7 +76,7 @@ summary{cursor:pointer;font:700 19px Nunito,Arial;padding:10px 0}
 #cards button:last-child{background:#ffe0ba;font-size:15px}
 #cards .sprite{display:block;width:90px;height:90px;margin:6px auto}
 #cards button:focus-visible{outline-offset:-4px}
-:root{--ink:#29223c;--rose:#a72e5a;--rule:#d7cfc4}
+:root{--ink:#29223c;--rose:#b52568;--rule:#d7cfc4}
 body{background-image:radial-gradient(#50312e12 .9px,transparent 1px);background-size:16px 16px}
 .wrap{width:min(990px,92%)}
 nav{padding:19px 0 12px}
@@ -255,41 +255,73 @@ button.bar:is(:hover,[aria-pressed=true]){background:#ffedb6}
 }
 
 /* Pastel index tabs, with matching left and right comparison colors. */
-body,.tabs{background-color:#fffbf5}
+body,.tabs{background-color:#fff5f9}
 .tabs{gap:5px;border-bottom:1px solid #b7aabc;padding-top:7px}
-.tabs a{--tab:#ffdce6;background:var(--tab);padding:11px 19px 12px;border-radius:12px 12px 0 0;color:#3c314d}
-.tabs a:nth-child(2){--tab:#ffeab9}
-.tabs a:nth-child(3){--tab:#d9e8ff}
-.tabs a:nth-child(4){--tab:#d6f0e3}
-.tabs a:nth-child(5){--tab:#e9dffc}
+.tabs a{--tab:#ffbfda;background:var(--tab);padding:11px 19px 12px;border-radius:12px 12px 0 0;color:#3c314d}
+.tabs a:nth-child(2){--tab:#ffe0ce}
+.tabs a:nth-child(3){--tab:#e5d9ff}
+.tabs a:nth-child(4){--tab:#ffdaed}
+.tabs a:nth-child(5){--tab:#f4d4f3}
 .tabs a:hover{background:var(--tab);color:#732a55}
 .tabs a[aria-current]{color:#5c2349;box-shadow:inset 0 2px #88688555}
-.portrait{background-color:#ffe2eb;border-color:#815775;box-shadow:0 4px #efccda}
-.portrait.right{background-color:#dcecff;border-color:#516c96;box-shadow:0 4px #c5d9ef}
+.portrait{background-color:#ffdaeb;border-color:#815775;box-shadow:0 4px #efccda}
+.portrait.right{background-color:#ece4ff;border-color:#516c96;box-shadow:0 4px #c5d9ef}
 .portrait.right::before{background:repeating-linear-gradient(45deg,#c7b2f4c9 0 5px,#eee0ffdd 5px 10px)}
 .portrait:hover,.portrait.right:hover{box-shadow:0 4px #ac90b7}
 .bar i{background:#eeeaf0}
-.bar b{background:#ef9bb7;border:1px solid #b95279}
-.bar i:last-of-type b{background:#98bcf0;border-color:#587fb8}
+.bar b{background:#ff8fbc;border:1px solid #b95279}
+.bar i:last-of-type b{background:#b7a7eb;border-color:#74609e}
 button.bar:is(:hover,[aria-pressed=true]){background:#fff0c8}
 .casebar button{background:#f1e9ff;border-color:#77628b;box-shadow:0 2px #ac98bf}
 .casebar button:hover{background:#e8d8fa}
-.observation{background:#fff1cc;border-color:#e6b653}
-#collection{background:#e5f4ed;border-radius:10px;padding:3px 13px}
-th,td:first-child:not(:only-child):has(button){background:#f4edff}
+.observation{background:#ffe5f1;border-color:#d96c9e}
+#collection{background:#ffe2ef;border-radius:10px;padding:3px 13px}
+th,td:first-child:not(:only-child):has(button){background:#ffe7f2}
 .forecastRow b{background:#8db4e5;border:1px solid #5476a2}
 .forecastRow:first-of-type b{background:#ef9eb8;border-color:#b65379}
 #bygen [aria-pressed=true]{background:#e1d4f7;color:#432e5b;border-color:#76528e}
 @media(max-width:740px){
  .tabs{gap:3px}
  .tabs a{padding:12px 0;border-radius:9px 9px 0 0}
- td:first-child{background:#f3eaff}
+ td:first-child{background:#ffe7f2}
 }
 @media(max-width:380px){#collection{padding:2px 5px}#slots{gap:1px;margin-left:4px}}
 
-#randomPick{display:inline-flex;align-items:center;gap:9px;background:#ffdfeb;border:1px solid #95526d;color:#54233e;min-height:44px;padding:8px 15px;border-radius:13px 9px 12px 8px;box-shadow:0 2px #a75b79;font:700 16px Nunito,Arial}
+#randomPick{display:inline-flex;align-items:center;gap:9px;background:#ffbbdb;border:1px solid #95526d;color:#54233e;min-height:44px;padding:8px 15px;border-radius:13px 9px 12px 8px;box-shadow:0 2px #a75b79;font:700 16px Nunito,Arial}
 #randomPick i{width:21px;height:21px;flex:none}
 #randomPick i:after{inset:4px}
-#randomPick:hover{background:#ffcee3}
+#randomPick:hover{background:#ffa4ce}
 #randomPick:active{transform:translateY(2px);box-shadow:none}
 @media(max-width:520px){.opening .listening{gap:5px 12px;align-items:center}#randomPick{font-size:14px;padding:7px 9px;gap:6px}.opening #trainerSound{font-size:14px}}
+
+/* Rose foil tape and small sticker accents. */
+:root{
+ --foil:radial-gradient(circle at 3px 4px,#fff 0 1px,transparent 1.5px) 0 0/9px 11px,
+ radial-gradient(circle at 6px 2px,#ffe6a9 0 1px,transparent 1.7px) 0 0/13px 7px,
+ radial-gradient(circle at 2px 6px,#ae316c77 0 .8px,transparent 1.4px) 0 0/6px 9px,
+ linear-gradient(115deg,#ea76ae,#ffd0e8 34%,#f593c1 59%,#ffcee7 85%,#ec82b9);
+}
+body{background-image:radial-gradient(#ce639525 1px,transparent 1px)}
+.signature,.tabs a[aria-current],h1 em{color:#a12661}
+.signature i{flex-shrink:0}
+nav>a:last-child{white-space:nowrap}
+h1 em:after{display:block;background:url(glints.svg) center/contain no-repeat;width:.72em;height:.72em;top:-.39em;left:auto;right:-.38em;transform:rotate(10deg);pointer-events:none}
+.portrait::before,.portrait.right::before{background:var(--foil);width:39%;height:22px;top:-11px}
+.portrait::after{content:"";position:absolute;pointer-events:none;width:19%;aspect-ratio:1;right:3%;top:14%;background:url(glints.svg) center/contain no-repeat}
+.portrait.right::after{right:auto;left:3%;transform:scaleX(-1)}
+.portrait.right{border-color:#705693;box-shadow:0 4px #d7c6ee}
+.totals b:last-child,.portrait.right strong{color:#64478c}
+.totals b:first-child,.portrait.left strong{color:#9c285b}
+.tabs a[aria-current]{background-image:linear-gradient(#ffffff38,#ffffff00);box-shadow:inset 0 2px #e995b7}
+.tabs a[aria-current]::before{content:"";position:absolute;top:2px;right:4px;width:16px;height:16px;background:url(glints.svg) center/contain no-repeat}
+#randomPick::after{content:"";width:22px;height:22px;background:url(glints.svg) center/contain no-repeat}
+#randomPick{border-color:#b7427c;box-shadow:0 2px #ad4377,inset 0 2px #ffeff6}
+#collection{border:1px solid #f5bad4}
+.casebar button{background:#ffdfec;border-color:#aa527a;box-shadow:0 2px #da94b6}
+.casebar button:hover,button.bar:is(:hover,[aria-pressed=true]){background:#ffd5e8}
+@media(max-width:740px){
+ .tabs a[aria-current]::before{width:12px;height:12px;right:1px;top:1px}
+ .portrait::before,.portrait.right::before{height:15px;top:-8px}
+ h1 em:after{top:-.23em;right:-.59em}
+}
+@media(max-width:385px){#randomPick::after{display:none}}

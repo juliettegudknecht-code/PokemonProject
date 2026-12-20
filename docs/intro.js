@@ -1,4 +1,4 @@
-// An optional four-scene opener. No media requests or audio until an explicit click.
+// The chart has its own clock. Music is controlled separately by the listener.
 (()=>{
   const el=id=>document.getElementById(id);
   const film=el('reel'),stage=el('stage');
@@ -42,43 +42,10 @@
     const next=Math.floor(t/3000);
     if(next!==scene){scene=next;el('caption').textContent=captions[next]}
   }
-  let ctx,bus,anim,paused=false,muted=false,elapsed=0,previous=0,scene=-1;
-  function sound(){
-    const Audio=window.AudioContext||window.webkitAudioContext;
-    if(!Audio)return;
-    ctx=new Audio();
-    bus=ctx.createGain();bus.gain.value=.24;bus.connect(ctx.destination);
-    const origin=ctx.currentTime+.025;
-    function note(pitch,beat,length,volume,wave){
-      const osc=ctx.createOscillator(),gain=ctx.createGain();
-      const start=origin+beat*.375,end=start+length*.375;
-      osc.type=wave;
-      osc.frequency.value=440*2**((pitch-69)/12);
-      gain.gain.setValueAtTime(0,start);
-      gain.gain.linearRampToValueAtTime(volume,start+.012);
-      gain.gain.exponentialRampToValueAtTime(.0001,end);
-      osc.connect(gain);gain.connect(bus);osc.start(start);osc.stop(end+.01);
-    }
-    // Original eight-bar chip arrangement in D major, 160 BPM.
-    const lead=[[74,78,81,83,81,78,76,0],[71,74,78,81,78,76,74,0],
-      [67,71,74,78,79,78,74,71],[69,73,76,81,0,76,73,0],
-      [74,78,81,86,83,81,78,0],[79,78,74,71,74,78,79,83],
-      [81,76,73,69,73,76,81,85],[86,81,78,74,86,0,0,0]];
-    lead.forEach((bar,i)=>{
-      const root=[50,47,43,45,50,43,45,50][i];
-      bar.forEach((pitch,j)=>{if(pitch)note(pitch,i*4+j/2,i===7&&j===4?1.9:.56,.29,'triangle')});
-      [0,1,2,3].forEach(j=>{
-        if(i===7&&j>2)return;
-        note(root+(j===1?7:0),i*4+j,.94,.24,'sine');
-        if(i!==7)note(root+24,i*4+j+.5,.24,.046,'square');
-      });
-    });
-    ctx.resume().catch(()=>{});
-  }
+  let anim,paused=false,elapsed=0,previous=0,scene=-1;
   function stop(){
     cancelAnimationFrame(anim);
-    if(ctx){ctx.close().catch(()=>{});ctx=null}
-    bus=null;stage.replaceChildren();
+    stage.replaceChildren();
   }
   function tick(now){
     if(!film.open||paused)return;
@@ -89,13 +56,8 @@
     anim=requestAnimationFrame(tick);
   }
   el('watch').onclick=()=>{
-    el('themePlayer').open=false;
-    el('listen').replaceChildren();
-    stop();scene=-1;elapsed=0;paused=false;muted=false;
+    stop();scene=-1;elapsed=0;paused=false;
     film.showModal();stage.classList.remove('hold');
-    try{sound()}catch{stop()}
-    el('muteFilm').disabled=!bus;
-    el('muteFilm').textContent=bus?'Mute':'Silent';
     el('pauseFilm').textContent='Pause';
     page();previous=performance.now();tick(previous);
   };
@@ -103,29 +65,65 @@
     paused=!paused;
     stage.classList.toggle('hold',paused);
     el('pauseFilm').textContent=paused?'Resume':'Pause';
-    if(paused){cancelAnimationFrame(anim);ctx?.suspend().catch(()=>{})}
-    else{ctx?.resume().catch(()=>{});previous=performance.now();tick(previous)}
+    if(paused){cancelAnimationFrame(anim);}
+    else{previous=performance.now();tick(previous)}
   }
   el('pauseFilm').onclick=pause;
-  el('muteFilm').onclick=()=>{
-    muted=!muted;
-    if(bus)bus.gain.setTargetAtTime(muted?0:.24,ctx.currentTime,.01);
-    el('muteFilm').textContent=muted?'Unmute':'Mute';
-  };
   el('skipFilm').onclick=()=>film.close();
   film.onclose=stop;
-  const music=el('themePlayer');
-  music.addEventListener('toggle',()=>{
-    const holder=el('listen');
-    if(!music.open){holder.replaceChildren();return}
-    if(holder.firstChild)return;
-    const player=document.createElement('iframe');
-    player.src='https://open.spotify.com/embed/track/3mNH9BXFcNElEFbgKqmq1J?utm_source=generator';
-    player.title='Pokémon Theme by Pokémon on Spotify';
-    player.allow='encrypted-media; fullscreen; picture-in-picture';
-    player.width='100%';player.height=152;
-    holder.append(player);
-  });
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&film.open&&!paused)pause()});
   window.addEventListener('pagehide',()=>{if(film.open)film.close();stop()});
+})();
+
+// Independent Spotify transport, as in the Birthday Bay project.
+(()=>{
+  const button=document.getElementById('trainerSound');
+  const panel=document.getElementById('themePlayer');
+  const hint=document.getElementById('musicHint');
+  const uri='spotify:track:3mNH9BXFcNElEFbgKqmq1J';
+  let player,ready=false,playing=false,requested=false;
+  function show(active){
+    playing=active;
+    button.textContent=active?'Ⅱ Pause theme':'♫ Play theme';
+    button.setAttribute('aria-pressed',String(active));
+    hint.textContent=active?'Pokémon Theme · Spotify':'If playback doesn’t start, press play in Spotify below.';
+  }
+  function fallback(){
+    if(ready)return;
+    hint.textContent='Use the Spotify player below or open the track in Spotify.';
+    if(panel.querySelector('iframe'))return;
+    const frame=document.createElement('iframe');
+    frame.title='Pokémon Theme on Spotify';
+    frame.src='https://open.spotify.com/embed/track/3mNH9BXFcNElEFbgKqmq1J';
+    frame.allow='encrypted-media; fullscreen; picture-in-picture';
+    document.getElementById('listen')?.replaceWith(frame);
+    button.textContent='♫ Spotify player';
+  }
+  button.onclick=()=>{
+    panel.hidden=false;
+    if(!ready){requested=true;hint.textContent='Loading Spotify…';setTimeout(fallback,3500);return}
+    if(playing)player.pause();
+    else {show(false);player.play()}
+  };
+  window.onSpotifyIframeApiReady=api=>{
+    const mount=document.getElementById('listen');
+    if(!mount)return;
+    api.createController(mount,{uri,width:'100%',height:152},controller=>{
+      player=controller;
+      controller.addListener('ready',()=>{
+        if(ready)return;
+        ready=true;show(false);
+        if(requested)controller.play();
+      });
+      controller.addListener('playback_started',()=>show(true));
+      controller.addListener('playback_update',e=>{
+        if(typeof e.data.isPaused==='boolean')show(!e.data.isPaused);
+      });
+    });
+  };
+  const script=document.createElement('script');
+  script.src='https://open.spotify.com/embed/iframe-api/v1';
+  script.async=true;
+  script.onerror=fallback;
+  document.head.append(script);
 })();

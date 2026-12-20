@@ -28,3 +28,9 @@
 .trace,.pencil path{stroke-dasharray:1;stroke-dashoffset:1}
 #caption{font:700 clamp(17px,2.6vw,24px)/1.2 Bricolage,Arial;text-align:center;min-height:2.4em;margin:18px 0 0;text-wrap:balance}
 @media(max-width:560px){.frame{padding:12px}.filmTop{font-size:15px}.filmBottom{justify-content:center}.filmBottom span{font-size:13px;margin:auto}.sheet:before,.sheet:after{height:12px}.opening>div:first-child{min-width:0}.listening{gap:0 13px}#themePlayer summary{font-size:15px}}
+#trainerSound{background:#fffaf0;color:#67244c;border:1.5px solid #67244c;border-radius:9px 15px 8px 14px;min-height:44px;padding:8px 15px;font:700 16px Bricolage,Arial;box-shadow:1px 3px #67244c}
+#trainerSound:hover{background:#f9d3df}
+#themePlayer{flex-basis:100%;max-width:450px;width:100%;min-width:0}
+#themePlayer iframe{width:100%;height:152px;display:block;border:none;border-radius:12px}
+#themePlayer #musicHint{font-size:15px;margin:8px 0}
+@media(max-width:560px){.listening{row-gap:10px}.watch,#trainerSound{font-size:15px;padding:8px 10px}}

@@ -23,11 +23,9 @@
   }
   function render(){
     const version=Number($('edition').value);
-    $('sourceFile').href='https://github.com/juliettegudknecht-code/PokemonProject/blob/main/'+
-      (version?'JulietteGudknecht_final_project.ipynb':'analysis/analysis.py');
     pages.replaceChildren();
     jump.replaceChildren(new Option('Jump to section',''));
-    element(pages,'p',version?'My original code cells from Python for Data Science. I shortened the CSV path. The full write-up and plots are on GitHub.':'My 2026 Python script, split into cells. The saved results are at the bottom.','intro');
+    element(pages,'p',version?'My original code cells from Python for Data Science. I shortened the CSV path.':'My 2026 Python script, split into cells. The saved results are at the bottom.','intro');
     notebookCells[version].forEach(([title,note,src],i)=>{
       const cell=element(pages,'div','','readerCell');
       if(title){
@@ -72,10 +70,15 @@
     else pages.scrollTop=pages.querySelectorAll('.readerCell')[+jump.value].offsetTop;
   };
   $('edition').onchange=render;
-  $('viewCode').onclick=()=>{
+  function open(){
     dialog.showModal();
     render();
-  };
+  }
+  $('viewCode').onclick=open;
+  document.querySelectorAll('[data-edition]').forEach(btn=>btn.onclick=()=>{
+    $('edition').value=btn.dataset.edition;
+    open();
+  });
   $('exitCode').onclick=()=>dialog.close();
   dialog.onclick=e=>{
     const r=dialog.getBoundingClientRect();

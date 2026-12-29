@@ -6,18 +6,14 @@ const pct = n => Number.isFinite(n) ? (100*n).toFixed(1)+'%' : '—';
 const total = r => r.slice(6,12).reduce((a,b)=>a+b);
 const truth = r => r[5] ? 'Legendary' : 'Not Legendary';
 const number = r => '#'+String(r[0]).padStart(4,'0');
-const base = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
-const missing = new Set([660,676,678,681,682,683,685,687,688,694,695,703,709,720,721]);
 const featuredArt=new Set([25,143,144,149,150,151,289,382]);
+// Every illustration ships with the site. See analysis/bundle_art.py.
+const artFile=id=>featuredArt.has(id)?'assets/featured/'+id+'.svg':'assets/dex/'+id+'.webp';
 function art(id) {
-  if(featuredArt.has(id))return '<img class="sprite" alt="" src="assets/featured/'+id+'.svg">';
-  return '<img class="sprite" alt="" src="'+base+(missing.has(id)?id+'.png':'other/dream-world/'+id+'.svg')+'">';
+  return '<img class="sprite" alt="" src="'+artFile(id)+'">';
 }
 document.addEventListener('error', e=>{
-  const img=e.target;
-  if(img.tagName!=='IMG')return;
-  if(img.src.endsWith('.svg') && img.src.startsWith(base)) img.src=base+img.src.split('/').pop().replace('.svg','.png');
-  else img.hidden=true;
+  if(e.target.tagName==='IMG')e.target.hidden=true;
 },true);
 function table(headers, values){
   return '<table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+

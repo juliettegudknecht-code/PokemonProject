@@ -65,6 +65,6 @@ Open http://localhost:8000. The scripts read `Pokemon.csv` and rebuild the five 
 
 ## Sources
 
-[Pokémon with stats](https://www.kaggle.com/datasets/abcsds/pokemon) by abcsds, original CSV included in the class project. Display names are cleaned for readability. Labels remain as supplied. Eight featured SVGs are stored in docs/assets/featured for the offline photo viewer. Illustrations come from [PokéAPI sprites](https://github.com/PokeAPI/sprites) by species number, including for alternate forms. Independent fan analysis by Juliette Gudknecht. Pokémon and associated artwork belong to their respective owners.
+[Pokémon with stats](https://www.kaggle.com/datasets/abcsds/pokemon) by abcsds, original CSV included in the class project. Display names are cleaned for readability. Labels remain as supplied. All 721 species illustrations are stored in docs/assets so the site works offline. To rebuild docs/assets/dex, run `python analysis/bundle_art.py path/to/sprites` with Pillow and rsvg-convert. Illustrations come from [PokéAPI sprites](https://github.com/PokeAPI/sprites) by species number, including for alternate forms. Independent fan analysis by Juliette Gudknecht. Pokémon and associated artwork belong to their respective owners.
 
 The [Pika Pika voice clip](https://www.myinstants.com/media/sounds/pikachu-pika-pika.mp3) is from Myinstants, adjusted for volume.

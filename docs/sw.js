@@ -9,12 +9,12 @@ const files=[
   "assets/featured/151.svg",
   "assets/featured/289.svg",
   "assets/featured/382.svg",
-  "assets/dex.css?v=paper1",
+  "assets/dex.css?v=dex1",
   "js/stats-music.js?v=short1",
   "js/intro.js?v=hint1",
   "assets/reader.css",
   "data/code.js?v=seven1",
-  "js/reader.js",
+  "js/reader.js?v=dex1",
   "privacy.html",
   "terms.html",
   "fonts/itim-400.woff2",
@@ -23,7 +23,7 @@ const files=[
   "data/data.js?v=seven1",
   "data/extra.js?v=seven1",
   "data/robustness.js?v=seven1",
-  "js/app.js?v=paper1",
+  "js/app.js?v=dex1",
   "assets/theme.css?v=music13",
   "js/theme.js?v=mixtape1",
   "assets/charts.css?v=matte1",
@@ -36,13 +36,16 @@ const files=[
   "manifest.webmanifest",
   "assets/icon-180.png",
   "assets/icon-192.png",
-  "js/install.js",
+  "js/install.js?v=dex1",
   "fonts/nunito-700.woff2",
   "fonts/caveat-600.woff2",
   "assets/icon-512.png"
 ];
 const prefix='pokemon-notebook-'+self.registration.scope;
-const version=prefix+'-15';
+const version=prefix+'-16';
+// js/install.js fills this one. It outlives site updates so the artwork isn't downloaded again.
+const artCache=prefix+'-art-1';
+const artFolder=new URL('assets/dex/',self.registration.scope).pathname;
 const urls=new Set(files.map(file=>new URL(file,self.registration.scope).pathname));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).catch(()=>null).then(cache=>cache?.addAll(files)).then(()=>self.skipWaiting()));
@@ -50,7 +53,7 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     for(const key of await caches.keys()){
-      if(key.startsWith(prefix)&&key!==version)await caches.delete(key);
+      if(key.startsWith(prefix)&&key!==version&&key!==artCache)await caches.delete(key);
     }
     await self.clients.claim();
   })());
@@ -60,6 +63,16 @@ self.addEventListener('fetch',event=>{
   const url=new URL(request.url);
   if(request.method!=='GET'||url.origin!==self.location.origin)return;
   if(url.href.split('?')[0]===self.registration.scope+'index.html')url.pathname=new URL(self.registration.scope).pathname;
+  if(url.pathname.startsWith(artFolder)){
+    event.respondWith((async()=>{
+      try{
+        const saved=await (await caches.open(artCache)).match(url.href);
+        if(saved)return saved;
+      }catch{}
+      return fetch(request);
+    })());
+    return;
+  }
   if(!urls.has(url.pathname))return;
   const key=request.mode==="navigate"?url.origin+url.pathname:url.href;
   // Cache storage may be unavailable even when the network works.

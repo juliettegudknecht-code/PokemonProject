@@ -23,7 +23,7 @@ const files=[
   "data/data.js?v=seven1",
   "data/extra.js?v=seven1",
   "data/robustness.js?v=seven1",
-  "js/app.js?v=dex2",
+  "js/app.js?v=dex3",
   "assets/theme.css?v=music13",
   "js/theme.js?v=mixtape1",
   "assets/charts.css?v=matte1",
@@ -42,7 +42,7 @@ const files=[
   "assets/icon-512.png"
 ];
 const prefix='pokemon-notebook-'+self.registration.scope;
-const version=prefix+'-17';
+const version=prefix+'-18';
 // js/install.js fills this one. It outlives site updates so the artwork isn't downloaded again.
 const artCache=prefix+'-art-1';
 const artFolder=new URL('assets/dex/',self.registration.scope).pathname;

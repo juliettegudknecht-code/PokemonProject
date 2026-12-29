@@ -28,7 +28,7 @@ If I wanted a short list of likely Legendaries, I’d use logistic regression wi
 
 ## Explore the analysis
 
-- [Compare two Pokémon](https://juliettegudknecht-code.github.io/PokemonProject/#compare). Slaking and Kyogre both have 670 points.
+- [Compare two Pokémon](https://juliettegudknecht-code.github.io/PokemonProject/#compare). Slaking and Kyogre both have 670 points. Only Kyogre is Legendary.
 - [Change the cutoff](https://juliettegudknecht-code.github.io/PokemonProject/#models) to see how many false alarms come with each model’s picks.
 - [Inspect the mistakes](https://juliettegudknecht-code.github.io/PokemonProject/#fooled). Only XGBoost and Gaussian NB identified Articuno at 50%. Select a Pokémon to see the votes.
 - [Filter and download predictions](https://juliettegudknecht-code.github.io/PokemonProject/#explore) by model, type, generation or outcome.

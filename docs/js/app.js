@@ -33,7 +33,7 @@ for(const id of ['left','right']){
 const cutoff=()=>Number($('threshold').value)/100;
 const call=s=>s>=cutoff()?'Legendary':'Not Legendary';
 const cases = [
-  ['Slaking','Kyogre','Slaking and Kyogre','Both have 670 points!'],
+  ['Slaking','Kyogre','Slaking and Kyogre','Both have 670 points. Only Kyogre is Legendary!'],
   ['Dragonite','Articuno','Dragonite and Articuno', 'Dragonite leads by 20 points. Articuno is the Legendary!'],
   ['Mew','Mewtwo','Mew and Mewtwo', 'Mew has 100 in every stat!'],
   ['Salamence','Latias','Salamence and Latias', 'Another tie at 600!'],
